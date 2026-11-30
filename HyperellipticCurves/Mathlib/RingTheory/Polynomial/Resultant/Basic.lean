@@ -499,13 +499,13 @@ noncomputable def sylvesterBlock (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤
 theorem coe_sylvesterBlock_apply_fst (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
     (u : degreeLT R g.natDegree) (v : degreeLT R n) :
     ((sylvesterBlock hg p hp (u, v)).1 : R[X]) = p * (u : R[X]) %ₘ g := by
-  rw [sylvesterBlock, comp_apply, LinearEquiv.coe_coe, coe_sylvesterEquivOne_symm_apply_fst,
+  rw [sylvesterBlock, comp_apply, LinearEquiv.coe_toLinearMap, coe_sylvesterEquivOne_symm_apply_fst,
     sylvesterMap_apply_coe, self_mul_add_modByMonic hg]
 
 theorem coe_sylvesterBlock_apply_snd (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
     (u : degreeLT R g.natDegree) (v : degreeLT R n) :
     ((sylvesterBlock hg p hp (u, v)).2 : R[X]) = (v : R[X]) + p * (u : R[X]) /ₘ g := by
-  rw [sylvesterBlock, comp_apply, LinearEquiv.coe_coe, coe_sylvesterEquivOne_symm_apply_snd,
+  rw [sylvesterBlock, comp_apply, LinearEquiv.coe_toLinearMap, coe_sylvesterEquivOne_symm_apply_snd,
     sylvesterMap_apply_coe, self_mul_add_divByMonic hg]
 
 theorem sylvesterBlock_apply_fst (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)

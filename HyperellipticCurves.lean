@@ -186,13 +186,11 @@ public import HyperellipticCurves.Log.Witness.TupleSeed
 public import HyperellipticCurves.Mathlib.Algebra.BigOperators.Finprod
 public import HyperellipticCurves.Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import HyperellipticCurves.Mathlib.Algebra.GCDMonoid.Basic
-public import HyperellipticCurves.Mathlib.Algebra.Group.Commute.Units
 public import HyperellipticCurves.Mathlib.Algebra.Group.Pointwise.Set.Lattice
 public import HyperellipticCurves.Mathlib.Algebra.Group.Prod
 public import HyperellipticCurves.Mathlib.Algebra.Group.Subgroup.Finite
 public import HyperellipticCurves.Mathlib.Algebra.Group.Subgroup.Ker
 public import HyperellipticCurves.Mathlib.Algebra.Group.Subgroup.Pointwise
-public import HyperellipticCurves.Mathlib.Algebra.Group.Units.Equiv
 public import HyperellipticCurves.Mathlib.Algebra.Order.GroupWithZero.Finset
 public import HyperellipticCurves.Mathlib.Algebra.Polynomial.Basic
 public import HyperellipticCurves.Mathlib.Algebra.Polynomial.BigOperators

@@ -100,8 +100,8 @@ product of the fields `K[X] ⧸ (p)` over the monic irreducible factors `p` of `
 noncomputable def equivPiFactors (hsq : Squarefree f) :
     AdjoinRoot f ≃ₐ[K] ((p : f.Factors) → AdjoinRoot (p : K[X])) :=
   have : Finite f.Factors := Factors.finite hsq.ne_zero
-  AlgEquiv.ofRingEquiv (f :=
-    (Ideal.quotEquivOfEq (Factors.span_eq_iInf_span hsq)).trans <|
+  AlgEquiv.ofCommutes
+    ((Ideal.quotEquivOfEq (Factors.span_eq_iInf_span hsq)).trans <|
       Ideal.quotientInfRingEquivPiQuotient _ fun _ _ hpq ↦ Factors.isCoprime_span hpq)
     fun _ ↦ rfl
 

@@ -106,7 +106,7 @@ theorem sup_range_powMonoidHom_pow_eq_top {H : Subgroup G} {p : ℕ}
   | zero => exact eq_top_iff.mpr fun x _ ↦ mem_sup_right ⟨x, pow_one x⟩
   | succ n ih =>
     refine eq_top_iff.mpr (h ▸ sup_le le_sup_left ?_)
-    rw [MonoidHom.range_eq_map, ← ih, map_sup, pow_succ']
+    rw [MonoidHom.range_eq_map, ← ih, map_sup, Nat.pow_succ']
     exact sup_le_sup (map_le_iff_le_comap.mpr fun x hx ↦ pow_mem hx p)
       (map_powMonoidHom_le_range_powMonoidHom_mul le_rfl p)
 

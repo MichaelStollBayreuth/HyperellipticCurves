@@ -77,7 +77,7 @@ private theorem emultiplicity_map_baseChangeTo_maxPowDividing {x y : K} (h : y ^
     rw [Ideal.emultiplicity_eq_zero_of_isMaximal_of_ne (pointIdeal_isMaximal h) hvmax hv,
       emultiplicity_eq_zero, Ideal.dvd_iff_le]
     intro hle
-    obtain ⟨w, hwv, hwP⟩ := IsConcreteLE.not_le_iff_exists.mp
+    obtain ⟨w, hwv, hwP⟩ := not_le_iff_exists_mem_notMem.mp
       (fun hle' ↦ hv (hvmax.eq_of_le (pointIdeal_isMaximal h).ne_top hle'))
     have hmem : bc w ∈ P.map bc := hle (Ideal.mem_map_of_mem _ hwv)
     rw [hPbc, pointIdeal_eq_ker hL, RingHom.mem_ker,

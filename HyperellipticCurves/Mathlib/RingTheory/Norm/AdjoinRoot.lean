@@ -55,7 +55,7 @@ theorem norm_mk_eq_det_mulModByMonic [Nontrivial R] (hg : g.Monic) (p : R[X]) :
   congr 1
   refine ext fun a ↦ ?_
   obtain ⟨q, rfl⟩ := (degreeLTEquiv hg).surjective a
-  simp only [comp_apply, LinearEquiv.coe_coe, symm_apply_apply]
+  simp only [comp_apply, LinearEquiv.coe_toLinearMap, symm_apply_apply]
   simp only [degreeLTEquiv_apply, mulModByMonic_apply_coe, Algebra.coe_lmul_eq_mul,
     mul_apply']
   rw [mk_modByMonic, map_mul]
