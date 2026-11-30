@@ -63,7 +63,7 @@ namespace ChabautyColeman
 `P + Q·y` at the parametrized point `(a + z, b·η(z))`. -/
 theorem eval_funcExpansionGeneric {O : Type*} [CommRing O] [IsLocalRing O]
     [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-    [T2Space O] [IsTopologicalRing O] (f P Q : O[X]) (a b : O) {z : O}
+    [T2Space O] (f P Q : O[X]) (a b : O) {z : O}
     (hz : z ∈ maximalIdeal O) :
     PSeries.eval z (funcExpansionGeneric f P Q a b)
       = P.eval (a + z) + Q.eval (a + z) * (b * PSeries.eval z (diskSeriesGeneric f a)) := by
@@ -118,8 +118,7 @@ by the Weierstrass factorization of the disk expansion it equals `W(z)` times a 
 mapped into `K`. -/
 private theorem evalHom_pair_eq {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
     [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-    [IsTopologicalRing O] {K : Type*} [Field K] [Algebra O K]
-    {f P Q : O[X]} {a b : O} {W : O[X]} {u : O⟦X⟧}
+    {K : Type*} [Field K] [Algebra O K] {f P Q : O[X]} {a b : O} {W : O[X]} {u : O⟦X⟧}
     (hfacW : (funcExpansionGeneric f P Q a b).IsWeierstrassFactorization W u)
     {z : O} (hz : z ∈ maximalIdeal O)
     (hbK : (algebraMap O K (b * PSeries.eval z (diskSeriesGeneric f a))) ^ 2
@@ -177,7 +176,6 @@ section DiskSum
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
 
 /-- Per-point multiplicity on the generic disk: at the parametrized point of `z ∈ 𝔪`, the

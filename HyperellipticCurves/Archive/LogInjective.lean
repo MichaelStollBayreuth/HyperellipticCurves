@@ -96,8 +96,7 @@ end Cancel
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {ι : Type*} [Fintype ι] [DecidableEq ι]
-  {K : Type*} [Field K] [CharZero K] {f : O →+* K} {p : ℕ}
+  {ι : Type*} [Fintype ι] [DecidableEq ι] {K : Type*} [Field K] [CharZero K] {f : O →+* K} {p : ℕ}
 
 open scoped Classical in
 /-- **Injectivity of the formal logarithm** on `(pO)ⁿ` (`p` odd, unramified `𝔪 = pO`).
@@ -186,8 +185,7 @@ open Polynomial FormalGroupLaw
 
 variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-  [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
+  [CompleteSpace O] [T2Space O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
   [CharZero (FractionRing O)] [IsAlgClosed (ResidueField O)]
   [NeZero (2 : ResidueField O)] [NeZero (2 : FractionRing O)]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}

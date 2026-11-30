@@ -57,7 +57,7 @@ section DiskIdent
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [IsAdicComplete (maximalIdeal O) O] [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
   [CharZero (FractionRing O)] [IsAlgClosed (ResidueField O)]
   [NeZero (2 : ResidueField O)] [NeZero (2 : FractionRing O)]
   {f : O[X]} {a b : O}
@@ -136,7 +136,7 @@ theorem phiPipeline_monic_dvd_degree_lt (hsep : IsUnit (xQ - a))
   exact cantorPipeline_monic_dvd_degree_lt hu₁ hd₁ hu₂ hd₂ hu₃ hd₃ hcerts
 
 variable [IsDiscreteValuationRing O] [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 /-- A monic polynomial of the center's degree, evaluated at a disk point `z₀`, is the chart
 polynomial at the coordinates `ζ(z₀)_j = eval z₀ (chartCoords j)`. -/

@@ -177,7 +177,6 @@ section Engine
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
   {f P Q : O[X]}
   [NeZero (2 : K)] [Fact (Odd (f.map (algebraMap O K)).natDegree)]

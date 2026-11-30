@@ -78,7 +78,7 @@ section MainAssembly
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [CompleteSpace O] [T2Space O]
   [IsAdicComplete (maximalIdeal O) O]
   [IsAlgClosed (ResidueField O)] [Invertible (2 : O)] {C : HyperellipticCurve O} [C.IsOdd]
   (td : TauData O C.f) {π : O} {p e : ℕ} (cs : Fin td.u.natDegree → FractionRing O)
@@ -347,8 +347,7 @@ section Main
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-  [IsAlgClosed (ResidueField O)] [Invertible (2 : O)]
+  [CompleteSpace O] [T2Space O] [IsAlgClosed (ResidueField O)] [Invertible (2 : O)]
   {C : HyperellipticCurve O} [C.IsOdd]
   {π : O} {p e : ℕ}
   {K₀ : Type*} [Field K₀] [Algebra K₀ (FractionRing O)] [CharZero K₀]
@@ -476,7 +475,6 @@ theorem main_affine (hram : IsUniformizer π p e) {r : ℕ}
 
 end Main
 
-
 section RedRational
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] {f : O[X]}
@@ -593,8 +591,7 @@ section Arith
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-  [IsAlgClosed (ResidueField O)] [Invertible (2 : O)]
+  [CompleteSpace O] [T2Space O] [IsAlgClosed (ResidueField O)] [Invertible (2 : O)]
   {C : HyperellipticCurve O} [C.IsOdd]
   {π : O} {p e : ℕ}
   {K₀ : Type*} [Field K₀] [Algebra K₀ (FractionRing O)] [CharZero K₀]

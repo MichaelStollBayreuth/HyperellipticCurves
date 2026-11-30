@@ -36,8 +36,7 @@ section EvalChart
 open IsLocalRing
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
-  [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O]
+  [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 /-- The residues of an evaluated polynomial at a point of the maximal ideal agree with
 the residues of its center. -/

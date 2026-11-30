@@ -69,7 +69,7 @@ section ScaledFEval
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {ι : Type*} [Finite ι] {c : O} (Φ : FormalGroupLaw O ι)
+  {ι : Type*} [Finite ι] {c : O} (Φ : FormalGroupLaw O ι)
 
 /-! ### Evaluation of the scaled group law at scaled points -/
 
@@ -122,7 +122,7 @@ section AddHom
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {K : Type*} [Field K] [CharZero K] {f : O →+* K} {π : O} {p e : ℕ}
 
 open MvPSeries in
@@ -190,7 +190,7 @@ section ScaledLogEval
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {ι : Type*} [Fintype ι] [DecidableEq ι]
+  {ι : Type*} [Fintype ι] [DecidableEq ι]
   {K : Type*} [Field K] [CharZero K] {f : O →+* K} {π : O} {p e : ℕ}
   (Φ : FormalGroupLaw O ι)
 

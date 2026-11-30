@@ -166,7 +166,7 @@ section eval
 
 variable {σ : Type*} {O : Type*} [CommRing O] [UniformSpace O]
   [IsLocalRing O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O]
+  [T2Space O]
 
 /-- The value at a point of `𝔪 ^ m` is congruent to the constant coefficient modulo `𝔪 ^ m`. -/
 theorem eval_sub_constantCoeff_mem_pow {z₀ : σ → O} (hz₀ : MvPowerSeries.HasEval z₀) (m : ℕ)
@@ -273,7 +273,7 @@ section newton
 
 variable {σ : Type*} {O : Type*} [CommRing O] [UniformSpace O]
   [IsLocalRing O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O] [Fintype σ] [DecidableEq σ]
+  [T2Space O] [Fintype σ] [DecidableEq σ]
 
 /-- The Newton iteration `w ↦ w - J⁻¹ Φ(w)` (with `M = J⁻¹`), starting at `a`. -/
 noncomputable def newtonSeq (F : σ → MvPowerSeries σ O) (M : Matrix σ σ O) (a : σ → O) :

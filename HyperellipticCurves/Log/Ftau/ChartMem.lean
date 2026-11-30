@@ -91,8 +91,7 @@ end Tau
 section Eval
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
-  [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O]
+  [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}
   (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)
   (hw : v ^ 2 - f = u * w) (hbez : c₁ * u + c₂ * (2 * v) = 1)
@@ -265,7 +264,7 @@ universe u'
 
 variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [CompleteSpace O] [T2Space O]
   [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [NeZero (2 : FractionRing O)]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}
   (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)

@@ -173,7 +173,7 @@ theorem hasSum_evalT (z : σ → O) {h : MvPowerSeries σ O}
     HasSum (fun d : σ →₀ ℕ ↦ coeff d h * d.prod fun s e ↦ z s ^ e) (evalT z h) :=
   (summable_evalT z hh).hasSum
 
-variable [T2Space O] [IsTopologicalRing O]
+variable [T2Space O]
 
 /-- `evalT` is additive on power series with decaying coefficients. -/
 theorem evalT_add (z : σ → O) {h₁ h₂ : MvPowerSeries σ O}

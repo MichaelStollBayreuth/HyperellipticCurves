@@ -237,8 +237,7 @@ end RenameCont
 section EvalRename
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
-  [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O]
+  [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 /-- Evaluation after a variable rename is evaluation at the composed point. -/
 theorem evalRingHom_comp_rename {σ τ : Type*} {z : τ → O} (hz : MvPowerSeries.HasEval z)

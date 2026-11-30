@@ -36,7 +36,6 @@ section WeierstrassSeriesEval
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {f : O[X]} {ω : O}
 
 /-- The value of the Weierstrass disk series lies on the curve: `f(W(z₀)) = z₀²`. -/
@@ -79,7 +78,7 @@ section WeierstrassDiskIdent
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [IsAdicComplete (maximalIdeal O) O] [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
   [CharZero (FractionRing O)] [IsAlgClosed (ResidueField O)]
   [NeZero (2 : ResidueField O)] [NeZero (2 : FractionRing O)]
   {f : O[X]} {ω : O}
@@ -173,7 +172,7 @@ theorem wPipeline_monic_dvd_degree_lt (hf : f.Monic) (hdeg : 0 < f.natDegree)
   exact cantorPipeline_monic_dvd_degree_lt hu₁ hd₁ hu₂ hd₂ hu₃ hd₃ hcerts
 
 variable [IsDiscreteValuationRing O] [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 variable {w c₁ c₂ : O[X]} [NeZero (2 : FractionRing O)]
   [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
@@ -231,7 +230,7 @@ section WeierstrassJ1
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
   {f : O[X]} {ω xQ yQ : O} {m : O⟦X⟧} {m₀ : O} {uτ vτ w c₁ c₂ : O[X]}
   {d : CantorCertData O⟦X⟧}
   [NeZero (2 : FractionRing O)]

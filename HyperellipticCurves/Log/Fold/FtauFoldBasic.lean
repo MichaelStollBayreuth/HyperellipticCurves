@@ -144,7 +144,7 @@ open IsLocalRing
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O] [IsDomain O]
+  [T2Space O] [IsDomain O]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}
   {A : Fin n → MvPowerSeries (Fin n ⊕ Fin n) O} {a b : Fin n → O}
   (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)
@@ -288,7 +288,7 @@ open IsLocalRing
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O] [IsDomain O]
+  [T2Space O] [IsDomain O]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}
   {A : Fin n → MvPowerSeries (Fin n ⊕ Fin n) O} {a b : Fin n → O}
   (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)
@@ -397,7 +397,6 @@ private theorem map_evalRingHom_ftauFoldPipe_map_setYZero (hf : f.Monic)
   dsimp only at h1 h2
   rw [← hfuse] at h1 h2
   exact Prod.ext h1 h2
-
 
 /-- **The unit law of the fold pipeline**: setting `Y = 0` degenerates the moving points onto the
 `τ`-points, the point block cancels pair by pair, and the pipeline returns the `X`-side chart datum
@@ -540,7 +539,7 @@ open IsLocalRing
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O] [IsDomain O]
+  [T2Space O] [IsDomain O]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}
   {A : Fin n → MvPowerSeries (Fin n ⊕ Fin n) O} {a b : Fin n → O}
   (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)

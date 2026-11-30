@@ -184,7 +184,6 @@ theorem exists_limit_of_sub_mem_pow {σ : Type*} (w : ℕ → σ → O)
   exact tsum_mem isClosed_maximalIdeal
     fun k ↦ Ideal.pow_le_self (Nat.succ_ne_zero k) (hg k i)
 
-variable [IsTopologicalRing O]
 variable {z₀ : O} (hz₀ : z₀ ∈ maximalIdeal O)
 
 include hz₀ in

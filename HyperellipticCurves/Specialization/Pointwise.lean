@@ -99,7 +99,7 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Unif
 reduced curve has a disk center `(a, b)` above it for which the total intrinsic multiplicity of
 `P + Q·y` over the residue disk equals the intrinsic order of the reduced function at `(ā, b̄)`:
 `∑_{red P = P̄} ord_P(h) = ord_P̄(h̄)`. -/
-theorem exists_center_finsum_emultiplicity_generic {f P Q : O[X]} [IsTopologicalRing O]
+theorem exists_center_finsum_emultiplicity_generic {f P Q : O[X]}
     [NeZero (2 : K)] [Fact (Odd (f.map (algebraMap O K)).natDegree)]
     [Fact (Squarefree (f.map (algebraMap O K)))]
     [NeZero (2 : ResidueField O)] [Fact (Odd (f.map (residue O)).natDegree)]

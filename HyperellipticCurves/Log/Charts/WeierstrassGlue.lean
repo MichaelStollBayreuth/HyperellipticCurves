@@ -37,8 +37,7 @@ section WeierstrassGlue
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-  [IsAdicComplete (maximalIdeal O) O] [CharZero (FractionRing O)]
+  [CompleteSpace O] [T2Space O] [IsAdicComplete (maximalIdeal O) O] [CharZero (FractionRing O)]
   [IsAlgClosed (ResidueField O)] [NeZero (2 : ResidueField O)] [NeZero (2 : FractionRing O)]
   {f : O[X]} {ω xQ yQ : O} {m : O⟦X⟧} {m₀ : O} {uτ vτ w c₁ c₂ : O[X]}
   {d : CantorCertData O⟦X⟧}

@@ -52,8 +52,7 @@ namespace PSeries
 section scaling
 
 variable {O : Type*} [CommRing O] [UniformSpace O] [IsLocalRing O]
-  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] [IsDomain O]
+  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsDomain O]
 
 -- multiplying by a nonzero constant does not change the zero set
 private lemma setOf_evalT_eq {H H' : O⟦X⟧} {a : O} (ha : a ≠ 0)
@@ -208,7 +207,7 @@ private lemma exists_normalized (hpm : m + e + 1 < p) (hmu : IsUnit (coeff m w))
         (hbig k (by lia))
   · exact tendsto_coeff_of_mul hram hπ0 hcoeff (tendsto_coeff_antideriv hram hpe hH)
 
-variable [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+variable [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 /-- The zero set of the substituted antiderivative is finite. -/
 theorem antideriv_zeros_finite (hpm : m + e + 1 < p) (hmu : IsUnit (coeff m w)) :

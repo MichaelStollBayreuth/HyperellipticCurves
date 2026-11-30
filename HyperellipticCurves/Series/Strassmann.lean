@@ -241,7 +241,7 @@ private lemma hasSum_binomFamily_col (c w : O) (n : ℕ) :
 
 end summability
 
-variable [IsTopologicalRing O] [T2Space O]
+variable [T2Space O]
 
 theorem evalT_eq_eval {z : O} (hz : z ∈ maximalIdeal O) (h : O⟦X⟧) : evalT z h = eval z h :=
   (eval_eq_tsum hz h).symm

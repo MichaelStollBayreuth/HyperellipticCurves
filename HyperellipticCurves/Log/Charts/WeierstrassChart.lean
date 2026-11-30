@@ -135,7 +135,6 @@ section WeierstrassSeriesEval
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {f : O[X]} {ω : O}
 
 /-- The value of the Weierstrass disk series is congruent to the centre. -/
@@ -152,7 +151,6 @@ section WeierstrassPointwiseClass
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {f : O[X]} {ω xQ yQ : O} {m : O⟦X⟧} {m₀ : O} {uτ vτ : O[X]}
   {d : CantorCertData O⟦X⟧}
   [NeZero (2 : FractionRing O)]

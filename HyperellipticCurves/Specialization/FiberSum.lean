@@ -245,8 +245,6 @@ theorem fiberCount_span_of_eq_zero [PerfectField (ResidueField O)]
   simp only [diskParamWeierstrass, Equiv.ofBijective_apply, diskPointWeierstrass,
     CurvePoint.xCoord_affine, CurvePoint.yCoord_affine]
 
-variable [IsTopologicalRing O]
-
 /-- **`thm:spec` as a fiber count, generic residue point**: reindexing the per-disk point sum
 along the disk parametrization. -/
 theorem fiberCount_span_of_ne_zero (h2 : IsUnit (2 : O))

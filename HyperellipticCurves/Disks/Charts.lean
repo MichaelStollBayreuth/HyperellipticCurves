@@ -132,7 +132,7 @@ end hensel
 section eval
 
 variable [UniformSpace O] [IsLocalRing O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 /-- The defining identity of the generic parametrization: `(b · η(z))² = f(a + z)` for
 `z ∈ 𝔪`, where `b² = f(a)` and `f(a)` is a unit. -/
@@ -166,7 +166,7 @@ section dvr
 
 variable [IsDomain O] [IsDiscreteValuationRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {K : Type*} [Field K] [Algebra O K]
+  {K : Type*} [Field K] [Algebra O K]
 
 /-- The generic-disk parametrized point of the curve over `K` at parameter `z ∈ 𝔪`:
 `(a + z, b · η(z))` in integral coordinates. -/

@@ -682,7 +682,6 @@ open scoped PowerSeries
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {f : O[X]} {a b xQ yQ : O} {m : O⟦X⟧} {m₀ : O} {uτ vτ : O[X]}
   {d : CantorCertData O⟦X⟧}
   [NeZero (2 : FractionRing O)]

@@ -53,8 +53,7 @@ section Count
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [IsDomain O] [CharZero O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-  {π : O} {p e m : ℕ} {w H : O⟦X⟧}
+  [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] {π : O} {p e m : ℕ} {w H : O⟦X⟧}
   (hram : IsUniformizer π p e)
   (hH : ∀ k : ℕ, ((k : O) + 1) * coeff (k + 1) H = π ^ (k + 1) * coeff k w)
 

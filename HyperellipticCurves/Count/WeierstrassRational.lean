@@ -41,7 +41,7 @@ section WeierstrassDiskRational
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [CompleteSpace O] [T2Space O]
   [IsAdicComplete (maximalIdeal O) O]
   [IsAlgClosed (ResidueField O)] [Invertible (2 : O)] {C : HyperellipticCurve O} [C.IsOdd]
   {ω xQ yQ : O} {m : O⟦X⟧} {m₀ : O} {uτ vτ w c₁ c₂ : O[X]}
@@ -118,7 +118,7 @@ section WeierstrassDiskWrappers
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [CompleteSpace O] [T2Space O]
   [IsAdicComplete (maximalIdeal O) O]
   [IsAlgClosed (ResidueField O)] [Invertible (2 : O)] {C : HyperellipticCurve O} [C.IsOdd]
   {ω xQ yQ : O} {m : O⟦X⟧} {m₀ : O} {uτ vτ w c₁ c₂ : O[X]}

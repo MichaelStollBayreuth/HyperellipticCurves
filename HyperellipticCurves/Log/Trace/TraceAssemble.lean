@@ -72,7 +72,6 @@ section Assemble
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {n : ℕ} {f uτ vτ w c₁ c₂ : O[X]}
   [NeZero (2 : FractionRing O)]
   [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]

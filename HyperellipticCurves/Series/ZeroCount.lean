@@ -65,7 +65,7 @@ theorem natDegree_eq_order_map {h : O⟦X⟧} {W : Polynomial O} {u : O⟦X⟧}
   rfl
 
 variable [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+  [CompleteSpace O] [T2Space O]
 
 variable {z₀ : O} (hz₀ : z₀ ∈ maximalIdeal O)
 

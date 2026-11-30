@@ -48,7 +48,7 @@ section Assemble
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
-  [T2Space O] [IsTopologicalRing O] [IsDomain O]
+  [T2Space O] [IsDomain O]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}
   {A : Fin n → MvPowerSeries (Fin n ⊕ Fin n) O} {a b : Fin n → O}
   (hu : u.Monic) (hne : u.natDegree = n) (hv : v.degree < u.degree)

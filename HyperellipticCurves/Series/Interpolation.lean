@@ -137,14 +137,13 @@ private lemma hasEval_optionElim {σ : Type*} {z : σ → O} (hz : MvPowerSeries
 
 end MvPSeries
 
-variable [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
+variable [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 namespace MvPSeries
 
 section optionStep
 
 variable {σ : Type*}
-
 
 -- the Fubini step: evaluation at an extended point computes the collapse
 private lemma eval_optionElim {z : σ → O} (hz : MvPowerSeries.HasEval z) {t : O}

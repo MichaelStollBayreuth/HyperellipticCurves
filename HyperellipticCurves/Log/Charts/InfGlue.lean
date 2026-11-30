@@ -160,7 +160,7 @@ section InfChartEval
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {f uτ vτ : O[X]}
+  {f uτ vτ : O[X]}
 
 variable {w c₁ c₂ : O[X]}
 
@@ -252,8 +252,7 @@ open MvPowerSeries ChabautyColeman.MvPSeries ChabautyColeman.FractionTopology
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-  [IsAdicComplete (maximalIdeal O) O] [CharZero (FractionRing O)]
+  [CompleteSpace O] [T2Space O] [IsAdicComplete (maximalIdeal O) O] [CharZero (FractionRing O)]
   [IsAlgClosed (ResidueField O)] [NeZero (2 : ResidueField O)] [NeZero (2 : FractionRing O)]
   {f uτ vτ w c₁ c₂ : O[X]}
   {Aτ : Fin uτ.natDegree → MvPowerSeries (Fin uτ.natDegree ⊕ Fin uτ.natDegree) O}

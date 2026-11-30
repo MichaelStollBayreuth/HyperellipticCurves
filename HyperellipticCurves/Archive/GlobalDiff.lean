@@ -533,7 +533,6 @@ open scoped PowerSeries
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {K : Type*} [Field K] [CharZero K] [NeZero (2 : K)] {ψ : O →+* K} {n : ℕ}
   {f : O[X]} {a b xQ yQ : O} {m : O⟦X⟧} {m₀ : O} {uτ vτ w c₁ c₂ : O[X]}
   {d : CantorCertData O⟦X⟧} {dτ : FoldCertData (MvPowerSeries (Fin n ⊕ Fin n) O) n}

@@ -45,8 +45,7 @@ namespace ChabautyColeman
 section InfEval
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
-  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {f : O[X]}
+  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] {f : O[X]}
 
 /-- Evaluation at a maximal-ideal point commutes with polynomial evaluation at a series. -/
 theorem eval_aeval (p : O[X]) (u : O⟦X⟧) {z₀ : O} (hz₀ : z₀ ∈ maximalIdeal O) :
@@ -74,8 +73,7 @@ end InfEval
 section InfEvalDVR
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [UniformSpace O]
-  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {f : O[X]}
+  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] {f : O[X]}
 
 /-- **The two infinity-disk parametrizations agree**: the Hensel root `infRoot` at
 parameter `z₀` is the evaluation of the infinity coordinate series. -/
@@ -88,8 +86,7 @@ end InfEvalDVR
 section InfEvalNeZero
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
-  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {f : O[X]}
+  [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O] {f : O[X]}
 
 theorem eval_infSeries_ne_zero (hf : f.Monic) {z₀ : O} (hz₀ : z₀ ∈ maximalIdeal O)
     (hz₀0 : z₀ ≠ 0) : PSeries.eval z₀ (infSeries hf) ≠ 0 := by
@@ -316,7 +313,7 @@ open nonZeroDivisors
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O] {f uτ vτ : O[X]}
+  {f uτ vτ : O[X]}
   [NeZero (2 : FractionRing O)]
   [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
   [Fact (Squarefree (f.map (algebraMap O (FractionRing O))))]
@@ -415,7 +412,7 @@ section InfRedJ
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O] {f : O[X]}
+  [CompleteSpace O] [T2Space O] {f : O[X]}
 
 /-- The infinity-disk point at parameter `z₀ ≠ 0`, in coordinates from the coordinate
 series, lies on the curve. -/

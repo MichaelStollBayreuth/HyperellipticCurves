@@ -248,7 +248,6 @@ section KzAssembleInf
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
-  [IsTopologicalRing O]
   {K : Type*} [Field K] [CharZero K] [NeZero (2 : K)] {ψ : O →+* K}
   {f uτ vτ w c₁ c₂ : O[X]}
   {dF : FoldCertData (MvPowerSeries (Fin uτ.natDegree ⊕ Fin uτ.natDegree) O) uτ.natDegree}

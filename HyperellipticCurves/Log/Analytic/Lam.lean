@@ -44,8 +44,7 @@ open ChabautyColeman.MvPSeries FormalGroupLaw
 
 variable {O : Type u'} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O]
-  [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
+  [CompleteSpace O] [T2Space O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
   [CharZero (FractionRing O)] [IsAlgClosed (ResidueField O)]
   [NeZero (2 : ResidueField O)] [NeZero (2 : FractionRing O)]
   {n : ℕ} {f u v w c₁ c₂ : O[X]}
