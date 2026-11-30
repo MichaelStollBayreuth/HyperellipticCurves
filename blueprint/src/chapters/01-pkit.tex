@@ -236,7 +236,8 @@ group laws below parametrize residue polydisks of a group and inherit inverses f
 
 \begin{remark}[Formalization]
 The monoid of points (\texttt{ChabautyColeman.FormalGroupLaw.Points}) is formalized in
-\texttt{HyperellipticCurves.Archive.FormalGroupPoints}; the main theorems do not depend on it,
+\texttt{EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Points}; the main theorems do not depend
+on it,
 since the main development works with the evaluated identities directly, in the $\pi$-scaled
 form of Theorem~\ref{thm:log-iso}.
 \end{remark}
@@ -266,7 +267,7 @@ topological coefficient ring.
 \label{def:fgl-diff}
 \lean{ChabautyColeman.FormalGroupLaw.diffMatrix,
   ChabautyColeman.FormalGroupLaw.diffMatrix_map_constantCoeff,
-  ChabautyColeman.FormalGroupLaw.isUnit_diffMatrix}
+  ChabautyColeman.FormalGroupLaw.isUnit_det_diffMatrix}
 \leanok
 \uses{def:fgl, lem:pderiv}
 $M(X) := (\partial F/\partial Y)(X,0) \in \mathrm{GL}_n(O[[X]])$: applying the chain

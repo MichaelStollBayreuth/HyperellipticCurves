@@ -5,12 +5,12 @@ Authors: Michael Stoll
 -/
 module
 
+public import EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Basic
 public import HyperellipticCurves.Curve.TraceDiff
 public import HyperellipticCurves.Log.Fold.FtauFoldBasic
 public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Substitution
-public import HyperellipticCurves.Series.FormalGroupLaw.Basic
 
 import HyperellipticCurves.Log.Trace.TraceFtau
 import HyperellipticCurves.Mathlib.Algebra.Ring.Units

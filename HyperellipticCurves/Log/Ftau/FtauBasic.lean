@@ -9,6 +9,8 @@ public import HyperellipticCurves.Log.Ftau.Ftau
 public import HyperellipticCurves.Series.Interpolation
 public import Mathlib.RingTheory.Localization.FractionRing
 
+import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv
+
 /-!
 # Towards the basic laws of the translated group law (blueprint `lem:Ftau-basic`)
 

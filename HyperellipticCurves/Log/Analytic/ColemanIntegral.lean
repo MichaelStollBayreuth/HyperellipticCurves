@@ -86,8 +86,7 @@ section Summability
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [UniformSpace O] [Fact (IsAdic (IsLocalRing.maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [T2Space O] [IsTopologicalRing O] [CharZero (FractionRing O)]
-  {ι : Type*} [Fintype ι] [DecidableEq ι] {π : O} {p e : ℕ}
+  [CompleteSpace O] [T2Space O] {ι : Type*} [Fintype ι] [DecidableEq ι] {π : O} {p e : ℕ}
 
 /-- **Joint summability of the Coleman-integral double family** over `K = FractionRing O`.
 For a formal group law `Φ`, an integral path `ζ` (vanishing constant term), and a disk point
@@ -106,7 +105,6 @@ theorem summable_logSubstFamily (Φ : FormalGroupLaw O ι) (hram : IsUniformizer
         * (algebraMap O (FractionRing O) z₀) ^ dk.2) := by
   set f := algebraMap O (FractionRing O)
   have hfinj : Function.Injective f := FaithfulSMul.algebraMap_injective O (FractionRing O)
-  have hfp : f (p : O) ≠ 0 := algebraMap_natCast_prime_ne_zero hram.prime
   obtain ⟨w, hw⟩ : π ∣ z₀ := hram.mem_iff.mp hz₀
   set ηd : (ι →₀ ℕ) → O⟦X⟧ := fun d ↦ d.prod fun s j ↦ ζ s ^ j
   have hcoeffK (d : ι →₀ ℕ) (k : ℕ) :
@@ -115,7 +113,7 @@ theorem summable_logSubstFamily (Φ : FormalGroupLaw O ι) (hram : IsUniformizer
   have hord (d : ι →₀ ℕ) {k : ℕ} (hk : k < d.degree) : PowerSeries.coeff k (ηd d) = 0 :=
     coeff_finsuppProd_eq_zero_of_lt_degree hζ0 d hk
   set g : (ι →₀ ℕ) × ℕ → O := fun dk ↦
-    coeff dk.1 (Φ.scaledLog hram hpe f hfp i) * PowerSeries.coeff dk.2 (ηd dk.1)
+    coeff dk.1 (Φ.scaledLog hram hpe f i) * PowerSeries.coeff dk.2 (ηd dk.1)
       * w ^ dk.2 * π ^ (dk.2 - dk.1.degree) with hg
   have hbfg : (fun dk ↦ coeff dk.1 ((Φ.map f).log i)
         * PowerSeries.coeff dk.2
@@ -124,23 +122,23 @@ theorem summable_logSubstFamily (Φ : FormalGroupLaw O ι) (hram : IsUniformizer
     funext ⟨d, k⟩
     simp only [hg, hcoeffK]
     by_cases hk : d.degree ≤ k
-    · rw [map_mul, map_mul, map_mul, map_pow, map_pow, Φ.coeff_scaledLog_map hram hpe hfp i d,
+    · rw [map_mul, map_mul, map_mul, map_pow, map_pow, Φ.coeff_scaledLog_map hram hpe f i d,
         hw, map_mul, mul_pow, ← pow_mul_pow_sub (f π) hk]
       ring
     · simp [hord d (not_le.mp hk)]
   rw [hbfg]
   have hmem_scaledLog (d : ι →₀ ℕ) :
-      coeff d (Φ.scaledLog hram hpe f hfp i)
+      coeff d (Φ.scaledLog hram hpe f i)
         ∈ maximalIdeal O ^ (d.degree - e * multiplicity p d.degree) := by
-    obtain ⟨c, hcmem, hc⟩ := Φ.coeff_log_map_scale hram hpe f hfp i d
-    rwa [hfinj ((Φ.coeff_scaledLog_map hram hpe hfp i d).trans hc)]
+    obtain ⟨c, hcmem, hc⟩ := Φ.coeff_log_map_scale hram hpe f i d
+    rwa [hfinj ((Φ.coeff_scaledLog_map hram hpe f i d).trans hc)]
   set ex : (ι →₀ ℕ) × ℕ → ℕ :=
     fun dk ↦ max dk.2 dk.1.degree - e * multiplicity p dk.1.degree with hex
   have hgmem : ∀ dk, g dk ∈ maximalIdeal O ^ ex dk := by
     intro ⟨d, k⟩
     by_cases hk : d.degree ≤ k
     · have hvle := Nat.mul_multiplicity_le_of_lt hpe d.degree
-      have h1 : coeff d (Φ.scaledLog hram hpe f hfp i)
+      have h1 : coeff d (Φ.scaledLog hram hpe f i)
           * PowerSeries.coeff k (ηd d) * w ^ k
           ∈ maximalIdeal O ^ (d.degree - e * multiplicity p d.degree) :=
         Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ (hmem_scaledLog d))
@@ -299,12 +297,10 @@ theorem hasSum_algebraMap_Lam (hf : f.Monic) (hdeg : 0 < f.natDegree)
       (algebraMap O (FractionRing O)
         (Lam hu hne hv hw hbez hf hdeg hfdeg hsq hroot hcc ha hbv
           hsplit hunit hd hram hpe c i)) := by
-  have hfp : algebraMap O (FractionRing O) (p : O) ≠ 0 :=
-    algebraMap_natCast_prime_ne_zero hram.prime
   have H := hasSum_algebraMap_evalT_scaledLog
     (ftauFoldFGL hu hne hv hw hbez hf
       ((hf.natDegree_map (algebraMap O (FractionRing O))).symm.trans hfdeg) hroot hcc ha hbv
-      hd hram.maximalIdeal_eq hram.ne_zero_of_charZero_fractionRing hsplit hunit) hram hpe hfp
+      hd hram.maximalIdeal_eq hram.ne_zero_of_charZero_fractionRing hsplit hunit) hram hpe
     (kerScaledCoords hu hne hv hw hbez hf hdeg hfdeg hsq hram c) i
   simp only [kerScaledCoords_spec hu hne hv hw hbez hf hdeg hfdeg hsq hram c] at H
   exact H

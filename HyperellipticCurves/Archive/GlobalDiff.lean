@@ -9,6 +9,7 @@ public import HyperellipticCurves.Archive.DiskExpand
 public import HyperellipticCurves.Log.Charts.DiskIdentification
 public import HyperellipticCurves.Log.Ftau.DeltaRational
 
+import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv
 import HyperellipticCurves.Log.Trace.TraceDisk
 
 /-!
@@ -736,7 +737,7 @@ theorem exists_globN
           (phiZeta f a b xQ yQ m m₀ uτ vτ d (Fin.cast hne.symm j'))) = ζK from
         funext fun j' ↦ (hζK j').symm]
   -- invert over the function field
-  have hTunit := (Matrix.isUnit_iff_isUnit_det _).mp Φψ.isUnit_diffMatrix
+  have hTunit := Φψ.isUnit_det_diffMatrix
   have hTmul : Φψ.diffMatrix * Φψ.diffMatrix⁻¹ = 1 := Matrix.mul_nonsing_inv _ hTunit
   set σh : MvPowerSeries (Fin n) K →+* FractionRing (PowerSeries K) :=
     (algebraMap (PowerSeries K) (FractionRing (PowerSeries K))).comp

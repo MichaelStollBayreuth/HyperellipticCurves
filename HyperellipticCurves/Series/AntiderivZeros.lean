@@ -9,6 +9,7 @@ public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.MaximalIdeal.Basi
 public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import HyperellipticCurves.Series.Strassmann
 
+import EllipticCurves.Mathlib.Chabauty.LocalRing
 import HyperellipticCurves.Mathlib.NumberTheory.Padics.PadicVal.Defs
 
 /-!
@@ -115,7 +116,8 @@ include hpe in
 is divisible by `π^(k + 1 - e·v_p(k + 1))`. -/
 lemma pow_dvd_coeff_antideriv (k : ℕ) :
     π ^ (k + 1 - e * multiplicity p (k + 1)) ∣ coeff (k + 1) H := by
-  obtain ⟨u, hu⟩ := exists_units_natCast_eq hram.prime hram.natCast_mem k.succ_ne_zero
+  obtain ⟨u, hu⟩ :=
+    exists_natCast_eq_pow_multiplicity_mul_unit hram.prime hram.natCast_mem k.succ_ne_zero
   set v := multiplicity p (k + 1)
   obtain ⟨c, hcmem, hc⟩ := hram.exists_pow_eq (v := v) (k := k + 1)
     (by lia [Nat.mul_multiplicity_le_of_lt hpe (k + 1)])

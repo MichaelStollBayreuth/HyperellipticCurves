@@ -121,7 +121,7 @@ private theorem exists_coeff_eq_of_antideriv [CharZero O] (hram : IsUniformizer 
   exact ⟨H, hH, fun k ↦ hGW ▸ algebraMap_coeff_eq_coeff_antideriv hH hH0 k⟩
 
 variable [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O]
 
 /-- **The value of an antiderivative on a disk is a value of the substituted series**: the
 sum over `K = Frac O` of `G` at the point `π·u` of the maximal ideal is the value at `u` of
@@ -147,7 +147,7 @@ section DiskBound
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
   [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
-  [IsUniformAddGroup O] [CompleteSpace O] [IsTopologicalRing O]
+  [IsUniformAddGroup O] [CompleteSpace O]
   {π : O} {p e : ℕ} (hram : IsUniformizer π p e) (hpe : e + 1 < p)
 
 include hram hpe in

@@ -5,6 +5,7 @@ Authors: Michael Stoll
 -/
 module
 
+public import EllipticCurves.Mathlib.Chabauty.AdicTopology
 public import HyperellipticCurves.Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
@@ -29,9 +30,9 @@ whole `p`-adic kit:
 `O` is a complete Hausdorff uniform ring that is local with `𝔪`-adic topology
 (`[Fact (IsAdic (maximalIdeal O))]`). The model case is `O = ℤ_p`
 (`PadicInt.instFactIsAdic`); rings of integers of finite extensions of `ℚ_p` also
-qualify. From the `Fact` we derive `IsLinearTopology O O` and topological nilpotency of
-the points of `𝔪` (`ChabautyColeman.PSeries.hasEval_of_mem`), which is what Mathlib's
-evaluation machinery consumes.
+qualify. The `Fact` gives `IsLinearTopology O O` (`IsLocalRing.instIsLinearTopology`) and
+topological nilpotency of the points of `𝔪` (`ChabautyColeman.PSeries.hasEval_of_mem`), which is
+what Mathlib's evaluation machinery consumes.
 
 The evaluation calculus: evaluation is a ring homomorphism
 (`ChabautyColeman.PSeries.evalRingHom`); it is compatible with the composition
@@ -94,16 +95,10 @@ theorem comp_eq_eval₂ (k h : O⟦X⟧) : comp k h = PowerSeries.eval₂ (C (R 
 
 variable [IsLocalRing O] [Fact (IsAdic (maximalIdeal O))]
 
-instance instIsLinearTopology : IsLinearTopology O O :=
-  (Fact.out : IsAdic (maximalIdeal O)).isLinearTopology
-
-instance instNonarchimedeanRing : NonarchimedeanRing O :=
-  (Fact.out : IsAdic (maximalIdeal O)).nonarchimedeanRing
-
 /-- In a linearly topologized ring, multiplying a null sequence by an arbitrary
 sequence gives a null sequence. Mathlib's `IsLinearTopology.tendsto_mul_zero_of_left` says the
 same, but under `[IsLinearTopology Oᵐᵒᵖ O]`, which does not synthesize from the adic
-`IsLinearTopology O O` instance above. -/
+instance `IsLocalRing.instIsLinearTopology` of `IsLinearTopology O O`. -/
 theorem tendsto_mul_zero_of_tendsto_zero {ι : Type*} {l : Filter ι} {f g : ι → O}
     (hf : Tendsto f l (𝓝 0)) : Tendsto (fun k ↦ f k * g k) l (𝓝 0) := by
   rw [IsLinearTopology.hasBasis_ideal.tendsto_right_iff] at hf ⊢

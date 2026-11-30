@@ -15,7 +15,6 @@ public import HyperellipticCurves.Archive.ExpConverge
 public import HyperellipticCurves.Archive.ExpInj
 public import HyperellipticCurves.Archive.FoldRational
 public import HyperellipticCurves.Archive.FormalGroupExp
-public import HyperellipticCurves.Archive.FormalGroupPoints
 public import HyperellipticCurves.Archive.FuncExpansionInf
 public import HyperellipticCurves.Archive.GaloisAction
 public import HyperellipticCurves.Archive.GlobalChart
@@ -31,7 +30,6 @@ public import HyperellipticCurves.Archive.Mathlib.Algebra.QuadraticAlgebra.Defs
 public import HyperellipticCurves.Archive.Mathlib.Algebra.Squarefree.Basic
 public import HyperellipticCurves.Archive.Mathlib.FieldTheory.IsAlgClosed.Basic
 public import HyperellipticCurves.Archive.Mathlib.FieldTheory.RatFunc.Degree
-public import HyperellipticCurves.Archive.Mathlib.RingTheory.MvPowerSeries.CompositionalInverse
 public import HyperellipticCurves.Archive.Mathlib.RingTheory.PowerSeries.Basic
 public import HyperellipticCurves.Archive.Mathlib.RingTheory.PowerSeries.Order
 public import HyperellipticCurves.Archive.OmegaRegular
@@ -274,8 +272,6 @@ public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.ResidueField.Basi
 public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import HyperellipticCurves.Mathlib.RingTheory.Localization.Defs
 public import HyperellipticCurves.Mathlib.RingTheory.Localization.FractionRing
-public import HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Derivative
-public import HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Rename
 public import HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Substitution
 public import HyperellipticCurves.Mathlib.RingTheory.Nakayama
 public import HyperellipticCurves.Mathlib.RingTheory.Norm.AdjoinRoot
@@ -310,9 +306,6 @@ public import HyperellipticCurves.RedJ.ReductionIdeal
 public import HyperellipticCurves.RedJ.Stability
 public import HyperellipticCurves.RedJ.Tower
 public import HyperellipticCurves.Series.AntiderivZeros
-public import HyperellipticCurves.Series.FormalGroupLaw
-public import HyperellipticCurves.Series.FormalGroupLaw.Basic
-public import HyperellipticCurves.Series.FormalGroupLaw.Invariance
 public import HyperellipticCurves.Series.FormalGroupLaw.Log
 public import HyperellipticCurves.Series.FractionTopology
 public import HyperellipticCurves.Series.HenselRoot

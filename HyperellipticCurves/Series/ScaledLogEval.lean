@@ -35,8 +35,7 @@ open ChabautyColeman.MvPSeries ChabautyColeman.FractionTopology
 namespace ChabautyColeman
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-  [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O]
-  [CompleteSpace O] [IsTopologicalRing O]
+  [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsUniformAddGroup O] [CompleteSpace O]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {π : O} {p e : ℕ}
 
 /-- **Transport of the scaled-logarithm evaluation to the fraction field**: the integral value
@@ -47,18 +46,16 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 `p`-adic Coleman-integral value of the logarithm as the image of the integral `O`-level
 value. -/
 theorem hasSum_algebraMap_evalT_scaledLog (Φ : FormalGroupLaw O ι)
-    (hram : IsUniformizer π p e)
-    (hpe : e + 1 < p) (hfp : algebraMap O (FractionRing O) (p : O) ≠ 0)
-    (y : ι → O) (i : ι) :
+    (hram : IsUniformizer π p e) (hpe : e + 1 < p) (y : ι → O) (i : ι) :
     HasSum (fun d : ι →₀ ℕ ↦ coeff d ((Φ.map (algebraMap O (FractionRing O))).log i)
         * d.prod fun s k ↦ algebraMap O (FractionRing O) (π * y s) ^ k)
       (algebraMap O (FractionRing O)
-        (evalT y (Φ.scaledLog hram hpe (algebraMap O (FractionRing O)) hfp i))) := by
+        (evalT y (Φ.scaledLog hram hpe (algebraMap O (FractionRing O)) i))) := by
   set f := algebraMap O (FractionRing O)
-  refine ((hasSum_evalT y (Φ.decay_scaledLog hram hpe hfp i)).map f
+  refine ((hasSum_evalT y (Φ.decay_scaledLog hram hpe f i)).map f
     continuous_algebraMap).congr_fun fun d ↦ ?_
   simp only [Function.comp_apply, map_mul, map_finsuppProd, map_pow]
-  rw [Φ.coeff_scaledLog_map hram hpe hfp i d]
+  rw [Φ.coeff_scaledLog_map hram hpe f i d]
   have hprod : (d.prod fun s k ↦ (f π * f (y s)) ^ k)
       = f π ^ d.degree * d.prod fun s k ↦ f (y s) ^ k := by
     simp only [Finsupp.prod, Finsupp.degree_apply, mul_pow, Finset.prod_mul_distrib,

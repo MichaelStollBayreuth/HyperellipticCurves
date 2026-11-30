@@ -14,16 +14,19 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Multiplicity
 
--- For the proofs only: `Nat.pow_dvd_iff_le_multiplicity` and `Nat.multiplicity_le_self`, through
+-- For the proofs only: the `p`-part of a natural number in a local ring, and
+-- `Nat.pow_dvd_iff_le_multiplicity` and `Nat.multiplicity_le_self` through
 -- `Mathlib.NumberTheory.Padics.PadicVal.Basic`.
+import EllipticCurves.Mathlib.Chabauty.LocalRing
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 # Natural numbers in a local ring of residue characteristic `p`, and uniformizers
 
 In a local ring `O` whose maximal ideal contains a prime `p` (equivalently, of residue
-characteristic `p`), every natural number prime to `p` is a unit. Splitting off the `p`-part
-accordingly writes a nonzero `n` as `p ^ v_p(n)` times a unit, whence `n ∣ p ^ n`.
+characteristic `p`), a nonzero natural number `n` is `p ^ v_p(n)` times a unit
+(`IsLocalRing.exists_natCast_eq_pow_multiplicity_mul_unit`, in
+`EllipticCurves.Mathlib.Chabauty.LocalRing`), whence `n ∣ p ^ n`.
 
 `IsLocalRing.IsUniformizer π p e` packages the situation of a local ring in which `π` generates
 the maximal ideal, `p` is the residue characteristic and the absolute ramification index is at
@@ -37,8 +40,6 @@ denominator `p ^ v` for a loss of `e * v` in the `π`-adic order.
 
 ## Main statements
 
-* `IsLocalRing.isUnit_natCast_of_not_dvd`: natural numbers prime to `p` are units.
-* `IsLocalRing.exists_units_natCast_eq`: `n = p ^ v_p(n) * u` for a unit `u`.
 * `IsLocalRing.natCast_dvd_pow_self`: `(n : O) ∣ p ^ n` for `n ≠ 0`.
 * `IsLocalRing.IsUniformizer.exists_pow_eq`: for `e * v ≤ k`, `π ^ k = p ^ v * c` with `c` in
   `𝔪 ^ (k - e * v)`.
@@ -54,40 +55,12 @@ namespace IsLocalRing
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] {p : ℕ}
 
-/-- Integers prime to `p` are units in a local ring whose maximal ideal contains `p`
-(equivalently, of residue characteristic `p`). -/
-theorem isUnit_natCast_of_not_dvd (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) {n : ℕ}
-    (hn : ¬ p ∣ n) :
-    IsUnit (n : O) := by
-  by_contra hu
-  have hmem : (n : O) ∈ maximalIdeal O := hu
-  obtain ⟨a, b, hab⟩ := (hp.coprime_iff_not_dvd.mpr hn).symm.cast (R := O)
-  have h1 : (1 : O) ∈ maximalIdeal O := by
-    rw [← hab]
-    exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hmem) (Ideal.mul_mem_left _ _ hpmem)
-  exact (maximalIdeal.isMaximal O).ne_top (Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one)
-
-/-- **Factoring a natural number by its `p`-part**: in a local ring whose maximal ideal contains
-the prime `p`, the prime-to-`p` part of `n ≠ 0` is a unit. -/
-theorem exists_units_natCast_eq (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) {n : ℕ}
-    (hn : n ≠ 0) :
-    ∃ u : Oˣ, (n : O) = (p : O) ^ multiplicity p n * u := by
-  set v := multiplicity p n
-  obtain ⟨c, hc⟩ : p ^ v ∣ n := pow_multiplicity_dvd p n
-  have hnd : ¬ p ∣ c := fun hd ↦ by
-    have hdvd : p ^ (v + 1) ∣ n := by
-      rw [hc, pow_succ]
-      exact mul_dvd_mul_left _ hd
-    lia [(Nat.pow_dvd_iff_le_multiplicity hp.ne_one hn).mp hdvd]
-  obtain ⟨u, hu⟩ := isUnit_natCast_of_not_dvd hp hpmem hnd
-  exact ⟨u, by rw [hu, hc]; push_cast; ring⟩
-
 /-- **Every nonzero natural number divides the like power of `p`** in a local ring whose maximal
 ideal contains the prime `p`: `n = p^{v_p(n)}·unit` and `v_p(n) ≤ n`. -/
 theorem natCast_dvd_pow_self (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) {n : ℕ}
     (hn : n ≠ 0) :
     (n : O) ∣ (p : O) ^ n := by
-  obtain ⟨u, hu⟩ := exists_units_natCast_eq hp hpmem hn
+  obtain ⟨u, hu⟩ := exists_natCast_eq_pow_multiplicity_mul_unit hp hpmem hn
   rw [hu, u.isUnit.mul_right_dvd]
   exact pow_dvd_pow _ (Nat.multiplicity_le_self n)
 
@@ -149,7 +122,7 @@ theorem exists_pow_eq {v k : ℕ} (hk : e * v ≤ k) :
 /-- A nonzero natural number divides `π ^ k` as soon as `e·v_p(n) ≤ k`. -/
 theorem natCast_dvd_pow {n : ℕ} (hn : n ≠ 0) {k : ℕ} (hk : e * multiplicity p n ≤ k) :
     (n : O) ∣ π ^ k := by
-  obtain ⟨u, hu⟩ := exists_units_natCast_eq h.prime h.natCast_mem hn
+  obtain ⟨u, hu⟩ := exists_natCast_eq_pow_multiplicity_mul_unit h.prime h.natCast_mem hn
   obtain ⟨c, -, hc⟩ := h.exists_pow_eq hk
   rw [hu, hc]
   exact mul_dvd_mul_left _ u.isUnit.dvd

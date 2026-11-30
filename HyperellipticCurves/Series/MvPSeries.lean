@@ -5,42 +5,33 @@ Authors: Michael Stoll
 -/
 module
 
-public import HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Derivative
-public import HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Substitution
+public import EllipticCurves.Mathlib.Chabauty.MvPSeries
 public import HyperellipticCurves.Series.PSeries
-public import Mathlib.RingTheory.MvPowerSeries.Evaluation
-public import Mathlib.RingTheory.MvPowerSeries.Substitution
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
+import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 
 /-!
-# The p-adic kit: multivariate evaluation
+# The p-adic kit: evaluation of power series with decaying coefficients
 
-Evaluation of a multivariate power series `h ∈ O⟦z_s : s ∈ σ⟧` at a family of points of
-the maximal ideal (`ChabautyColeman.MvPSeries.eval`), as a thin layer over Mathlib's
-`MvPowerSeries.eval₂`, in the standing setting of the `p`-adic kit
-(`HyperellipticCurves.Series.PSeries`). For a finite index type, any family in the maximal ideal is
-a legitimate evaluation point (`ChabautyColeman.MvPSeries.hasEval_of_mem`); evaluation is a ring
-homomorphism (`ChabautyColeman.MvPSeries.evalRingHom`) computed by a convergent sum
-(`ChabautyColeman.MvPSeries.hasSum_eval`).
-
-Composition: Mathlib's formal substitution `MvPowerSeries.subst` is continuous for the
-product topologies (`MvPowerSeries.continuous_subst'` — each coefficient of
-`subst a f` is a fixed finite linear combination of coefficients of `f`, by
-`MvPowerSeries.coeff_subst_finite` applied to the all-ones series), whence evaluation of
-a substitution is evaluation at the evaluated family
-(`ChabautyColeman.MvPSeries.eval_subst`, via uniqueness of continuous algebra
-homomorphisms `MvPowerSeries.aeval_unique`), and the evaluated family is itself a
-legitimate evaluation point (`ChabautyColeman.MvPSeries.hasEval_eval`).
-
-The chain rule for formal partial derivatives under substitution is `MvPowerSeries.pderiv_subst`
-(`HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Derivative`).
+`EllipticCurves.Mathlib.Chabauty.MvPSeries` sets up the evaluation
+`ChabautyColeman.MvPSeries.eval` of a multivariate power series `h ∈ O⟦z_s : s ∈ σ⟧` at a family
+of points of the maximal ideal, in the standing setting of the `p`-adic kit
+(`HyperellipticCurves.Series.PSeries`): it is a ring homomorphism
+(`ChabautyColeman.MvPSeries.evalRingHom`), computed by a convergent sum
+(`ChabautyColeman.MvPSeries.hasSum_eval`) and compatible with Mathlib's formal substitution
+`MvPowerSeries.subst` (`ChabautyColeman.MvPSeries.eval_subst`).
 
 For power series whose coefficients *decay* (tend to `0` cofinitely), evaluation
 converges at *any* family of points of `O` — not only those in the maximal ideal —
 because the terms tend to `0` for a bounded point family; this is
-`ChabautyColeman.MvPSeries.evalT`, agreeing with `eval` where the latter converges
-(`ChabautyColeman.MvPSeries.evalT_eq_eval`).
+`ChabautyColeman.MvPSeries.evalT`. On series with decaying coefficients it is additive and
+multiplicative (`ChabautyColeman.MvPSeries.evalT_add`, `ChabautyColeman.MvPSeries.evalT_mul`)
+and compatible with substitution (`ChabautyColeman.MvPSeries.evalT_subst`), and it agrees with
+`eval` where the latter converges (`ChabautyColeman.MvPSeries.evalT_eq_eval`). A series whose
+coefficients lie in powers of the maximal ideal with exponents tending to `∞` has decaying
+coefficients (`ChabautyColeman.MvPSeries.tendsto_coeff_zero_of_mem_pow`).
 
 Blueprint nodes: `def:mv-eval`, `def:mv-evalT`.
 -/
@@ -65,30 +56,9 @@ namespace MvPSeries
 
 variable {σ : Type*} {O : Type*} [CommRing O] [UniformSpace O]
 
-/-- Evaluation of a multivariate power series at a family of points of the maximal
-ideal: the convergent sum `∑ a_d z₀^d` (junk if the series does not converge). -/
-noncomputable def eval (z₀ : σ → O) (h : MvPowerSeries σ O) : O :=
-  MvPowerSeries.eval₂ (RingHom.id O) z₀ h
-
 theorem eval_eq_eval₂ (z₀ : σ → O) (h : MvPowerSeries σ O) :
     eval z₀ h = MvPowerSeries.eval₂ (RingHom.id O) z₀ h :=
   rfl
-
-@[simp]
-theorem eval_coe (f : MvPolynomial σ O) (z₀ : σ → O) :
-    eval z₀ (f : MvPowerSeries σ O) = MvPolynomial.eval z₀ f := by
-  rw [eval_eq_eval₂, eval₂_coe, MvPolynomial.eval₂_id]
-
-@[simp]
-theorem eval_C (r : O) (z₀ : σ → O) : eval z₀ (C r) = r :=
-  eval₂_C _ _ r
-
-@[simp]
-theorem eval_X (z₀ : σ → O) (s : σ) : eval z₀ (X s) = z₀ s :=
-  eval₂_X _ _ s
-
-@[simp]
-theorem eval_zero (z₀ : σ → O) : eval z₀ (0 : MvPowerSeries σ O) = 0 := by simpa using eval_C 0 z₀
 
 /-- Evaluation of a multivariate power series with decaying coefficients at an arbitrary
 family of points of `O` (junk if the defining series does not converge). Unlike
@@ -180,15 +150,6 @@ private lemma continuous_substAlgHom {τ : Type*} {a : τ → MvPowerSeries σ O
 end topologicalRing
 
 variable [IsLocalRing O] [Fact (IsAdic (maximalIdeal O))]
-
-/-- Families of points of the maximal ideal, indexed by a finite type, are legitimate
-evaluation points for multivariate power series. -/
-theorem hasEval_of_mem [Finite σ] {z₀ : σ → O} (hz₀ : ∀ i, z₀ i ∈ maximalIdeal O) :
-    MvPowerSeries.HasEval z₀ where
-  hpow i := (Fact.out : IsAdic (maximalIdeal O)).isTopologicallyNilpotent_of_mem (hz₀ i)
-  tendsto_zero := by
-    rw [Filter.cofinite_eq_bot]
-    exact tendsto_bot
 
 /-- A sufficient condition for the coefficients of a multivariate power series to decay
 (hence for `evalT` to converge): each coefficient lies in a power of the maximal ideal
@@ -405,31 +366,9 @@ theorem evalT_subst (z : τ → O) {a : σ → MvPowerSeries τ O} (ha_subst : M
 variable {z₀ : σ → O} (hz₀ : MvPowerSeries.HasEval z₀)
 
 include hz₀ in
-/-- The defining series of `MvPSeries.eval` converges. -/
-theorem hasSum_eval (h : MvPowerSeries σ O) :
-    HasSum (fun d : σ →₀ ℕ ↦ coeff d h * d.prod fun s e ↦ z₀ s ^ e) (eval z₀ h) :=
-  hasSum_eval₂ continuous_id hz₀ h
-
-include hz₀ in
-theorem eval_eq_tsum (h : MvPowerSeries σ O) :
-    eval z₀ h = ∑' d : σ →₀ ℕ, coeff d h * d.prod fun s e ↦ z₀ s ^ e :=
-  (hasSum_eval hz₀ h).tsum_eq.symm
-
-include hz₀ in
 /-- On a legitimate (point-nilpotent) evaluation point, `evalT` agrees with `eval`. -/
 theorem evalT_eq_eval (h : MvPowerSeries σ O) : evalT z₀ h = eval z₀ h :=
   (hasSum_eval hz₀ h).tsum_eq
-
-/-- Evaluation at a legitimate point, as a ring homomorphism. -/
-noncomputable def evalRingHom (hz₀ : MvPowerSeries.HasEval z₀) : MvPowerSeries σ O →+* O :=
-  MvPowerSeries.eval₂Hom (φ := RingHom.id O) continuous_id hz₀
-
-theorem coe_evalRingHom : ⇑(evalRingHom hz₀) = eval z₀ :=
-  coe_eval₂Hom (φ := RingHom.id O) continuous_id hz₀
-
-@[simp]
-theorem evalRingHom_apply (h : MvPowerSeries σ O) : evalRingHom hz₀ h = eval z₀ h :=
-  congrFun (coe_evalRingHom hz₀) h
 
 theorem evalRingHom_comp_C :
     (evalRingHom hz₀).comp (MvPowerSeries.C : O →+* MvPowerSeries σ O) = RingHom.id O :=
@@ -440,124 +379,7 @@ theorem comp_evalRingHom_comp_C {T : Type*} [Semiring T] (φ : O →+* T) :
     (φ.comp (evalRingHom hz₀)).comp (MvPowerSeries.C : O →+* MvPowerSeries σ O) = φ := by
   rw [RingHom.comp_assoc, evalRingHom_comp_C, RingHom.comp_id]
 
-theorem continuous_evalRingHom : Continuous (evalRingHom hz₀) := by
-  rw [coe_evalRingHom]
-  exact continuous_eval₂ (φ := RingHom.id O) continuous_id hz₀
-
 include hz₀
-
-theorem eval_add (h₁ h₂ : MvPowerSeries σ O) :
-    eval z₀ (h₁ + h₂) = eval z₀ h₁ + eval z₀ h₂ := by
-  simpa using map_add (evalRingHom hz₀) h₁ h₂
-
-theorem eval_mul (h₁ h₂ : MvPowerSeries σ O) :
-    eval z₀ (h₁ * h₂) = eval z₀ h₁ * eval z₀ h₂ := by
-  simpa using map_mul (evalRingHom hz₀) h₁ h₂
-
-theorem eval_pow (h : MvPowerSeries σ O) (n : ℕ) : eval z₀ (h ^ n) = eval z₀ h ^ n := by
-  simpa using map_pow (evalRingHom hz₀) h n
-
-theorem eval_sub (h₁ h₂ : MvPowerSeries σ O) :
-    eval z₀ (h₁ - h₂) = eval z₀ h₁ - eval z₀ h₂ := by
-  simpa using map_sub (evalRingHom hz₀) h₁ h₂
-
-/-- The value of a multivariate power series at a point of the maximal ideal is
-congruent to its constant coefficient modulo the maximal ideal. -/
-theorem eval_sub_constantCoeff_mem (hmem : ∀ i, z₀ i ∈ maximalIdeal O)
-    (h : MvPowerSeries σ O) :
-    eval z₀ h - constantCoeff h ∈ maximalIdeal O := by
-  classical
-  have htot := hasSum_eval hz₀ h
-  have hupd := htot.update 0 0
-  have hval (d : σ →₀ ℕ) : Function.update
-      (fun d : σ →₀ ℕ ↦ coeff d h * d.prod fun s e ↦ z₀ s ^ e) 0 0 d
-        ∈ maximalIdeal O := by
-    rcases eq_or_ne d 0 with rfl | hd
-    · simp
-    · rw [Function.update_of_ne hd]
-      obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.mpr hd
-      rw [Finsupp.prod, ← Finset.prod_erase_mul _ _ hi]
-      refine Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _ (Ideal.pow_mem_of_mem _ ?_ _ ?_))
-      · exact hmem i
-      · exact Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hi)
-  have hmemsum : (∑' d, Function.update
-      (fun d : σ →₀ ℕ ↦ coeff d h * d.prod fun s e ↦ z₀ s ^ e) 0 0 d)
-        ∈ maximalIdeal O :=
-    tsum_mem PSeries.isClosed_maximalIdeal hval
-  rw [hupd.tsum_eq] at hmemsum
-  simpa [Finsupp.prod_zero_index, zero_sub, neg_add_eq_sub] using hmemsum
-
-include hz₀ in
-/-- Values of a power series with constant coefficient in the maximal ideal lie in the
-maximal ideal. -/
-theorem eval_mem_maximalIdeal (hmem : ∀ i, z₀ i ∈ maximalIdeal O)
-    (h : MvPowerSeries σ O) (hcc : constantCoeff h ∈ maximalIdeal O) :
-    eval z₀ h ∈ maximalIdeal O := by
-  simpa using Ideal.add_mem _ (eval_sub_constantCoeff_mem hz₀ hmem h) hcc
-
-section algHomCompat
-
-variable {τ : Type*} {ψ : MvPowerSeries τ O →ₐ[O] MvPowerSeries σ O} (hψ : Continuous ψ)
-
-include hψ
-
-/-- The values of a continuous algebra homomorphism of power series rings at the
-variables form a legitimate evaluation point. -/
-theorem hasEval_eval_algHom :
-    MvPowerSeries.HasEval fun s ↦ eval z₀ (ψ (MvPowerSeries.X s)) := by
-  have hcont : Continuous ((MvPowerSeries.aeval hz₀).comp ψ) := by
-    rw [AlgHom.coe_comp]
-    exact (MvPowerSeries.continuous_aeval hz₀).comp hψ
-  have hXs : (fun s ↦ ((MvPowerSeries.aeval hz₀).comp ψ) (MvPowerSeries.X s))
-      = fun s ↦ eval z₀ (ψ (MvPowerSeries.X s)) := by
-    funext s
-    rw [AlgHom.comp_apply]
-    exact congrFun (MvPowerSeries.coe_aeval hz₀) _
-  exact hXs ▸ MvPowerSeries.HasEval.X.map hcont
-
-/-- Evaluation along a continuous algebra homomorphism of power series rings is
-evaluation at the images of the variables (by uniqueness of continuous algebra
-homomorphisms). -/
-theorem eval_algHom (h : MvPowerSeries τ O) :
-    eval z₀ (ψ h) = eval (fun s ↦ eval z₀ (ψ (MvPowerSeries.X s))) h := by
-  have hcont : Continuous ((MvPowerSeries.aeval hz₀).comp ψ) := by
-    rw [AlgHom.coe_comp]
-    exact (MvPowerSeries.continuous_aeval hz₀).comp hψ
-  have happ := congrFun (congrArg DFunLike.coe (MvPowerSeries.aeval_unique hcont)) h
-  have hXs : (fun s ↦ ((MvPowerSeries.aeval hz₀).comp ψ) (MvPowerSeries.X s))
-      = fun s ↦ eval z₀ (ψ (MvPowerSeries.X s)) := by
-    funext s
-    rw [AlgHom.comp_apply]
-    exact congrFun (MvPowerSeries.coe_aeval hz₀) _
-  have h1 : ((MvPowerSeries.aeval hz₀).comp ψ) h = eval z₀ (ψ h) := by
-    rw [AlgHom.comp_apply]
-    exact congrFun (MvPowerSeries.coe_aeval hz₀) _
-  have h2 : (MvPowerSeries.aeval (MvPowerSeries.HasEval.X.map hcont)) h
-      = eval (fun s ↦ eval z₀ (ψ (MvPowerSeries.X s))) h := by
-    rw [← hXs]
-    exact congrFun (MvPowerSeries.coe_aeval _) h
-  rw [← h1, ← happ, h2]
-
-end algHomCompat
-
-section subst
-
-variable {τ : Type*} {a : τ → MvPowerSeries σ O} (ha : MvPowerSeries.HasSubst a)
-
-include ha
-
-/-- The family of values of a substitutable family is a legitimate evaluation point. -/
-theorem hasEval_eval : MvPowerSeries.HasEval fun s ↦ eval z₀ (a s) := by
-  have := hasEval_eval_algHom hz₀ (continuous_substAlgHom ha)
-  simpa [MvPowerSeries.substAlgHom_apply, MvPowerSeries.subst_X ha] using this
-
-/-- Evaluation of a (formal) substitution is evaluation at the evaluated family. -/
-theorem eval_subst (h : MvPowerSeries τ O) :
-    eval z₀ (MvPowerSeries.subst a h) = eval (fun s ↦ eval z₀ (a s)) h := by
-  have := eval_algHom hz₀ (continuous_substAlgHom ha) h
-  simpa [MvPowerSeries.substAlgHom_apply, MvPowerSeries.subst_X ha] using this
-
-end subst
 
 end MvPSeries
 

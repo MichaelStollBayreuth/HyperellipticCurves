@@ -5,11 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
+public import EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Log
 public import HyperellipticCurves.Disks.OmegaExpansion
-public import HyperellipticCurves.Series.FormalGroupLaw.Log
-public import HyperellipticCurves.Series.LogIso
 
-import HyperellipticCurves.Mathlib.RingTheory.MvPowerSeries.Derivative
+import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv
 
 /-!
 # The pullback of the invariant differential along a formal path (`thm:omega-prime-global`)

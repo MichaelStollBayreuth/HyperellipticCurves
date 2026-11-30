@@ -7,12 +7,16 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
-/-!
-# Substitution of multivariate power series: continuity, constant coefficients, ring maps
+-- For the proofs only: `MvPowerSeries.constantCoeff_subst_of_constantCoeff_zero`.
+import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv
 
-The prime in `MvPowerSeries.continuous_subst'` distinguishes it from Mathlib's
-`MvPowerSeries.continuous_subst`, which assumes the discrete uniformity on the coefficients,
-whereas here they may carry any ring topology.
+/-!
+# Substitution of multivariate power series as a ring homomorphism; base change
+
+`EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv` proves that substitution is continuous for
+any topological ring of coefficients (`MvPowerSeries.continuous_subst'`) and that substituting a
+family without constant terms preserves the constant coefficient
+(`MvPowerSeries.constantCoeff_subst_of_constantCoeff_zero`).
 
 ## Main definitions
 
@@ -21,12 +25,6 @@ whereas here they may carry any ring topology.
 
 ## Main statements
 
-* `MvPowerSeries.continuous_subst'`: substitution is continuous for the product topologies, for
-  any topological ring of coefficients.
-* `MvPowerSeries.constantCoeff_subst_of_constantCoeff_zero`: substituting a family without
-  constant terms preserves the constant coefficient (Mathlib's
-  `MvPowerSeries.constantCoeff_subst_eq_zero` only kills it, at the price of a hypothesis on the
-  series substituted into).
 * `MvPowerSeries.hasSubst_map_of_constantCoeff_zero`, `MvPowerSeries.map_substRingHom`: base
   change of a substitutable family, and its compatibility with substitution.
 
@@ -41,60 +39,7 @@ open scoped MvPowerSeries.WithPiTopology
 
 namespace MvPowerSeries
 
-section subst
-
-variable {σ R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
-
-/-- Substitution of power series is continuous, coefficientwise: each coefficient of
-`subst a f` is a fixed finite linear combination of coefficients of `f`.
-This generalizes `MvPowerSeries.continuous_subst` from discrete coefficients to any
-topological ring of coefficients. -/
-theorem continuous_subst' {τ : Type*} {a : τ → MvPowerSeries σ R}
-    (ha : MvPowerSeries.HasSubst a) :
-    Continuous (MvPowerSeries.subst a : MvPowerSeries τ R → MvPowerSeries σ R) := by
-  classical
-  have hc (e : σ →₀ ℕ) : (Function.support fun d : τ →₀ ℕ ↦
-      MvPowerSeries.coeff e (d.prod fun s i ↦ (a s) ^ i)).Finite := by
-    have h1 := MvPowerSeries.coeff_subst_finite ha
-      ((fun _ ↦ 1) : MvPowerSeries τ R) e
-    simpa [Function.HasFiniteSupport, show ∀ d, MvPowerSeries.coeff (R := R) d
-      ((fun _ ↦ 1) : MvPowerSeries τ R) = 1 from fun d ↦ rfl] using h1
-  refine continuous_pi fun e ↦ ?_
-  change Continuous fun f : MvPowerSeries τ R ↦ MvPowerSeries.coeff e (MvPowerSeries.subst a f)
-  have heq : (fun f : MvPowerSeries τ R ↦ MvPowerSeries.coeff e (MvPowerSeries.subst a f))
-      = fun f ↦ ∑ d ∈ (hc e).toFinset,
-          MvPowerSeries.coeff d f * MvPowerSeries.coeff e (d.prod fun s i ↦ (a s) ^ i) := by
-    funext f
-    rw [MvPowerSeries.coeff_subst ha, finsum_eq_sum_of_support_subset]
-    · exact Finset.sum_congr rfl fun d _ ↦ smul_eq_mul _ _
-    · intro d hd
-      rw [Function.mem_support] at hd
-      rw [Set.Finite.coe_toFinset, Function.mem_support]
-      exact fun h0 ↦ hd (by rw [h0, smul_zero])
-  rw [heq]
-  exact continuous_finsetSum _ fun d _ ↦
-    (MvPowerSeries.WithPiTopology.continuous_coeff R d).mul continuous_const
-
-end subst
-
 variable {σ R : Type*} [CommRing R]
-
-/-- Substitution along families with vanishing constant coefficients preserves the
-constant coefficient. Unlike Mathlib's `MvPowerSeries.constantCoeff_subst_eq_zero`, no
-hypothesis on `f`: the constant coefficient is preserved, not just killed. -/
-theorem constantCoeff_subst_of_constantCoeff_zero {τ : Type*}
-    {a : τ → MvPowerSeries σ R} (ha : HasSubst a)
-    (ha' : ∀ s, constantCoeff (a s) = 0) (f : MvPowerSeries τ R) :
-    constantCoeff (subst a f) = constantCoeff f := by
-  classical
-  rw [constantCoeff_subst ha, finsum_eq_single _ 0 ?_]
-  · simp
-  · intro d hd
-    obtain ⟨s, hs⟩ := Finsupp.support_nonempty_iff.mpr hd
-    rw [Finsupp.prod, map_prod, smul_eq_mul,
-      Finset.prod_eq_zero hs (by
-        rw [map_pow, ha' s, zero_pow (Nat.pos_of_ne_zero
-          (Finsupp.mem_support_iff.mp hs)).ne']), mul_zero]
 
 section substitution
 

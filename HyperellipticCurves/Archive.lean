@@ -5,6 +5,7 @@ Authors: Michael Stoll
 -/
 module
 
+public import EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Points
 public import HyperellipticCurves.Archive.AuxIndep
 public import HyperellipticCurves.Archive.BaseChangeContraction
 public import HyperellipticCurves.Archive.BaseChangeEmult
@@ -19,7 +20,6 @@ public import HyperellipticCurves.Archive.ExpConverge
 public import HyperellipticCurves.Archive.ExpInj
 public import HyperellipticCurves.Archive.FoldRational
 public import HyperellipticCurves.Archive.FormalGroupExp
-public import HyperellipticCurves.Archive.FormalGroupPoints
 public import HyperellipticCurves.Archive.FuncExpansionInf
 public import HyperellipticCurves.Archive.GaloisAction
 public import HyperellipticCurves.Archive.GlobalChart
@@ -35,7 +35,6 @@ public import HyperellipticCurves.Archive.Mathlib.Algebra.QuadraticAlgebra.Defs
 public import HyperellipticCurves.Archive.Mathlib.Algebra.Squarefree.Basic
 public import HyperellipticCurves.Archive.Mathlib.FieldTheory.IsAlgClosed.Basic
 public import HyperellipticCurves.Archive.Mathlib.FieldTheory.RatFunc.Degree
-public import HyperellipticCurves.Archive.Mathlib.RingTheory.MvPowerSeries.CompositionalInverse
 public import HyperellipticCurves.Archive.Mathlib.RingTheory.PowerSeries.Basic
 public import HyperellipticCurves.Archive.Mathlib.RingTheory.PowerSeries.Order
 public import HyperellipticCurves.Archive.OmegaRegular
@@ -88,11 +87,13 @@ depend. Some blueprint nodes are realized only here.
 * The **injectivity half of `thm:log-iso`** and everything that serves only to prove it:
   the formal exponential with the inverse identities
   (`HyperellipticCurves.Archive.FormalGroupExp`), its convergence on `(pO)ⁿ`
-  (`HyperellipticCurves.Archive.ExpConverge`), the injectivity of the formal and abelian
-  logarithms (`HyperellipticCurves.Archive.LogInjective`), and the commutative monoid of
-  `𝔪`-points of a formal group law (`HyperellipticCurves.Archive.FormalGroupPoints`). The count
-  uses the logarithm only as a homomorphism with integral `π`-scaled coefficients;
-  independence/basis arguments run through the trace matrix.
+  (`HyperellipticCurves.Archive.ExpConverge`), and the injectivity of the formal and abelian
+  logarithms (`HyperellipticCurves.Archive.LogInjective`). The count uses the logarithm only as
+  a homomorphism with integral `π`-scaled coefficients; independence/basis arguments run through
+  the trace matrix. The commutative monoid of `𝔪`-points of a formal group law
+  (`ChabautyColeman.FormalGroupLaw.Points`) is in
+  `EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Points`, which this file imports for the
+  blueprint.
 * The **multivariate smooth-point Hensel lemma** (`HyperellipticCurves.Archive.HenselSmooth`):
   every chart root in the main development is a single univariate Hensel root
   (`HyperellipticCurves.Series.HenselRoot`, the realization of `thm:hensel`), so the
@@ -127,8 +128,7 @@ depend. Some blueprint nodes are realized only here.
 
 Under `HyperellipticCurves.Archive.Mathlib`, a tree mirroring Mathlib's file structure, sits the
 general-purpose material that only the Archive depends on, so that `HyperellipticCurves.Mathlib`
-contains exactly what the main results need: compositional inverses of multivariate formal
-substitutions (`MvPowerSeries.invSubst`), the implication `n² ∣ f·b²` with `f` squarefree ⟹
+contains exactly what the main results need: the implication `n² ∣ f·b²` with `f` squarefree ⟹
 `n ∣ b` (`Squarefree.dvd_of_sq_dvd_mul_sq`), the degree-bound predicate `RatFunc.IntDegreeLE`,
 the ring-homomorphism form of the universal property of a quadratic algebra
 (`QuadraticAlgebra.liftRingHom`) together with componentwise sums (`QuadraticAlgebra.re_sum`,

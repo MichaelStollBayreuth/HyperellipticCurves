@@ -6,9 +6,9 @@ Authors: Michael Stoll
 module
 
 public import HyperellipticCurves.Archive.FormalGroupExp
+public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import HyperellipticCurves.Series.MvPSeries
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -48,8 +48,7 @@ namespace MvPowerSeries
 variable {σ R : Type*} [CommRing R] [Finite σ] {a : σ → MvPowerSeries σ R}
 
 /-- The compositional inverse satisfies the defining recursion `E = X - (a - X) ∘ E`. -/
-theorem invSubst_eq_sub
-    (ha : ∀ (i : σ) (e : σ →₀ ℕ), e.degree ≤ 1 → coeff e (a i - X i) = 0) (i : σ) :
+theorem invSubst_eq_sub (ha : ∀ i, 2 ≤ (a i - X i).order) (i : σ) :
     invSubst a i = X i - subst (invSubst a) (a i - X i) := by
   have h := subst_invSubst ha i
   have hb : HasSubst (invSubst a) := hasSubst_invSubst ha
@@ -237,14 +236,15 @@ private lemma coeff_prod_pow_eq_zero_of_lt {b : ι → MvPowerSeries ι K}
 section
 variable [IsLocalRing O] [Fintype ι] [DecidableEq ι]
 
+variable (f) in
 /-- The coefficients of the logarithm are `Dexp`-bounded: `f(p)^{Dexp(deg m)} · coeff_m Λ`
 is integral. This relaxes `coeff_log_map_padic` (denominator `p^{v_p(deg m)}`) via
 `v_p(deg m) ≤ Dexp(deg m)`. -/
 theorem log_coeff_level (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O)
-    (hfp : f (p : O) ≠ 0) (Φ : FormalGroupLaw O ι) (i : ι) (m : ι →₀ ℕ) (hm : 1 ≤ m.degree) :
+    (Φ : FormalGroupLaw O ι) (i : ι) (m : ι →₀ ℕ) (hm : 1 ≤ m.degree) :
     IntLevel f p (coeff m ((Φ.map f).log i)) (Dexp p m.degree) :=
   (show IntLevel f p (coeff m ((Φ.map f).log i)) (multiplicity p m.degree) from
-    Φ.coeff_log_map_padic hp hpmem f hfp i m).mono (multiplicity_le_Dexp hp hm)
+    Φ.coeff_log_map_padic hp hpmem f i m).mono (multiplicity_le_Dexp hp hm)
 
 end
 
@@ -296,16 +296,16 @@ private theorem prod_bound (hp2 : 2 ≤ p) {b : ι → MvPowerSeries ι K}
 
 variable [IsLocalRing O] [Fintype ι] [DecidableEq ι]
 
+variable (f) in
 /-- **The exponential coefficient bound**: `f(p)^{Dexp(deg d)} · coeff_d Exp` is integral,
 i.e. `v_p(coeff_d Exp) ≥ -(deg d - 1)/(p-1)`. Proved by strong induction on `deg d` through
 the recursion `Exp = X - (Λ - X) ∘ Exp`; the product slack `Dexp(deg m)` cancels the
 logarithm's `1/deg m`, and `(p-1)·v_p(m) ≤ m - 1` closes the step. -/
-theorem exp_bounded (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) (hfp : f (p : O) ≠ 0)
+theorem exp_bounded (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O)
     (Φ : FormalGroupLaw O ι) (i : ι) (d : ι →₀ ℕ) :
     IntLevel f p (coeff d ((Φ.map f).exp i)) (Dexp p d.degree) := by
   set G := Φ.map f with hG
-  have ha : ∀ (j : ι) (e : ι →₀ ℕ), e.degree ≤ 1 → coeff e (G.log j - X j) = 0 :=
-    fun j ↦ G.log_sub_X_order j
+  have ha : ∀ j, 2 ≤ (G.log j - X j).order := G.two_le_order_log_sub_X
   have hexp0 : ∀ s, constantCoeff (G.exp s) = 0 := fun s ↦ constantCoeff_invSubst ha s
   have hsubst : HasSubst (G.exp) := hasSubst_invSubst ha
   have hrec : ∀ j, G.exp j = X j - subst G.exp (G.log j - X j) := fun j ↦ invSubst_eq_sub ha j
@@ -321,7 +321,8 @@ theorem exp_bounded (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) (hfp : f
   intro N ih j d hd
   rcases lt_or_ge d.degree 2 with hlt2 | hge2
   · have hEX : coeff d (G.exp j) = coeff d (X j : MvPowerSeries ι K) := by
-      have h0 := coeff_invSubst_sub_X ha j d (by lia)
+      have h0 := coeff_of_lt_order <|
+        (Nat.cast_lt.mpr hlt2).trans_le (two_le_order_invSubst_sub_X ha j)
       rwa [map_sub, sub_eq_zero] at h0
     rw [hEX, coeff_X]
     refine (show IntLevel f p (if d = Finsupp.single j 1 then (1 : K) else 0) 0 from ?_).mono
@@ -342,7 +343,8 @@ theorem exp_bounded (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) (hfp : f
     rw [smul_eq_mul]
     rcases eq_or_ne (coeff m (G.log j - X j)) 0 with h0 | h0
     · rw [h0, zero_mul]; exact IntLevel.zero _
-    · have hm2 : 2 ≤ m.degree := by by_contra hc; exact h0 (ha j m (by lia))
+    · have hm2 : 2 ≤ m.degree :=
+        not_lt.mp fun hc ↦ h0 <| coeff_of_lt_order <| (Nat.cast_lt.mpr hc).trans_le (ha j)
       have hgm : coeff m (G.log j - X j) = coeff m (G.log j) := by
         rw [map_sub, coeff_X, ite_eq_right, sub_zero]
         intro h; rw [h, Finsupp.degree_single] at hm2; lia
@@ -352,7 +354,7 @@ theorem exp_bounded (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) (hfp : f
           coeff_prod_pow_eq_zero_of_lt hexp0 hmd
         rw [hP0, mul_zero]; exact IntLevel.zero _
       · have hlog : IntLevel f p (coeff m (G.log j)) (Dexp p m.degree) :=
-          log_coeff_level hp hpmem hfp Φ j m (by lia)
+          log_coeff_level f hp hpmem Φ j m (by lia)
         have hprod : IntLevel f p (coeff d (m.prod fun s a ↦ G.exp s ^ a))
             (Dexp p d.degree - Dexp p m.degree) :=
           prod_bound hp.two_le hexp0 (fun s e he' ↦ ih e.degree (hd ▸ he') s e rfl) m hm2 rfl
@@ -364,12 +366,13 @@ theorem exp_bounded (hp : p.Prime) (hpmem : (p : O) ∈ maximalIdeal O) (hfp : f
 variable [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
 
 open Topology in
+variable (f) in
 /-- **Convergence of the exponential on `(pO)ⁿ`** (`p` odd). After scaling the variables by
 `p`, the exponential of the base change `f_*Φ` descends to `H ∈ O⟦U⟧` whose base change is the
 `p`-scaled exponential (`f (coeff_d H) = f(p)^{deg d} · coeff_d Exp`) and whose coefficients
 tend to `0`. Here `p ≥ 3` is essential: `deg d - Dexp(deg d) → ∞` needs `p - 1 ≥ 2`. -/
 theorem exp_converges (hp : p.Prime) (hp2 : p ≠ 2) (hpmem : (p : O) ∈ maximalIdeal O)
-    (hfp : f (p : O) ≠ 0) (Φ : FormalGroupLaw O ι) (i : ι) :
+    (Φ : FormalGroupLaw O ι) (i : ι) :
     ∃ H : MvPowerSeries ι O,
       (∀ d, f (coeff d H) = f (p : O) ^ d.degree * coeff d ((Φ.map f).exp i)) ∧
       Tendsto (fun d ↦ coeff d H) cofinite (𝓝 0) := by
@@ -377,7 +380,7 @@ theorem exp_converges (hp : p.Prime) (hp2 : p ≠ 2) (hpmem : (p : O) ∈ maxima
   have hb (d : ι →₀ ℕ) : ∃ b : O,
       f b = f (p : O) ^ d.degree * coeff d ((Φ.map f).exp i)
         ∧ b ∈ maximalIdeal O ^ (d.degree - Dexp p d.degree) := by
-    obtain ⟨c, hc⟩ := exp_bounded hp hpmem hfp Φ i d
+    obtain ⟨c, hc⟩ := exp_bounded f hp hpmem Φ i d
     refine ⟨(p : O) ^ (d.degree - Dexp p d.degree) * c, ?_,
       Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow hpmem _)⟩
     rw [map_mul, map_pow, ← hc, ← mul_assoc, ← pow_add, Nat.sub_add_cancel Dexp_le]

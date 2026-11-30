@@ -60,8 +60,8 @@ The Lean sources are in [`HyperellipticCurves`](HyperellipticCurves) (namespace
   domain, the Jacobian as its class group, Mumford representation and the classes of Mumford
   ideals, base change, and the cited structure results on the Jacobian that the descent uses;
 - [`Series`](HyperellipticCurves/Series): the `p`-adic power-series kit — evaluation on the
-  maximal ideal, Weierstrass preparation, Strassmann's theorem, interpolation, formal group laws
-  and their logarithms;
+  maximal ideal, Weierstrass preparation, Strassmann's theorem, interpolation, and the integral
+  scaled logarithm of a formal group law;
 - [`Disks`](HyperellipticCurves/Disks): residue disks and their parametrizations, the expansions
   of differentials, orders of vanishing, and the vanishing budget of a space of differentials
   (Stoll's Theorem 6.4);
@@ -87,8 +87,8 @@ The Lean sources are in [`HyperellipticCurves`](HyperellipticCurves) (namespace
   file `Mathlib/X/Y.lean`. The auxiliary material that this project shares with
   [EllipticCurves](https://github.com/MichaelStollBayreuth/EllipticCurves) (polynomials and
   their quotient rings, fractional ideals, `S`-integers and Selmer groups of Dedekind domains,
-  completions) is taken from that project, which `lakefile.toml` requires; the mirror files here
-  add to it;
+  completions, and multivariate formal group laws with their logarithm) is taken from that
+  project, which `lakefile.toml` requires; the files here add to it;
 - [`Archive`](HyperellipticCurves/Archive): statements that are formalized and built with the
   library but that the main theorems do not depend on — among them base-change injectivity of
   the Jacobian, the finite index of the kernel of reduction, and the formal exponential; the

@@ -7,21 +7,21 @@ module
 
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
-/-!
-# Consequences of `IsAdic`
+-- For the proofs only: `IsAdic.nonarchimedeanRing`.
+import EllipticCurves.Mathlib.Chabauty.AdicTopology
 
-Consequences of `IsAdic I` for a topological ring: the topology is linear and nonarchimedean, the
-powers of `I` are open and closed, and the elements of `I` are topologically nilpotent. These are
-the `IsAdic` counterparts of `Ideal.isLinearTopology` and
-`WithIdeal.isTopologicallyNilpotent_of_mem`. Being adic transfers between ideals whose
-filtrations are cofinal.
+/-!
+# Consequences of `IsAdic`: null families and change of ideal
+
+In a ring with the `I`-adic topology, a family that lies in powers of `I` with exponents tending
+to `∞` tends to `0`. Being adic transfers between ideals whose filtrations are cofinal.
+
+`EllipticCurves.Mathlib.Chabauty.AdicTopology` proves that an adic topology is linear and
+nonarchimedean, that the powers of `I` are open and closed, and that the elements of `I` are
+topologically nilpotent.
 
 ## Main statements
 
-* `IsAdic.isLinearTopology`, `IsAdic.nonarchimedeanRing`: an adic topology is linear and
-  nonarchimedean.
-* `IsAdic.isOpen_pow`, `IsAdic.isClosed_pow`: the powers of `I` are open and closed.
-* `IsAdic.isTopologicallyNilpotent_of_mem`: the elements of `I` are topologically nilpotent.
 * `IsAdic.tendsto_zero_of_mem_pow`: a family lying in powers of `I` with exponents tending to `∞`
   tends to `0`.
 * `IsAdic.of_le_of_pow_le`, `IsAdic.of_pow`: being adic transfers between ideals squeezed between
@@ -34,41 +34,6 @@ curves; upstreaming candidates for Mathlib.
 @[expose] public section
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] {I : Ideal R}
-
-/-- A ring with the `I`-adic topology is linearly topologized. -/
-theorem IsAdic.isLinearTopology (hI : IsAdic I) : IsLinearTopology R R :=
-  IsLinearTopology.mk_of_hasBasis _ hI.hasBasis_nhds_zero
-
-/-- A ring with an adic topology is nonarchimedean. -/
-theorem IsAdic.nonarchimedeanRing (hI : IsAdic I) : NonarchimedeanRing R := by
-  simp only [IsAdic] at hI
-  subst hI
-  exact I.nonarchimedean
-
-/-- In a ring with the `I`-adic topology, the powers of `I` are open. -/
-theorem IsAdic.isOpen_pow (hI : IsAdic I) (n : ℕ) :
-    IsOpen ((I ^ n : Ideal R) : Set R) := by
-  simp only [IsAdic] at hI
-  subst hI
-  let : TopologicalSpace R := I.adicTopology
-  exact (I.openAddSubgroup n).isOpen'
-
-/-- In a ring with the `I`-adic topology, the powers of `I` are closed. -/
-theorem IsAdic.isClosed_pow (hI : IsAdic I) (n : ℕ) :
-    IsClosed ((I ^ n : Ideal R) : Set R) := by
-  have hopen := hI.isOpen_pow n
-  simp only [IsAdic] at hI
-  subst hI
-  let : TopologicalSpace R := I.adicTopology
-  have : NonarchimedeanRing R := I.nonarchimedean
-  exact AddSubgroup.isClosed_of_isOpen (I ^ n).toAddSubgroup hopen
-
-/-- In a ring with the `I`-adic topology, elements of `I` are topologically nilpotent. -/
-theorem IsAdic.isTopologicallyNilpotent_of_mem (hI : IsAdic I) {a : R} (ha : a ∈ I) :
-    IsTopologicallyNilpotent a := by
-  suffices ∀ m : ℕ, ∃ n₀, ∀ n, n₀ ≤ n → a ^ n ∈ I ^ m by
-    simpa [IsTopologicallyNilpotent, hI.hasBasis_nhds_zero.tendsto_right_iff]
-  exact fun m ↦ ⟨m, fun n hn ↦ Ideal.pow_le_pow_right hn (Ideal.pow_mem_pow ha _)⟩
 
 open Filter Topology in
 /-- In an `I`-adic ring, a family lying in growing powers of `I` (the exponents tending to

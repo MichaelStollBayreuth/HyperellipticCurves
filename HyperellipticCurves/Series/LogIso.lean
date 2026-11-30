@@ -5,9 +5,12 @@ Authors: Michael Stoll
 -/
 module
 
-public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-public import HyperellipticCurves.Mathlib.RingTheory.LocalRing.ResidueField.Defs
-public import HyperellipticCurves.Series.FormalGroupLaw
+public import EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Scaled
+public import HyperellipticCurves.Series.FormalGroupLaw.Log
+public import HyperellipticCurves.Series.MvPSeries
+
+import EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Invariance
+import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesComp
 
 /-!
 # The logarithm as a homomorphism
@@ -20,11 +23,12 @@ index at most `e < p - 1`: the `π`-scaled log `HL` (with
 coefficients, so convergent on all of `Oⁿ × Oⁿ` — into addition
 (`ChabautyColeman.FormalGroupLaw.log_addHom`); `Λ(π·y) = f(evalT y (HL i))`.
 
-Additivity descends the `K`-power-series identity `Λ(F(X,Y)) = Λ(X) + Λ(Y)` (`log_subst_F`)
-to the `π`-scaled integral forms — via `rescale`/`subst_comp_subst_apply`/`map_subst` and
-`f` injective (`subst_scaledF_descent`) — and then evaluates it with `evalT_subst`. The
-scaled log is uniquely determined by its scaling relation
-(`ChabautyColeman.FormalGroupLaw.scaled_log_unique`).
+The `K`-power-series identity `Λ(F(X,Y)) = Λ(X) + Λ(Y)`
+(`ChabautyColeman.FormalGroupLaw.log_subst_F`) descends to the `π`-scaled integral forms, `f`
+being injective (`ChabautyColeman.FormalGroupLaw.subst_scaledF_descent`, in
+`EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Scaled`), and is then evaluated with
+`ChabautyColeman.MvPSeries.evalT_subst`. The scaled log is uniquely determined by its scaling
+relation (`ChabautyColeman.FormalGroupLaw.scaled_log_unique`).
 
 The canonical form consumed downstream (`HyperellipticCurves.Log.Analytic.Lam`,
 `HyperellipticCurves.Log.Analytic.ColemanIntegral`) is `ChabautyColeman.FormalGroupLaw.scaledLog`,
@@ -42,54 +46,7 @@ open MvPowerSeries IsLocalRing Filter Topology ChabautyColeman.MvPSeries
 
 namespace ChabautyColeman.FormalGroupLaw
 
-section Helpers
-
-variable {O : Type*} [CommRing O] {ι : Type*} {K : Type*} [CommRing K]
-  {f : O →+* K} {c : O}
-
-theorem map_eq_rescale {H : MvPowerSeries ι O} {L : MvPowerSeries ι K}
-    (hH : ∀ d, f (coeff d H) = f c ^ d.degree * coeff d L) :
-    MvPowerSeries.map f H = rescale (fun _ ↦ f c) L := by
-  ext d
-  rw [coeff_map, hH d, coeff_rescale]
-  congr 1
-  rw [Finsupp.prod, Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_apply]
-
-theorem map_injective_of_injective (hf : Function.Injective f) :
-    Function.Injective (MvPowerSeries.map (σ := ι) f) := fun φ ψ h ↦ by
-  ext d; exact hf (by rw [← coeff_map, ← coeff_map, h])
-
-theorem rescale_const_eq_subst (a : K) (L : MvPowerSeries ι K) :
-    rescale (fun _ ↦ a) L = subst (fun j ↦ a • X j) L := by
-  rw [rescale_eq_subst]; rfl
-
-end Helpers
-
-/-! ### The scaled formal group law -/
-
-section ScaledF
-
-variable {O : Type*} [CommRing O] {ι : Type*} (Φ : FormalGroupLaw O ι) (c : O)
-
-/-- The `c`-scaled formal group law: `F(cX, cY)/c`, integral because `F` has no constant
-term. For `c` in the maximal ideal its coefficients decay, so it evaluates on all of
-`Oⁿ × Oⁿ`. -/
-noncomputable def scaledF (j : ι) : MvPowerSeries (ι ⊕ ι) O :=
-  fun d ↦ c ^ (d.degree - 1) * coeff d (Φ.F j)
-
-@[simp]
-theorem coeff_scaledF (j : ι) (d : ι ⊕ ι →₀ ℕ) :
-    coeff d (Φ.scaledF c j) = c ^ (d.degree - 1) * coeff d (Φ.F j) := rfl
-
-theorem constantCoeff_scaledF (j : ι) : constantCoeff (Φ.scaledF c j) = 0 := by
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_scaledF, map_zero Finsupp.degree,
-    coeff_zero_eq_constantCoeff_apply, Φ.zero_constantCoeff, mul_zero]
-
-variable [Finite ι] in
-theorem hasSubst_scaledF : MvPowerSeries.HasSubst (Φ.scaledF c) :=
-  hasSubst_of_constantCoeff_zero fun j ↦ Φ.constantCoeff_scaledF c j
-
-end ScaledF
+/-! ### Decay of the coefficients of the scaled formal group law -/
 
 section ScaledFTop
 
@@ -141,60 +98,6 @@ theorem mul_evalT_scaledF (hc : c ∈ maximalIdeal O) (y : ι ⊕ ι → O) (j :
 
 end ScaledFEval
 
-section Descent
-
-variable {O : Type*} [CommRing O] {ι : Type*} [Finite ι] {K : Type*} [CommRing K]
-  {f : O →+* K} {c : O} (Φ : FormalGroupLaw O ι)
-
-private lemma subst_smulX_subst_X_comp {a : K} (emb : ι → ι ⊕ ι) (L : MvPowerSeries ι K) :
-    MvPowerSeries.subst (fun t : ι ⊕ ι ↦ a • (X t : MvPowerSeries (ι ⊕ ι) K))
-        (MvPowerSeries.subst (fun s : ι ↦ (X (emb s) : MvPowerSeries (ι ⊕ ι) K)) L)
-      = MvPowerSeries.subst
-          (fun s : ι ↦ a • (X (emb s) : MvPowerSeries (ι ⊕ ι) K)) L := by
-  have he : HasSubst fun s : ι ↦ (X (emb s) : MvPowerSeries (ι ⊕ ι) K) :=
-    hasSubst_of_constantCoeff_zero fun s ↦ by simp
-  have hpX2 : HasSubst fun t : ι ⊕ ι ↦ a • (X t : MvPowerSeries (ι ⊕ ι) K) :=
-    HasSubst.smul_X _
-  rw [subst_comp_subst_apply he hpX2]
-  congr 1
-  funext s
-  exact subst_X hpX2 _
-
-private lemma map_subst_X_comp {a : K} (emb : ι → ι ⊕ ι) {H : MvPowerSeries ι O}
-    {L : MvPowerSeries ι K} (hH : MvPowerSeries.map f H = rescale (fun _ ↦ a) L) :
-    MvPowerSeries.map f
-        (MvPowerSeries.subst (fun s : ι ↦ (X (emb s) : MvPowerSeries (ι ⊕ ι) O)) H)
-      = MvPowerSeries.subst
-          (fun s : ι ↦ a • (X (emb s) : MvPowerSeries (ι ⊕ ι) K)) L := by
-  have heO : HasSubst fun s : ι ↦ (X (emb s) : MvPowerSeries (ι ⊕ ι) O) :=
-    hasSubst_of_constantCoeff_zero fun s ↦ by simp
-  have heK : HasSubst fun s : ι ↦ (X (emb s) : MvPowerSeries (ι ⊕ ι) K) :=
-    hasSubst_of_constantCoeff_zero fun s ↦ by simp
-  have hpX : HasSubst fun j : ι ↦ a • (X j : MvPowerSeries ι K) :=
-    HasSubst.smul_X _
-  have hXe : (fun s : ι ↦ MvPowerSeries.map f (X (emb s) : MvPowerSeries (ι ⊕ ι) O))
-      = fun s : ι ↦ (X (emb s) : MvPowerSeries (ι ⊕ ι) K) :=
-    funext fun s ↦ MvPowerSeries.map_X f (emb s)
-  rw [map_subst heO, hXe, hH, rescale_const_eq_subst, subst_comp_subst_apply hpX heK]
-  congr 1
-  funext s
-  rw [subst_smul heK, subst_X heK]
-
-/-- The `c`-scaled formal group law is the `f c`-rescaling of `F`, over the fraction
-field. -/
-theorem map_scaledF_smul (j : ι) :
-    f c • MvPowerSeries.map f (Φ.scaledF c j)
-      = rescale (fun _ ↦ f c) ((Φ.map f).F j) := by
-  ext d
-  rw [MvPowerSeries.coeff_smul, coeff_map, coeff_scaledF, coeff_rescale, map_mul, map_pow,
-    Finsupp.prod, Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_apply]
-  rcases Nat.eq_zero_or_pos d.degree with h0 | hpos
-  · obtain rfl : d = 0 := (Finsupp.degree_eq_zero_iff d).mp h0
-    simp [coeff_zero_eq_constantCoeff_apply, Φ.zero_constantCoeff j]
-  · rw [← mul_assoc, ← pow_succ', Nat.sub_add_cancel hpos, F_map, coeff_map]
-
-end Descent
-
 section DescentLog
 
 variable {O : Type*} [CommRing O] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -209,57 +112,6 @@ theorem scaled_log_unique (hf : Function.Injective f) {HL HL' : ι → MvPowerSe
     (h' : ∀ i d, f (coeff d (HL' i)) = f c ^ d.degree * coeff d ((Φ.map f).log i)) :
     HL = HL' :=
   funext fun i ↦ MvPowerSeries.ext fun d ↦ hf ((h i d).trans (h' i d).symm)
-
-variable [CharZero K]
-
-/-- The descended additivity identity: the `c`-scaled logarithm is additive for the
-`c`-scaled formal group law, over `O`. -/
-theorem subst_scaledF_descent (hf : Function.Injective f) {HL : ι → MvPowerSeries ι O}
-    (hHL : ∀ j, MvPowerSeries.map f (HL j)
-      = rescale (fun _ ↦ f c) ((Φ.map f).log j)) (i : ι) :
-    MvPowerSeries.subst (Φ.scaledF c) (HL i)
-      = MvPowerSeries.subst
-          (fun s : ι ↦ (X (Sum.inl s) : MvPowerSeries (ι ⊕ ι) O)) (HL i)
-        + MvPowerSeries.subst
-            (fun s : ι ↦ (X (Sum.inr s) : MvPowerSeries (ι ⊕ ι) O)) (HL i) := by
-  have hpX : HasSubst (fun j : ι ↦ f c • (X j : MvPowerSeries ι K)) :=
-    HasSubst.smul_X _
-  have hpX2 : HasSubst (fun t : ι ⊕ ι ↦ f c • (X t : MvPowerSeries (ι ⊕ ι) K)) :=
-    HasSubst.smul_X _
-  have hmsF : HasSubst fun j ↦ MvPowerSeries.map f (Φ.scaledF c j) :=
-    hasSubst_of_constantCoeff_zero fun s ↦ by rw [constantCoeff_map, Φ.constantCoeff_scaledF,
-      map_zero]
-  apply map_injective_of_injective hf
-  rw [map_add, map_subst_X_comp Sum.inl (hHL i), map_subst_X_comp Sum.inr (hHL i)]
-  calc MvPowerSeries.map f (MvPowerSeries.subst (Φ.scaledF c) (HL i))
-      = MvPowerSeries.subst (fun j ↦ MvPowerSeries.map f (Φ.scaledF c j))
-          (MvPowerSeries.map f (HL i)) := map_subst (Φ.hasSubst_scaledF c) (HL i)
-    _ = MvPowerSeries.subst (fun j ↦ MvPowerSeries.map f (Φ.scaledF c j))
-          (MvPowerSeries.subst (fun j ↦ f c • X j) ((Φ.map f).log i)) := by
-        rw [hHL, rescale_const_eq_subst]
-    _ = MvPowerSeries.subst (fun j ↦ f c • MvPowerSeries.map f (Φ.scaledF c j))
-          ((Φ.map f).log i) := by
-        rw [subst_comp_subst_apply hpX hmsF]
-        congr 1
-        funext j
-        rw [subst_smul hmsF, subst_X hmsF]
-    _ = MvPowerSeries.subst
-          (fun j ↦ MvPowerSeries.subst (fun t : ι ⊕ ι ↦ f c • X t) ((Φ.map f).F j))
-          ((Φ.map f).log i) := by
-        congr 1
-        funext j
-        rw [Φ.map_scaledF_smul j, rescale_const_eq_subst]
-    _ = MvPowerSeries.subst (fun t : ι ⊕ ι ↦ f c • X t)
-          (MvPowerSeries.subst (fun j ↦ (Φ.map f).F j) ((Φ.map f).log i)) :=
-        (subst_comp_subst_apply (Φ.map f).hasSubst_F hpX2 _).symm
-    _ = MvPowerSeries.subst
-          (fun s : ι ↦ f c • (X (Sum.inl s) : MvPowerSeries (ι ⊕ ι) K))
-          ((Φ.map f).log i)
-        + MvPowerSeries.subst
-            (fun s : ι ↦ f c • (X (Sum.inr s) : MvPowerSeries (ι ⊕ ι) K))
-            ((Φ.map f).log i) := by
-        rw [(Φ.map f).log_subst_F i, ← coe_substAlgHom hpX2, map_add, coe_substAlgHom hpX2,
-          subst_smulX_subst_X_comp Sum.inl, subst_smulX_subst_X_comp Sum.inr]
 
 end DescentLog
 
@@ -284,8 +136,7 @@ on `(pO)ⁿ` in the unramified case is formalized in `HyperellipticCurves.Archiv
       ∀ (y z : ι → O) (i : ι),
         evalT (fun j ↦ evalT (Sum.elim y z) (Φ.scaledF π j)) (HL i)
           = evalT y (HL i) + evalT z (HL i) := by
-  have hfp : f (p : O) ≠ 0 := by rw [map_natCast]; exact_mod_cast hram.prime.pos.ne'
-  choose HL hHL_scale hHL_decay using fun i ↦ Φ.exists_integral_scaled_log hram hpe f hfp i
+  choose HL hHL_scale hHL_decay using Φ.exists_integral_scaled_log hram hpe f
   refine ⟨HL, hHL_scale, fun y z i ↦ ?_⟩
   have hdX {emb : ι → ι ⊕ ι} (he : Function.Injective emb) : Tendsto (fun d ↦ coeff d
       (MvPowerSeries.subst (fun s : ι ↦ (X (emb s) : MvPowerSeries (ι ⊕ ι) O)) (HL i)))
@@ -295,7 +146,7 @@ on `(pO)ⁿ` in the unramified case is formalized in `HyperellipticCurves.Archiv
     exact decay_rename he (hHL_decay i)
   rw [← evalT_subst (Sum.elim y z) (Φ.hasSubst_scaledF π) (hHL_decay i)
       (Φ.decay_scaledF hram.mem),
-    Φ.subst_scaledF_descent hf (fun j ↦ map_eq_rescale (hHL_scale j)) i,
+    Φ.subst_scaledF_descent hf (fun j ↦ map_eq_rescale_of_forall_coeff (hHL_scale j)) i,
     evalT_add _ (hdX Sum.inl_injective) (hdX Sum.inr_injective),
     evalT_subst (Sum.elim y z) hasSubst_Xemb (hHL_decay i) fun s ↦ decay_X _,
     evalT_subst (Sum.elim y z) hasSubst_Yemb (hHL_decay i) fun s ↦ decay_X _]
@@ -315,24 +166,23 @@ section ScaledLogDef
 
 variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
   [Fact (IsAdic (maximalIdeal O))] {ι : Type*} [Fintype ι] [DecidableEq ι]
-  {K : Type*} [Field K] {f : O →+* K} {π : O} {p e : ℕ} (Φ : FormalGroupLaw O ι)
+  {K : Type*} [Field K] {π : O} {p e : ℕ} (Φ : FormalGroupLaw O ι)
 
 /-- The `π`-scaled logarithm of a formal group law, as a power series over `O`: the
 integral form of `Λ(πU)`, so that `y ↦ evalT y (scaledLog i)` represents `Λ(π·y)`. -/
 noncomputable def scaledLog (hram : IsUniformizer π p e) (hpe : e + 1 < p)
-    (f : O →+* K) (hfp : f (p : O) ≠ 0) (i : ι) : MvPowerSeries ι O :=
-  (Φ.exists_integral_scaled_log hram hpe f hfp i).choose
+    (f : O →+* K) (i : ι) : MvPowerSeries ι O :=
+  (Φ.exists_integral_scaled_log hram hpe f i).choose
 
 theorem coeff_scaledLog_map (hram : IsUniformizer π p e) (hpe : e + 1 < p)
-    (hfp : f (p : O) ≠ 0) (i : ι) (d : ι →₀ ℕ) :
-    f (coeff d (Φ.scaledLog hram hpe f hfp i))
-      = f π ^ d.degree * coeff d ((Φ.map f).log i) :=
-  (Φ.exists_integral_scaled_log hram hpe f hfp i).choose_spec.1 d
+    (f : O →+* K) (i : ι) (d : ι →₀ ℕ) :
+    f (coeff d (Φ.scaledLog hram hpe f i)) = f π ^ d.degree * coeff d ((Φ.map f).log i) :=
+  (Φ.exists_integral_scaled_log hram hpe f i).choose_spec.1 d
 
 theorem decay_scaledLog (hram : IsUniformizer π p e) (hpe : e + 1 < p)
-    (hfp : f (p : O) ≠ 0) (i : ι) :
-    Tendsto (fun d ↦ coeff d (Φ.scaledLog hram hpe f hfp i)) cofinite (𝓝 0) :=
-  (Φ.exists_integral_scaled_log hram hpe f hfp i).choose_spec.2
+    (f : O →+* K) (i : ι) :
+    Tendsto (fun d ↦ coeff d (Φ.scaledLog hram hpe f i)) cofinite (𝓝 0) :=
+  (Φ.exists_integral_scaled_log hram hpe f i).choose_spec.2
 
 end ScaledLogDef
 
@@ -346,12 +196,12 @@ variable {O : Type*} [CommRing O] [IsLocalRing O] [UniformSpace O]
 
 /-- **Additivity of the formal logarithm**, for the canonical scaled log. -/
 theorem evalT_scaledLog_add (hram : IsUniformizer π p e) (hpe : e + 1 < p)
-    (hf : Function.Injective f) (hfp : f (p : O) ≠ 0) (y z : ι → O) (i : ι) :
-    evalT (fun j ↦ evalT (Sum.elim y z) (Φ.scaledF π j)) (Φ.scaledLog hram hpe f hfp i)
-      = evalT y (Φ.scaledLog hram hpe f hfp i) + evalT z (Φ.scaledLog hram hpe f hfp i) := by
+    (hf : Function.Injective f) (y z : ι → O) (i : ι) :
+    evalT (fun j ↦ evalT (Sum.elim y z) (Φ.scaledF π j)) (Φ.scaledLog hram hpe f i)
+      = evalT y (Φ.scaledLog hram hpe f i) + evalT z (Φ.scaledLog hram hpe f i) := by
   obtain ⟨HL, hsc, hadd⟩ := Φ.log_addHom hram hpe hf
-  have hEq : Φ.scaledLog hram hpe f hfp = HL :=
-    Φ.scaled_log_unique hf (fun i d ↦ Φ.coeff_scaledLog_map hram hpe hfp i d) hsc
+  have hEq : Φ.scaledLog hram hpe f = HL :=
+    Φ.scaled_log_unique hf (Φ.coeff_scaledLog_map hram hpe f) hsc
   rw [hEq]
   exact hadd y z i
 

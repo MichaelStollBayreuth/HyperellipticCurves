@@ -54,7 +54,7 @@ theorem subst_descent (hf : Function.Injective f)
   have hHhs : HasSubst Hh := hasSubst_of_constantCoeff_zero hHh0
   have hmHh : HasSubst (fun j ↦ MvPowerSeries.map f (Hh j)) :=
     hasSubst_of_constantCoeff_zero fun s ↦ by rw [constantCoeff_map, hHh0, map_zero]
-  apply map_injective_of_injective hf
+  apply MvPowerSeries.map_injective f hf
   calc MvPowerSeries.map f (subst Hh (HE i))
       = subst (fun j ↦ MvPowerSeries.map f (Hh j)) (MvPowerSeries.map f (HE i)) :=
         map_subst hHhs (HE i)
@@ -108,11 +108,10 @@ theorem log_injective (hram : IsUniformizer (p : O) p 1) (hpe : 1 + 1 < p)
     ∃ HL : ι → MvPowerSeries ι O,
       (∀ i d, f (coeff d (HL i)) = f (p : O) ^ d.degree * coeff d ((Φ.map f).log i)) ∧
       Function.Injective fun y : ι → O ↦ (fun i ↦ evalT y (HL i)) := by
-  have hfp : f (p : O) ≠ 0 := by rw [map_natCast]; exact_mod_cast hram.prime.pos.ne'
-  have hp0 : (p : O) ≠ 0 := fun h ↦ hfp (by rw [h, map_zero])
-  choose HL hHL_scale hHL_decay using fun i ↦ Φ.exists_integral_scaled_log hram hpe f hfp i
-  choose HE hHE_scale hHE_decay using fun i ↦
-    Φ.exp_converges hram.prime (by lia) hram.natCast_mem hfp i
+  have hp0 : (p : O) ≠ 0 := fun h ↦ hram.prime.ne_zero (by simpa using congr(f $h))
+  choose HL hHL_scale hHL_decay using Φ.exists_integral_scaled_log hram hpe f
+  choose HE hHE_scale hHE_decay using
+    Φ.exp_converges f hram.prime (by lia) hram.natCast_mem
   refine ⟨HL, hHL_scale, ?_⟩
   -- each coefficient of `HL` is divisible by `p`
   have hdvd : ∀ i d, (p : O) ∣ coeff d (HL i) := by
@@ -122,7 +121,7 @@ theorem log_injective (hram : IsUniformizer (p : O) p 1) (hpe : 1 + 1 < p)
         rw [map_zero, hHL_scale i 0, map_zero Finsupp.degree, pow_zero, one_mul,
           coeff_zero_eq_constantCoeff_apply, (Φ.map f).constantCoeff_log])
       rw [this]; exact dvd_zero _
-    · obtain ⟨c, hcmem, hc⟩ := Φ.coeff_log_map_scale hram hpe f hfp i d
+    · obtain ⟨c, hcmem, hc⟩ := Φ.coeff_log_map_scale hram hpe f i d
       have hpos : 0 < d.degree :=
         Nat.pos_of_ne_zero fun h ↦ hd0 ((Finsupp.degree_eq_zero_iff d).mp h)
       have hvp : 1 ≤ d.degree - 1 * multiplicity p d.degree := by
@@ -147,8 +146,8 @@ theorem log_injective (hram : IsUniformizer (p : O) p 1) (hpe : 1 + 1 < p)
       funext d; simp only [← hHh s, MvPowerSeries.coeff_smul]
     rw [heq]; exact hHL_decay s
   have hdescent : ∀ i, subst Hh (HE i) = (p : O) • X i := fun i ↦
-    subst_descent hf (fun j ↦ by simpa using map_eq_rescale (hHL_scale j))
-      (by simpa using map_eq_rescale (hHE_scale i))
+    subst_descent hf (fun j ↦ by simpa using map_eq_rescale_of_forall_coeff (hHL_scale j))
+      (by simpa using map_eq_rescale_of_forall_coeff (hHE_scale i))
       hHh hHh0 (hasSubst_of_constantCoeff_zero fun s ↦ (Φ.map f).constantCoeff_log s)
       ((Φ.map f).exp_comp_log i)
   have hkey : ∀ (y : ι → O) (i), evalT (fun s ↦ evalT y (Hh s)) (HE i) = (p : O) • y i :=
@@ -170,12 +169,12 @@ theorem log_injective (hram : IsUniformizer (p : O) p 1) (hpe : 1 + 1 < p)
 
 /-- **Injectivity of the formal logarithm**, for the canonical scaled log. -/
 theorem evalT_scaledLog_injective (Φ : FormalGroupLaw O ι) (hram : IsUniformizer (p : O) p 1)
-    (hpe : 1 + 1 < p) (hf : Function.Injective f) (hfp : f (p : O) ≠ 0) :
+    (hpe : 1 + 1 < p) (hf : Function.Injective f) :
     Function.Injective
-      fun y : ι → O ↦ (fun i ↦ evalT y (Φ.scaledLog hram hpe f hfp i)) := by
+      fun y : ι → O ↦ (fun i ↦ evalT y (Φ.scaledLog hram hpe f i)) := by
   obtain ⟨HL, hsc, hinj⟩ := Φ.log_injective hram hpe hf
-  have hEq : Φ.scaledLog hram hpe f hfp = HL :=
-    Φ.scaled_log_unique hf (fun i d ↦ Φ.coeff_scaledLog_map hram hpe hfp i d) hsc
+  have hEq : Φ.scaledLog hram hpe f = HL :=
+    Φ.scaled_log_unique hf (Φ.coeff_scaledLog_map hram hpe f) hsc
   rw [hEq]
   exact hinj
 
@@ -221,7 +220,7 @@ theorem Lam_injective (hf : f.Monic) (hdeg : 0 < f.natDegree)
       ((hf.natDegree_map (algebraMap O (FractionRing O))).symm.trans hfdeg) hroot hcc ha hbv
       hd hram.maximalIdeal_eq hram.ne_zero_of_charZero_fractionRing hsplit
       hunit).evalT_scaledLog_injective hram hpe
-    (FaithfulSMul.algebraMap_injective O (FractionRing O)) _ h
+    (FaithfulSMul.algebraMap_injective O (FractionRing O)) h
   have hcoords : (J1_equiv_polydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).val
       = (J1_equiv_polydisk hu hne hv hw hbez hf hdeg hfdeg hsq c').val := by
     funext j

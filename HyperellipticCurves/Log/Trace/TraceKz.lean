@@ -42,7 +42,7 @@ rational realization of the inverse differential matrix.
   `b·η·ω′_i = taylor (tracePoly i)` on the generic disk, from per-disk hypotheses only.
   The matrix `N` is the *honest* substituted inverse differential matrix
   `subst ζ (M⁻¹)` in `K⟦z⟧`, `NdM·N = 1` comes from
-  `ChabautyColeman.FormalGroupLaw.isUnit_diffMatrix` upstairs, and the formal identity
+  `ChabautyColeman.FormalGroupLaw.isUnit_det_diffMatrix` upstairs, and the formal identity
   `C·M = C(0)` of the fold is pushed *forward* along the substitution homomorphism — no
   injective descent anywhere.
 * `ChabautyColeman.map_omegaExpansionGeneric_eq_sum_smul_omegaPrime`: consequently, a
@@ -409,7 +409,7 @@ theorem two_mul_omegaPrime_kz_eq_sum {hu : uτ.Monic}
     χ.mapMatrix (Φ.map ψ).diffMatrix⁻¹ with hNdef
   have hmulN : NdM * N = 1 := by
     have h1 : (Φ.map ψ).diffMatrix * (Φ.map ψ).diffMatrix⁻¹ = 1 :=
-      Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).mp (Φ.map ψ).isUnit_diffMatrix)
+      Matrix.mul_nonsing_inv _ (Φ.map ψ).isUnit_det_diffMatrix
     have h2' := congrArg (RingHom.mapMatrix χ) h1
     rwa [map_mul, map_one] at h2'
   set T : Matrix (Fin uτ.natDegree) (Fin uτ.natDegree) Kz :=

@@ -36,18 +36,6 @@ open Polynomial IsLocalRing MvPowerSeries
 
 namespace ChabautyColeman
 
-section NatCast
-
-variable {O : Type*} [CommRing O] [CharZero (FractionRing O)] {p : ℕ}
-
-/-- The image of a prime in the fraction field is nonzero. -/
-theorem algebraMap_natCast_prime_ne_zero (hp : p.Prime) :
-    algebraMap O (FractionRing O) (p : O) ≠ 0 := by
-  rw [map_natCast]
-  exact Nat.cast_ne_zero.mpr hp.ne_zero
-
-end NatCast
-
 section Lam
 
 universe u'
@@ -108,7 +96,7 @@ noncomputable def Lam (hf : f.Monic) (hdeg : 0 < f.natDegree)
     ((ftauFoldFGL hu hne hv hw hbez hf
       ((hf.natDegree_map (algebraMap O (FractionRing O))).symm.trans hfdeg) hroot hcc ha hbv
       hd hram.maximalIdeal_eq hram.ne_zero_of_charZero_fractionRing hsplit hunit).scaledLog hram hpe
-      (algebraMap O (FractionRing O)) (algebraMap_natCast_prime_ne_zero hram.prime) i)
+      (algebraMap O (FractionRing O)) i)
 
 /-- **The chart equivalence is multiplicative** (blueprint `thm:chart-mem`): the chart
 coordinates of a product of two kernel elements are obtained by evaluating the translated
@@ -202,7 +190,7 @@ theorem Lam_add (hf : f.Monic) (hdeg : 0 < f.natDegree)
   simp only [Lam, Pi.add_apply]
   rw [← hΦ, ← hy₁₂, ← hy₁, ← hy₂, hyprod]
   exact Φ.evalT_scaledLog_add hram hpe
-    (FaithfulSMul.algebraMap_injective O (FractionRing O)) _ y₁ y₂ i
+    (FaithfulSMul.algebraMap_injective O (FractionRing O)) y₁ y₂ i
 
 /-- The abelian logarithm sends the trivial class to `0`. -/
 theorem Lam_one (hf : f.Monic) (hdeg : 0 < f.natDegree)

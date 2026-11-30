@@ -59,12 +59,13 @@ status:
     the kernel of reduction comes from a translated formal group law built from Cantor's
     algorithm, and its differentials are identified with the regular differentials by a
     trace-form computation (HyperellipticCurves/Log/). The p-adic analysis (Weierstrass
-    preparation, Strassmann's theorem, formal group laws and their logarithms) is in
+    preparation, Strassmann's theorem, the integral scaled logarithm of a formal group law) is in
     HyperellipticCurves/Series/, residue disks and the vanishing budget of a space of
     differentials (Stoll's Theorem 6.4) in HyperellipticCurves/Disks/. Supporting material in
     Mathlib generality is in HyperellipticCurves/Mathlib/, a tree mirroring Mathlib's file
     structure, as upstreaming candidates; the part of it that is shared with the EllipticCurves
-    project (github.com/MichaelStollBayreuth/EllipticCurves) is imported from there.
+    project (github.com/MichaelStollBayreuth/EllipticCurves) is imported from there, and so are
+    multivariate formal group laws and their logarithm.
     Statements that are formalized but not needed for the main theorems are kept in
     HyperellipticCurves/Archive/. Independently of the main theorems, the library formalizes
     2-descent on these Jacobians, following Section 5 of Stoll's "Chabauty without the

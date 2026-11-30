@@ -5,12 +5,13 @@ Authors: Michael Stoll
 -/
 module
 
-public import HyperellipticCurves.Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 
+import EllipticCurves.Mathlib.Chabauty.AdicTopology
 import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 import HyperellipticCurves.Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.GroupTheory.ArchimedeanDensely
@@ -104,7 +105,7 @@ end Valuation
 section Continuity
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-  [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsTopologicalRing O]
+  [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
 
 /-- The inclusion of the DVR `O` into its valued fraction field `K` is continuous: the
 `𝔪`-adic topology on `O` maps into the valuation topology on `K`. -/
@@ -136,7 +137,7 @@ section Complete
 open MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-  [UniformSpace O] [Fact (IsAdic (maximalIdeal O))] [IsTopologicalRing O]
+  [UniformSpace O] [Fact (IsAdic (maximalIdeal O))]
 
 /-- The inclusion `O ↪ K` is a topological embedding: the `𝔪`-adic topology on `O` is exactly
 the subspace topology from the valuation topology on `K`. -/
