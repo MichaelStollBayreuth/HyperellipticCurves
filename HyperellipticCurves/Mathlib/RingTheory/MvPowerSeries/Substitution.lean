@@ -13,6 +13,9 @@ import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv
 /-!
 # Substitution of multivariate power series as a ring homomorphism; base change
 
+Substitution as a ring homomorphism (`MvPowerSeries.substRingHom`), also between series over
+different variable types, and its compatibility with base change.
+
 `EllipticCurves.Mathlib.Chabauty.MvPowerSeriesPDeriv` proves that substitution is continuous for
 any topological ring of coefficients (`MvPowerSeries.continuous_subst'`) and that substituting a
 family without constant terms preserves the constant coefficient
@@ -33,9 +36,6 @@ curves; upstreaming candidates for Mathlib.
 -/
 
 @[expose] public section
-
-open Filter Topology
-open scoped MvPowerSeries.WithPiTopology
 
 namespace MvPowerSeries
 

@@ -119,7 +119,7 @@ theorem exists_map_sub_eq_sq {g : K[X]} (hlc : v g.leadingCoeff = 1) (hg : ∀ i
     (hodd : Odd g.natDegree) {θ x y : K} (hθ : g.eval θ = 0) (hd : v (g.derivative.eval θ) = 1)
     (hy : y ^ 2 = g.eval x) (hy0 : y ≠ 0) :
     ∃ z : Kˣ, v (x - θ) = v (z : K) ^ 2 := by
-  have hθ1 := v.le_one_of_eval_eq_zero hlc (fun i _ ↦ hg i) hodd.pos.ne' hθ
+  have hθ1 := v.le_one_of_eval_eq_zero hlc (fun i _ ↦ hg i) hθ
   rcases le_or_gt (v x) 1 with hx | hx
   · refine (v.map_sub_eq_one_or_eq_map_eval hg hθ hθ1 hx hd).elim (fun h ↦ ⟨1, by simp [h]⟩)
       fun h ↦ ⟨Units.mk0 y hy0, by rw [h, ← hy, Units.val_mk0, map_pow]⟩
@@ -145,7 +145,7 @@ theorem exists_map_sub_eq_sq {g : K[X]} (h : g.HasSeparableReduction v) (hodd : 
     ∃ z : Kˣ, v (x - θ) = v (z : K) ^ 2 := by
   refine v.exists_map_sub_eq_sq h.leadingCoeff_eq_one h.coeff_le_one hodd hθ ?_ hy hy0
   exact v.map_derivative_eval_eq_one h.coeff_le_one hθ
-    (v.le_one_of_eval_eq_zero h.leadingCoeff_eq_one (fun i _ ↦ h.coeff_le_one i) hodd.pos.ne' hθ)
+    (v.le_one_of_eval_eq_zero h.leadingCoeff_eq_one (fun i _ ↦ h.coeff_le_one i) hθ)
     hodd.pos.ne' (v.map_resultant_derivative_eq_one (natDegree_pos_iff_degree_pos.mp hodd.pos)
       h.leadingCoeff_eq_one h.discr_eq_one)
 

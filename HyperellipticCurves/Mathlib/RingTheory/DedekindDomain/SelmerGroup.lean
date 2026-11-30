@@ -5,11 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
--- Beyond the sibling: the primes above `S`, the class group, the valuations of a fractional
--- ideal and the inertia degrees (statements); the finiteness of the Selmer group, the
--- separability of fraction fields and the multiplicity in a relative norm (proofs).
+-- Beyond the sibling: the primes above `S`, the valuations of a fractional ideal and the inertia
+-- degrees (statements); the finiteness of the Selmer group, the separability of fraction fields
+-- and the multiplicity in a relative norm (proofs).
 public import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Mathlib.RingTheory.ClassGroup.Basic
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 public import Mathlib.RingTheory.RamificationInertia.Inertia
@@ -171,16 +170,12 @@ theorem mk_neg_mem_selmerGroup_iff {S : Set (HeightOneSpectrum R)} {n : ℕ} (u 
 
 end Neg
 
-variable {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K]
-  [IsFractionRing R K] (S : Set (HeightOneSpectrum R))
-
 /-!
 ### Finiteness of the Selmer group above `S`
 -/
 
-variable (n : ℕ)
+variable {R : Type*} [CommRing R] [IsDedekindDomain R] {S : Set (HeightOneSpectrum R)} (n : ℕ)
 
-variable {S} in
 /-- The Selmer group of `L = Frac B` relative to the primes above a finite set `S` of primes of
 `R` is finite, if `Cl(B)` is finite and `Bˣ` is finitely generated. -/
 theorem finite_selmerGroupAbove (B : Type*) [CommRing B] [IsDedekindDomain B] [Algebra R B]

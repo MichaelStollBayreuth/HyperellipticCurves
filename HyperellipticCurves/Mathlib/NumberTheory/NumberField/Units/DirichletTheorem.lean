@@ -7,7 +7,6 @@ module
 
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 
-
 /-!
 # Dirichlet's unit theorem for the integral closure of `ℤ` in a number field
 
@@ -24,7 +23,7 @@ upstreaming candidate for Mathlib.
 
 @[expose] public section
 
-open Module NumberField.InfinitePlace
+open Module
 
 namespace NumberField
 
@@ -35,9 +34,7 @@ theorem finrank_additive_units_integralClosure_int {K : Type*} [Field K] [Algebr
   obtain rfl := Subsingleton.elim ‹Algebra ℤ K› (Ring.toIntAlgebra K)
   rfl
 
-variable (K : Type*) [Field K] [NumberField K]
-
-variable {K}
+variable {K : Type*} [Field K] [NumberField K]
 
 /-- **Dirichlet's unit theorem** (finite generation) for the integral closure of `ℤ` in `K`, for any
 `ℤ`-algebra structure on `K`: as `Algebra ℤ K` is a subsingleton, it is `𝓞 K`. The generality is

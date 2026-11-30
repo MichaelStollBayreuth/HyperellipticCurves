@@ -24,8 +24,9 @@ coefficients, so convergent on all of `Oⁿ × Oⁿ` — into addition
 (`ChabautyColeman.FormalGroupLaw.log_addHom`); `Λ(π·y) = f(evalT y (HL i))`.
 
 The `K`-power-series identity `Λ(F(X,Y)) = Λ(X) + Λ(Y)`
-(`ChabautyColeman.FormalGroupLaw.log_subst_F`) descends to the `π`-scaled integral forms, `f`
-being injective (`ChabautyColeman.FormalGroupLaw.subst_scaledF_descent`, in
+(`ChabautyColeman.FormalGroupLaw.log_subst_F`, in
+`EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Log`) descends to the `π`-scaled integral forms,
+`f` being injective (`ChabautyColeman.FormalGroupLaw.subst_scaledF_of_map_eq_rescale`, in
 `EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Scaled`), and is then evaluated with
 `ChabautyColeman.MvPSeries.evalT_subst`. The scaled log is uniquely determined by its scaling
 relation (`ChabautyColeman.FormalGroupLaw.scaled_log_unique`).
@@ -98,7 +99,7 @@ theorem mul_evalT_scaledF (hc : c ∈ maximalIdeal O) (y : ι ⊕ ι → O) (j :
 
 end ScaledFEval
 
-section DescentLog
+section ScaledLogUnique
 
 variable {O : Type*} [CommRing O] {ι : Type*} [Fintype ι] [DecidableEq ι]
   {K : Type*} [Field K] {f : O →+* K} {c : O} (Φ : FormalGroupLaw O ι)
@@ -113,7 +114,7 @@ theorem scaled_log_unique (hf : Function.Injective f) {HL HL' : ι → MvPowerSe
     HL = HL' :=
   funext fun i ↦ MvPowerSeries.ext fun d ↦ hf ((h i d).trans (h' i d).symm)
 
-end DescentLog
+end ScaledLogUnique
 
 /-! ### The homomorphism property of the logarithm -/
 
@@ -146,7 +147,7 @@ on `(pO)ⁿ` in the unramified case is formalized in `HyperellipticCurves.Archiv
     exact decay_rename he (hHL_decay i)
   rw [← evalT_subst (Sum.elim y z) (Φ.hasSubst_scaledF π) (hHL_decay i)
       (Φ.decay_scaledF hram.mem),
-    Φ.subst_scaledF_descent hf (fun j ↦ map_eq_rescale_of_forall_coeff (hHL_scale j)) i,
+    Φ.subst_scaledF_of_map_eq_rescale hf (fun j ↦ map_eq_rescale_iff.mpr (hHL_scale j)) i,
     evalT_add _ (hdX Sum.inl_injective) (hdX Sum.inr_injective),
     evalT_subst (Sum.elim y z) hasSubst_Xemb (hHL_decay i) fun s ↦ decay_X _,
     evalT_subst (Sum.elim y z) hasSubst_Yemb (hHL_decay i) fun s ↦ decay_X _]
@@ -179,8 +180,7 @@ theorem coeff_scaledLog_map (hram : IsUniformizer π p e) (hpe : e + 1 < p)
     f (coeff d (Φ.scaledLog hram hpe f i)) = f π ^ d.degree * coeff d ((Φ.map f).log i) :=
   (Φ.exists_integral_scaled_log hram hpe f i).choose_spec.1 d
 
-theorem decay_scaledLog (hram : IsUniformizer π p e) (hpe : e + 1 < p)
-    (f : O →+* K) (i : ι) :
+theorem decay_scaledLog (hram : IsUniformizer π p e) (hpe : e + 1 < p) (f : O →+* K) (i : ι) :
     Tendsto (fun d ↦ coeff d (Φ.scaledLog hram hpe f i)) cofinite (𝓝 0) :=
   (Φ.exists_integral_scaled_log hram hpe f i).choose_spec.2
 

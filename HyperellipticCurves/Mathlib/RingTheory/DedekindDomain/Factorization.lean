@@ -22,15 +22,9 @@ candidates for Mathlib.
 
 @[expose] public section
 
-open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
-
-open scoped nonZeroDivisors
-
-variable {R : Type*} [CommRing R] {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
-
 namespace IsDedekindDomain.HeightOneSpectrum
 
-variable [IsDedekindDomain R]
+variable {R : Type*} [CommRing R] [IsDedekindDomain R]
 
 theorem asIdeal_dvd_asIdeal_iff {v w : HeightOneSpectrum R} : v.asIdeal ∣ w.asIdeal ↔ v = w := by
   rw [Ideal.dvd_iff_le]

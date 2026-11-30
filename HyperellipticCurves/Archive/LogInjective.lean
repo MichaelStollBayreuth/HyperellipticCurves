@@ -110,8 +110,7 @@ theorem log_injective (hram : IsUniformizer (p : O) p 1) (hpe : 1 + 1 < p)
       Function.Injective fun y : ι → O ↦ (fun i ↦ evalT y (HL i)) := by
   have hp0 : (p : O) ≠ 0 := fun h ↦ hram.prime.ne_zero (by simpa using congr(f $h))
   choose HL hHL_scale hHL_decay using Φ.exists_integral_scaled_log hram hpe f
-  choose HE hHE_scale hHE_decay using
-    Φ.exp_converges f hram.prime (by lia) hram.natCast_mem
+  choose HE hHE_scale hHE_decay using Φ.exp_converges f hram.prime (by lia) hram.natCast_mem
   refine ⟨HL, hHL_scale, ?_⟩
   -- each coefficient of `HL` is divisible by `p`
   have hdvd : ∀ i d, (p : O) ∣ coeff d (HL i) := by
@@ -146,8 +145,8 @@ theorem log_injective (hram : IsUniformizer (p : O) p 1) (hpe : 1 + 1 < p)
       funext d; simp only [← hHh s, MvPowerSeries.coeff_smul]
     rw [heq]; exact hHL_decay s
   have hdescent : ∀ i, subst Hh (HE i) = (p : O) • X i := fun i ↦
-    subst_descent hf (fun j ↦ by simpa using map_eq_rescale_of_forall_coeff (hHL_scale j))
-      (by simpa using map_eq_rescale_of_forall_coeff (hHE_scale i))
+    subst_descent hf (fun j ↦ by simpa using map_eq_rescale_iff.mpr (hHL_scale j))
+      (by simpa using map_eq_rescale_iff.mpr (hHE_scale i))
       hHh hHh0 (hasSubst_of_constantCoeff_zero fun s ↦ (Φ.map f).constantCoeff_log s)
       ((Φ.map f).exp_comp_log i)
   have hkey : ∀ (y : ι → O) (i), evalT (fun s ↦ evalT y (Hh s)) (HE i) = (p : O) • y i :=
@@ -170,8 +169,7 @@ theorem log_injective (hram : IsUniformizer (p : O) p 1) (hpe : 1 + 1 < p)
 /-- **Injectivity of the formal logarithm**, for the canonical scaled log. -/
 theorem evalT_scaledLog_injective (Φ : FormalGroupLaw O ι) (hram : IsUniformizer (p : O) p 1)
     (hpe : 1 + 1 < p) (hf : Function.Injective f) :
-    Function.Injective
-      fun y : ι → O ↦ (fun i ↦ evalT y (Φ.scaledLog hram hpe f i)) := by
+    Function.Injective fun y : ι → O ↦ (fun i ↦ evalT y (Φ.scaledLog hram hpe f i)) := by
   obtain ⟨HL, hsc, hinj⟩ := Φ.log_injective hram hpe hf
   have hEq : Φ.scaledLog hram hpe f = HL :=
     Φ.scaled_log_unique hf (Φ.coeff_scaledLog_map hram hpe f) hsc

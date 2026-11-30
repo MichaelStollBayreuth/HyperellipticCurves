@@ -21,8 +21,6 @@ curves; upstreaming candidates for Mathlib.
 
 @[expose] public section
 
-open Polynomial
-
 namespace Polynomial
 
 variable {K : Type*} [Field K]

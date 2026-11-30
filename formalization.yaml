@@ -167,7 +167,7 @@ automation:
   methods:
     - method: "agent"
       models: ["claude-fable-5", "claude-opus-4.8", "claude-opus-5", "claude-fable-5.1",
-        "claude-opus-5.5"]
+        "claude-opus-5.5", "claude-fable-5.2", "claude-sonnet-5.5"]
       framework: "Claude Code"
       tool_setup: >
         Interactive agent sessions directed by the author, with project-specific style and

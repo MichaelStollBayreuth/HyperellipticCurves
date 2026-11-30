@@ -5,8 +5,9 @@ Authors: Michael Stoll
 -/
 module
 
--- No Mathlib sibling (a new file): the norm of `AdjoinRoot.mk g p` as a resultant and the
--- projections to the factors of `AdjoinRoot f` (statements).
+-- No Mathlib sibling (a new file): the factors `Polynomial.Factors f` and the projections
+-- `AdjoinRoot.projFactor` (statements), and the norm of `AdjoinRoot.mk g p` as a resultant
+-- (proofs).
 public import EllipticCurves.Mathlib.Polynomial
 public import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Resultant.Basic
 
@@ -33,7 +34,7 @@ upstreaming candidates for Mathlib.
 
 @[expose] public section
 
-open Polynomial LinearMap LinearEquiv
+open Polynomial
 
 namespace AdjoinRoot
 

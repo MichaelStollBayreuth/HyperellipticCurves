@@ -5,7 +5,6 @@ Authors: Michael Stoll
 -/
 module
 
-
 -- Beyond the sibling: the product with a matrix (`Matrix.vecMul`) in the statement of
 -- `Polynomial.exists_ne_zero_forall_mem_degreeLT_and_dvd_vecMul`, and for its proof the linear
 -- algebra over the quotients `AdjoinRoot (m j)`.

@@ -50,8 +50,9 @@ of the factors.
 
 ## Implementation notes
 
-Besides `Polynomial.Factors.instFactIrreducible` (so that each `AdjoinRoot p` is a field), the
-factors carry the instances `AdjoinRoot.instModuleFiniteFactors` and, for a perfect field `K`,
+Besides `Polynomial.Factors.instFactIrreducible` of `EllipticCurves.Mathlib.Polynomial` (so that
+each `AdjoinRoot p` is a field), the factors carry the instances
+`AdjoinRoot.instModuleFiniteFactors` and, for a perfect field `K`,
 `AdjoinRoot.instIsSeparableFactors` and `AdjoinRoot.instPerfectFieldFactors`.
 
 These additions to `EllipticCurves.Mathlib.Polynomial` serve the Selmer groups of `K[X] ⧸ (f)`;

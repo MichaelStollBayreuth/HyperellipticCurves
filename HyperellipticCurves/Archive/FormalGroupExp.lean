@@ -13,9 +13,11 @@ public import EllipticCurves.Mathlib.Chabauty.MvPowerSeriesComp
 
 The formal exponential `ChabautyColeman.FormalGroupLaw.exp` — the compositional inverse of
 the logarithm via `MvPowerSeries.invSubst` — with the inverse identities
-`log_comp_exp`/`exp_comp_log`, and the order-`≥ 2` certificate `two_le_order_log_sub_X` (from the
-linear part `ChabautyColeman.FormalGroupLaw.coeff_single_log` of the logarithm) feeding the
-inverse construction. The exponential serves to prove *injectivity* of the abelian logarithm
+`ChabautyColeman.FormalGroupLaw.log_comp_exp`/`ChabautyColeman.FormalGroupLaw.exp_comp_log`, and
+the order-`≥ 2` certificate `ChabautyColeman.FormalGroupLaw.two_le_order_log_sub_X` (from the
+linear part `ChabautyColeman.FormalGroupLaw.coeff_single_log` of the logarithm, in
+`EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Log`) feeding the inverse construction. The
+exponential serves to prove *injectivity* of the abelian logarithm
 (`HyperellipticCurves.Archive.LogInjective`), on which the main theorems do not depend: the count
 uses the logarithm only as a homomorphism with integral `π`-scaled coefficients, and the
 basis/independence arguments run through the trace matrix

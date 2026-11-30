@@ -7,7 +7,8 @@ module
 
 public import Mathlib.GroupTheory.IndexNSmul
 
--- For the proofs only: kernels and ranges of multiplication by `n` on products.
+-- For the proofs only: the kernel of multiplication by `n` under an isomorphism, and its range
+-- on a product.
 import EllipticCurves.Mathlib.SelmerGroup
 
 /-!
@@ -31,8 +32,6 @@ Jacobians; upstreaming candidates for Mathlib.
 -/
 
 @[expose] public section
-
-open Module
 
 section AddCommGroup
 

@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
 
-
 /-!
 # Kernels and images of subgroups under group homomorphisms
 

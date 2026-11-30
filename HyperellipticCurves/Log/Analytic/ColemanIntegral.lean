@@ -138,9 +138,8 @@ theorem summable_logSubstFamily (Φ : FormalGroupLaw O ι) (hram : IsUniformizer
     intro ⟨d, k⟩
     by_cases hk : d.degree ≤ k
     · have hvle := Nat.mul_multiplicity_le_of_lt hpe d.degree
-      have h1 : coeff d (Φ.scaledLog hram hpe f i)
-          * PowerSeries.coeff k (ηd d) * w ^ k
-          ∈ maximalIdeal O ^ (d.degree - e * multiplicity p d.degree) :=
+      have h1 : coeff d (Φ.scaledLog hram hpe f i) * PowerSeries.coeff k (ηd d) * w ^ k ∈
+          maximalIdeal O ^ (d.degree - e * multiplicity p d.degree) :=
         Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ (hmem_scaledLog d))
       have h2 : π ^ (k - d.degree) ∈ maximalIdeal O ^ (k - d.degree) :=
         hram.mem_pow_iff.mpr dvd_rfl

@@ -237,9 +237,8 @@ group laws below parametrize residue polydisks of a group and inherit inverses f
 \begin{remark}[Formalization]
 The monoid of points (\texttt{ChabautyColeman.FormalGroupLaw.Points}) is formalized in
 \texttt{EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Points}; the main theorems do not depend
-on it,
-since the main development works with the evaluated identities directly, in the $\pi$-scaled
-form of Theorem~\ref{thm:log-iso}.
+on it, since the main development works with the evaluated identities directly, in the
+$\pi$-scaled form of Theorem~\ref{thm:log-iso}.
 \end{remark}
 
 \begin{lemma}[Formal partial derivatives]
@@ -522,7 +521,7 @@ injectivity of the logarithm. All three are formalized, in
 \label{thm:log-iso}
 \lean{ChabautyColeman.FormalGroupLaw.log_addHom, ChabautyColeman.FormalGroupLaw.scaledF,
   ChabautyColeman.FormalGroupLaw.scaledLog,
-  ChabautyColeman.FormalGroupLaw.subst_scaledF_descent,
+  ChabautyColeman.FormalGroupLaw.subst_scaledF_of_map_eq_rescale,
   ChabautyColeman.MvPSeries.evalT_subst}
 \leanok
 \uses{lem:fgl-invariance, lem:log-converge, def:mv-eval}

@@ -379,8 +379,6 @@ theorem comp_evalRingHom_comp_C {T : Type*} [Semiring T] (φ : O →+* T) :
     (φ.comp (evalRingHom hz₀)).comp (MvPowerSeries.C : O →+* MvPowerSeries σ O) = φ := by
   rw [RingHom.comp_assoc, evalRingHom_comp_C, RingHom.comp_id]
 
-include hz₀
-
 end MvPSeries
 
 end ChabautyColeman

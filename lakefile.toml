@@ -22,7 +22,7 @@ rev = "f1070cd4d9c2b4ab8f6c2df4eb95059eaf9b1775"
 [[require]]
 name = "EllipticCurves"
 git = "https://github.com/MichaelStollBayreuth/EllipticCurves.git"
-rev = "06446f0414aa17a6d780f23dedcd4abf74a04c62"
+rev = "9e528f1e78551075e58672714eeed7db280ff81e"
 
 [[require]]
 name = "checkdecls"

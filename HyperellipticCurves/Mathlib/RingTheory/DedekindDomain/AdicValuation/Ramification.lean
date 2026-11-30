@@ -30,6 +30,8 @@ upstreaming candidates for Mathlib.
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
+section
+
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K] {B : Type*} [CommRing B] [IsDedekindDomain B] [Algebra R B]
   [Algebra.IsIntegral R B] [Module.IsTorsionFree R B] (L : Type*) [Field L] [Algebra B L]
@@ -44,9 +46,7 @@ theorem valuation_algebraMap_eq_one (w : HeightOneSpectrum B) {z : K}
     (hz : (w.under R).valuation K z = 1) : w.valuation L (algebraMap K L z) = 1 := by
   rw [← valuation_liesOver L (w.under R) w, hz, one_pow]
 
-end IsDedekindDomain.HeightOneSpectrum
-
-namespace IsDedekindDomain.HeightOneSpectrum
+end
 
 section Extension
 

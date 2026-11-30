@@ -23,8 +23,6 @@ upstreaming candidate for Mathlib.
 
 @[expose] public section
 
-open Module NumberField NumberField.InfinitePlace
-
 namespace NumberField
 
 /-- The **class number theorem** for the integral closure of `ℤ` in a number field `K`, for any

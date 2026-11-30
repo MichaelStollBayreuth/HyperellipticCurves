@@ -17,7 +17,8 @@ import HyperellipticCurves.Series.MvPSeries
 
 Over a local ring of residue characteristic `p`, the coefficients of the formal logarithm
 `ChabautyColeman.FormalGroupLaw.log` of a base-changed formal group law have only `p`-power
-denominators (`ChabautyColeman.FormalGroupLaw.coeff_log_map_padic`).
+denominators (`ChabautyColeman.FormalGroupLaw.coeff_log_map_padic`, in
+`EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Log`).
 `ChabautyColeman.FormalGroupLaw.coeff_log_map_scale` and
 `ChabautyColeman.FormalGroupLaw.exists_integral_scaled_log` turn that into integrality after
 scaling the variables by a uniformizer `π` with `p ∣ π ^ e` and `p > e + 1`
@@ -36,15 +37,14 @@ Blueprint nodes: `lem:log-scale-integral`, `lem:log-converge`.
 @[expose] public section
 
 open MvPowerSeries IsLocalRing Filter Topology
-open scoped MvPowerSeries.WithPiTopology
 
 namespace ChabautyColeman
 
 namespace FormalGroupLaw
 
-/-! ### Base change of the logarithm; p-adic denominator bounds -/
+/-! ### The `π`-scaled coefficients of the logarithm -/
 
-section logBaseChange
+section logScale
 
 variable {O K : Type*} [CommRing O] [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable (Φ : FormalGroupLaw O ι) [IsLocalRing O] {π : O} {p e : ℕ}
@@ -65,7 +65,7 @@ theorem coeff_log_map_scale (hram : IsUniformizer π p e) (hpe : e + 1 < p)
   rw [map_mul, ← hb, ← map_pow, hcv, map_mul, map_pow]
   ring
 
-end logBaseChange
+end logScale
 
 /-! ### The π-scaled integral logarithm -/
 

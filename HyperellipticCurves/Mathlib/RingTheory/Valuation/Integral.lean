@@ -29,8 +29,8 @@ unit is a unit, for a valuation `v` on a commutative ring and elements `x` with 
 
 * `Valuation.eq_one_of_mul_eq_one`: if `v a ≤ 1`, `v b ≤ 1` and `v (a * b) = 1`, then
   `v a = 1`.
-* `Valuation.le_one_of_eval_eq_zero`: a root of a polynomial of positive degree whose leading
-  coefficient is a `v`-unit and whose other coefficients are `v`-integral is `v`-integral.
+* `Valuation.le_one_of_eval_eq_zero`: a root of a polynomial whose leading coefficient is a
+  `v`-unit and whose other coefficients are `v`-integral is `v`-integral.
 * `Valuation.map_sub_eq_one_or_eq_map_eval`: for a `v`-integral root `θ` of `g` at which `g'` is a
   `v`-unit and `v`-integral `x`, `x - θ` is a `v`-unit or has the valuation of `g x`.
 * `Valuation.map_derivative_eval_eq_one`, `Valuation.map_resultant_derivative_eq_one`: `g'` is a
@@ -64,16 +64,14 @@ theorem eq_one_of_mul_eq_one (ha : v a ≤ 1) (hb : v b ≤ 1) (hab : v (a * b) 
     _ ≤ v a * 1 := by gcongr
     _ = v a := mul_one _
 
-/-- A root of a polynomial of positive degree whose leading coefficient is a `v`-unit and whose
-other coefficients are `v`-integral is itself `v`-integral. -/
+/-- A root of a polynomial whose leading coefficient is a `v`-unit and whose other coefficients
+are `v`-integral is itself `v`-integral. -/
 theorem le_one_of_eval_eq_zero {p : R[X]} (hlc : v p.leadingCoeff = 1)
-    (hcoeff : ∀ i < p.natDegree, v (p.coeff i) ≤ 1) (hdeg : p.natDegree ≠ 0)
-    (heq : p.eval t = 0) :
-    v t ≤ 1 := by
+    (hcoeff : ∀ i < p.natDegree, v (p.coeff i) ≤ 1) (heq : p.eval t = 0) : v t ≤ 1 := by
   by_contra! hlt
   have h := v.map_eval_eq_of_one_lt hlc hcoeff hlt
   rw [heq, map_zero] at h
-  exact (zero_lt_one.trans hlt).ne' (pow_eq_zero_iff hdeg |>.mp h.symm)
+  exact pow_ne_zero _ (zero_lt_one.trans hlt).ne' h.symm
 
 theorem coeffs_subset_integer {g : R[X]} (hg : ∀ i, v (g.coeff i) ≤ 1) :
     (g.coeffs : Set R) ⊆ v.integer :=

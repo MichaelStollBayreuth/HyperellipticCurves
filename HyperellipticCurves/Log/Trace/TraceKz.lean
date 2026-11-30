@@ -42,7 +42,8 @@ rational realization of the inverse differential matrix.
   `b·η·ω′_i = taylor (tracePoly i)` on the generic disk, from per-disk hypotheses only.
   The matrix `N` is the *honest* substituted inverse differential matrix
   `subst ζ (M⁻¹)` in `K⟦z⟧`, `NdM·N = 1` comes from
-  `ChabautyColeman.FormalGroupLaw.isUnit_det_diffMatrix` upstairs, and the formal identity
+  `ChabautyColeman.FormalGroupLaw.isUnit_det_diffMatrix` (in
+  `EllipticCurves.Mathlib.Chabauty.FormalGroupLaw.Basic`) upstairs, and the formal identity
   `C·M = C(0)` of the fold is pushed *forward* along the substitution homomorphism — no
   injective descent anywhere.
 * `ChabautyColeman.map_omegaExpansionGeneric_eq_sum_smul_omegaPrime`: consequently, a
