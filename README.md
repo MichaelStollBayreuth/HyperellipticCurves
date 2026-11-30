@@ -84,7 +84,11 @@ The Lean sources are in [`HyperellipticCurves`](HyperellipticCurves) (namespace
 - [`Mathlib`](HyperellipticCurves/Mathlib): auxiliary declarations missing from Mathlib, stated
   in their natural generality; these are candidates for upstreaming. The folder mirrors Mathlib's
   file structure: `Mathlib/X/Y.lean` holds the declarations whose eventual home is the Mathlib
-  file `Mathlib/X/Y.lean`;
+  file `Mathlib/X/Y.lean`. The auxiliary material that this project shares with
+  [EllipticCurves](https://github.com/MichaelStollBayreuth/EllipticCurves) (polynomials and
+  their quotient rings, fractional ideals, `S`-integers and Selmer groups of Dedekind domains,
+  completions) is taken from that project, which `lakefile.toml` requires; the mirror files here
+  add to it;
 - [`Archive`](HyperellipticCurves/Archive): statements that are formalized and built with the
   library but that the main theorems do not depend on — among them base-change injectivity of
   the Jacobian, the finite index of the kernel of reduction, and the formal exponential; the
@@ -136,7 +140,8 @@ lake build HyperellipticCurves:docs   # .lake/build/doc/index.html
 generates the documentation with [doc-gen4](https://github.com/leanprover/doc-gen4), which is
 required by `lakefile.toml` for this purpose only (a plain `lake build` does not build it; keep
 its `rev` in sync with `lean-toolchain`). The documentation covers everything the project
-imports, that is, all of Mathlib: doc-gen4 walks the import closure by construction.
+imports, that is, all of Mathlib and the modules of EllipticCurves in use: doc-gen4 walks the
+import closure by construction.
 
 The [Pages workflow](.github/workflows/deploy-pages.yml) builds the blueprint and the
 documentation and publishes them alongside a short project page (sources in

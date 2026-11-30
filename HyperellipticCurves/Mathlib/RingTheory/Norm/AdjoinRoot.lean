@@ -5,38 +5,30 @@ Authors: Michael Stoll
 -/
 module
 
-public import HyperellipticCurves.Mathlib.RingTheory.Polynomial.ChineseRemainder
+-- No Mathlib sibling (a new file): the norm of `AdjoinRoot.mk g p` as a resultant and the
+-- projections to the factors of `AdjoinRoot f` (statements).
+public import EllipticCurves.Mathlib.Polynomial
 public import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Resultant.Basic
-public import Mathlib.RingTheory.Norm.Defs
 
 import HyperellipticCurves.Mathlib.RingTheory.AdjoinRoot
-import HyperellipticCurves.Mathlib.RingTheory.Norm.Defs
 import Mathlib.RingTheory.Norm.Basic
 
 /-!
-# The norm of `R[X] ⧸ (g)` as a resultant
-
-For monic `g`, the isomorphism `AdjoinRoot.degreeLTEquiv` of `R[X]_(deg g)` with `R[X] ⧸ (g)`
-turns multiplication by `AdjoinRoot.mk g p` into `Polynomial.mulModByMonic`, the upper-left block
-of the block-triangular factor `Polynomial.sylvesterBlock` of the Sylvester map of `g` and `p`.
-Taking determinants gives `N(mk g p) = Res(g, p)`.
+# Norms in `R[X] ⧸ (f)` as resultants
 
 ## Main statements
 
-* `AdjoinRoot.norm_mk_eq_det_mulModByMonic`: `N(mk g p) = det (Polynomial.mulModByMonic hg p)`.
-* `AdjoinRoot.norm_mk_eq_resultant`: for `g` monic, the norm of `AdjoinRoot.mk g p` is the
-  resultant of `g` and `p`. This links `Polynomial.resultant` to `Algebra.norm`.
-* `AdjoinRoot.leadingCoeff_pow_mul_norm_mk_eq_resultant`, `AdjoinRoot.norm_mk_C`,
-  `AdjoinRoot.leadingCoeff_mul_norm_of_sub_root`: the same for an invertible leading coefficient.
+* `AdjoinRoot.leadingCoeff_pow_mul_norm_mk_eq_resultant`: for `f` with invertible leading
+  coefficient `c`, `c ^ deg p * N(mk f p) = Res(f, p)`; `AdjoinRoot.norm_mk_C` and
+  `AdjoinRoot.leadingCoeff_mul_norm_of_sub_root` are the cases `p = C r` and `p = C x - X`.
 * `AdjoinRoot.isSquare_mul_norm_mk_of_dvd_sq_sub`: for `a ∣ b ^ 2 - f`, the norm of `a(θ)` is a
   square up to an explicit constant.
-* `AdjoinRoot.norm_eq_prod_norm_projFactor`: for squarefree `f` over a field, the norm on
-  `K[X] ⧸ (f)` is the product of the norms of the components in the field factors.
 * `AdjoinRoot.norm_projFactor_mk_C_sub_X`: the norm of the component of `x - T` at the factor
   `p` is `p(x)`.
 
-The first two statements are vendored from EllipticCurves (`EllipticCurves/Mathlib/Basic.lean`),
-the others are new; upstreaming candidates for Mathlib.
+These extend `AdjoinRoot.norm_mk_eq_resultant` of `EllipticCurves.Mathlib.Polynomial`, the norm of
+`AdjoinRoot.mk g p` as the resultant of `g` and `p` for monic `g`, for the `x - T` descent;
+upstreaming candidates for Mathlib.
 -/
 
 @[expose] public section
@@ -46,36 +38,6 @@ open Polynomial LinearMap LinearEquiv
 namespace AdjoinRoot
 
 variable {R : Type*} [CommRing R] {g : R[X]}
-
-/-- The norm of `mk g p` is the determinant of multiplication by `p` on `R[X]_(g.natDegree)`,
-because `AdjoinRoot.degreeLTEquiv hg` conjugates the latter into multiplication by `mk g p`. -/
-theorem norm_mk_eq_det_mulModByMonic [Nontrivial R] (hg : g.Monic) (p : R[X]) :
-    Algebra.norm R (mk g p) = LinearMap.det (mulModByMonic hg p) := by
-  rw [Algebra.norm_apply, ← det_conj (mulModByMonic hg p) (degreeLTEquiv hg)]
-  congr 1
-  refine ext fun a ↦ ?_
-  obtain ⟨q, rfl⟩ := (degreeLTEquiv hg).surjective a
-  simp only [comp_apply, LinearEquiv.coe_toLinearMap, symm_apply_apply]
-  simp only [degreeLTEquiv_apply, mulModByMonic_apply_coe, Algebra.coe_lmul_eq_mul,
-    mul_apply']
-  rw [mk_modByMonic, map_mul]
-
-/-- The norm of `AdjoinRoot.mk g p` over the base ring, for `g` monic, is the resultant of `g`
-and `p`. Equivalently, it is the product of the values of `p` at the roots of `g`. -/
-theorem norm_mk_eq_resultant (hg : g.Monic) (p : R[X]) :
-    Algebra.norm R (mk g p) = g.resultant p := by
-  nontriviality R
-  set b₁ := ((degreeLT.basis R g.natDegree).prod
-    (degreeLT.basis R p.natDegree)).reindex finSumFinEquiv
-  set b₂ := degreeLT.basis R (g.natDegree + p.natDegree)
-  have key : (sylvesterMap g p le_rfl le_rfl).toMatrix b₁ b₂ =
-      (sylvesterMap g 1 le_rfl (by simp)).toMatrix b₁ b₂ *
-        (sylvesterBlock hg p le_rfl).toMatrix b₁ b₁ := by
-    rw [← toMatrix_comp b₁ b₁ b₂, sylvesterMap_one_comp_sylvesterBlock]
-  rw [norm_mk_eq_det_mulModByMonic hg, ← det_sylvesterBlock hg p le_rfl,
-    ← det_toMatrix b₁, resultant, ← toMatrix_sylvesterMap' g p le_rfl le_rfl, key,
-    Matrix.det_mul, toMatrix_sylvesterMap' g 1 le_rfl (by simp), ← resultant,
-    hg.resultant_one_right, one_mul]
 
 /-- **Norms and resultants**: for `f` with invertible leading coefficient `c`, the norm of `p(θ)`
 in `R[X] ⧸ (f)` is `c⁻¹ ^ deg p * Res(f, p)`. This is `AdjoinRoot.norm_mk_eq_resultant` without
@@ -125,13 +87,6 @@ theorem isSquare_mul_norm_mk_of_dvd_sq_sub {K : Type*} [Field K] {f a b : K[X]} 
 section Factors
 
 variable {K : Type*} [Field K] {f : K[X]}
-
-/-- The norm of an element of `K[X] ⧸ (f)` is the product of the norms of its components in the
-field factors, by `AdjoinRoot.equivPiFactors` and `Algebra.norm_pi`. -/
-theorem norm_eq_prod_norm_projFactor [Fintype f.Factors] (hsq : Squarefree f) (a : AdjoinRoot f) :
-    Algebra.norm K a = ∏ p : f.Factors, Algebra.norm K (projFactor hsq p a) := by
-  rw [← Algebra.norm_eq_of_algEquiv (equivPiFactors hsq) a, Algebra.norm_pi]
-  rfl
 
 theorem norm_projFactor_mk_C_sub_X (hsq : Squarefree f) (p : f.Factors) (x : K) :
     Algebra.norm K (projFactor hsq p (mk f (C x - X))) = (p : K[X]).eval x := by

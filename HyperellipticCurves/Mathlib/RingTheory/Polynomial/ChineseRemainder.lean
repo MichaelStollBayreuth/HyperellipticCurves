@@ -5,11 +5,9 @@ Authors: Michael Stoll
 -/
 module
 
--- No Mathlib sibling (a new file); `Mathlib.FieldTheory.Perfect` brings `AdjoinRoot` and the
--- Chinese remainder theorem along.
-public import HyperellipticCurves.Mathlib.GroupTheory.QuotientGroup.UnitsModPow
+-- No Mathlib sibling (a new file): the irreducible factors of a polynomial and the decomposition
+-- of `AdjoinRoot f` along them.
 public import HyperellipticCurves.Mathlib.RingTheory.Polynomial.UniqueFactorization
-public import Mathlib.FieldTheory.Perfect
 
 import HyperellipticCurves.Mathlib.RingTheory.AdjoinRoot
 import Mathlib.LinearAlgebra.Lagrange
@@ -19,16 +17,14 @@ import Mathlib.LinearAlgebra.Lagrange
 
 For a squarefree polynomial `f` over a field `K`, the Chinese remainder theorem makes
 `AdjoinRoot f` the product of the fields `AdjoinRoot p`, where `p` runs over the monic irreducible
-factors `Polynomial.Factors f` of `f`. This is what lets one talk about the primes, and hence the
-Selmer groups, of `AdjoinRoot f`: they are those of the factors.
+factors `Polynomial.Factors f` of `f`: this is `AdjoinRoot.equivPiFactors` of
+`EllipticCurves.Mathlib.Polynomial`, with its components `AdjoinRoot.projFactor` and the induced
+isomorphism `AdjoinRoot.modPowEquivPiFactors` of the groups of units modulo `n`-th powers. This is
+what lets one talk about the primes, and hence the Selmer groups, of `AdjoinRoot f`: they are those
+of the factors.
 
 ## Main definitions
 
-* `AdjoinRoot.equivPiFactors`: the `K`-algebra isomorphism
-  `AdjoinRoot f ≃ₐ[K] ((p : f.Factors) → AdjoinRoot p)`.
-* `AdjoinRoot.projFactor`: its component at the factor `p`, the reduction `K[X] ⧸ (f) → K[X] ⧸ (p)`.
-* `AdjoinRoot.modPowEquivPiFactors`: the induced isomorphism of the groups of units modulo `n`-th
-  powers, `Units.ModPow (AdjoinRoot f) n ≃* ((p : f.Factors) → Units.ModPow (AdjoinRoot p) n)`.
 * `AdjoinRoot.equivPiOfRoots`, `AdjoinRoot.modPowEquivPiOfRoots`: for distinct roots `α i` of `f`,
   at least `natDegree f` many, the root coordinates `AdjoinRoot f ≃ₐ[K] (ι → K)` (evaluation at
   the `α i`) and `Units.ModPow (AdjoinRoot f) n ≃* (ι → Units.ModPow K n)`.
@@ -40,9 +36,8 @@ Selmer groups, of `AdjoinRoot f`: they are those of the factors.
   `K[X] ⧸ (p)`, also on `n`-th power classes.
 * `AdjoinRoot.projFactor_of`, `AdjoinRoot.projFactor_root`: `AdjoinRoot.projFactor` maps the
   constants and the root of `K[X] ⧸ (f)` to those of `K[X] ⧸ (p)`.
-* `AdjoinRoot.modPowEquivPiFactors_mk`: on the class of a unit, `AdjoinRoot.modPowEquivPiFactors`
-  is componentwise `AdjoinRoot.projFactor`; `AdjoinRoot.modPowEquivPiFactors_unit` for the unit of
-  an element.
+* `AdjoinRoot.modPowEquivPiFactors_unit`: on the class of the unit of an element,
+  `AdjoinRoot.modPowEquivPiFactors` is componentwise `AdjoinRoot.projFactor`.
 * `AdjoinRoot.modPow_mk_eq_one_iff_forall_factors`: the class of a unit is trivial exactly when
   all its components are.
 * `AdjoinRoot.map_lift_modPowEquivPiFactors_symm_mulSingle`,
@@ -55,25 +50,17 @@ Selmer groups, of `AdjoinRoot f`: they are those of the factors.
 
 ## Implementation notes
 
-The factors carry the instances `Polynomial.Factors.instFactIrreducible` (so that each
-`AdjoinRoot p` is a field), `AdjoinRoot.instModuleFiniteFactors` and, for a perfect field `K`,
+Besides `Polynomial.Factors.instFactIrreducible` (so that each `AdjoinRoot p` is a field), the
+factors carry the instances `AdjoinRoot.instModuleFiniteFactors` and, for a perfect field `K`,
 `AdjoinRoot.instIsSeparableFactors` and `AdjoinRoot.instPerfectFieldFactors`.
 
-Vendored from EllipticCurves (`EllipticCurves/Mathlib/Basic.lean`, section `EtaleDecomposition`),
-for the Selmer groups of `K[X] ⧸ (f)`; upstreaming candidates for Mathlib.
+These additions to `EllipticCurves.Mathlib.Polynomial` serve the Selmer groups of `K[X] ⧸ (f)`;
+upstreaming candidates for Mathlib.
 -/
 
 @[expose] public section
 
 open Polynomial
-
-namespace Polynomial.Factors
-
-variable {K : Type*} [Field K] {f : K[X]}
-
-instance instFactIrreducible (p : f.Factors) : Fact (Irreducible (p : K[X])) := ⟨p.irreducible⟩
-
-end Polynomial.Factors
 
 namespace AdjoinRoot
 
@@ -95,32 +82,6 @@ instance instPerfectFieldFactors [PerfectField K] (p : f.Factors) :
     PerfectField (AdjoinRoot (p : K[X])) :=
   Algebra.IsAlgebraic.perfectField K
 
-/-- **Chinese remainder theorem** for `AdjoinRoot`: for squarefree `f`, `K[X] ⧸ (f)` is the
-product of the fields `K[X] ⧸ (p)` over the monic irreducible factors `p` of `f`. -/
-noncomputable def equivPiFactors (hsq : Squarefree f) :
-    AdjoinRoot f ≃ₐ[K] ((p : f.Factors) → AdjoinRoot (p : K[X])) :=
-  have : Finite f.Factors := Factors.finite hsq.ne_zero
-  AlgEquiv.ofCommutes
-    ((Ideal.quotEquivOfEq (Factors.span_eq_iInf_span hsq)).trans <|
-      Ideal.quotientInfRingEquivPiQuotient _ fun _ _ hpq ↦ Factors.isCoprime_span hpq)
-    fun _ ↦ rfl
-
-@[simp]
-theorem equivPiFactors_mk (hsq : Squarefree f) (q : K[X]) (p : f.Factors) :
-    equivPiFactors hsq (mk f q) p = mk (p : K[X]) q :=
-  rfl
-
-/-- The reduction `K[X] ⧸ (f) → K[X] ⧸ (p)` onto the field factor of the monic irreducible
-factor `p` of `f`, the component of `AdjoinRoot.equivPiFactors`. -/
-noncomputable def projFactor (hsq : Squarefree f) (p : f.Factors) :
-    AdjoinRoot f →+* AdjoinRoot (p : K[X]) :=
-  (Pi.evalRingHom _ p).comp (equivPiFactors hsq).toRingEquiv.toRingHom
-
-@[simp]
-theorem projFactor_mk (hsq : Squarefree f) (q : K[X]) (p : f.Factors) :
-    projFactor hsq p (mk f q) = mk (p : K[X]) q :=
-  rfl
-
 @[simp]
 theorem projFactor_of (hsq : Squarefree f) (p : f.Factors) (x : K) :
     projFactor hsq p (of f x) = of (p : K[X]) x :=
@@ -129,21 +90,6 @@ theorem projFactor_of (hsq : Squarefree f) (p : f.Factors) (x : K) :
 @[simp]
 theorem projFactor_root (hsq : Squarefree f) (p : f.Factors) :
     projFactor hsq p (root f) = root (p : K[X]) :=
-  rfl
-
-/-- The `n`-th power classes of units of `K[X] ⧸ (f)` are the product of those of its field
-factors. -/
-noncomputable def modPowEquivPiFactors (hsq : Squarefree f) (n : ℕ) :
-    Units.ModPow (AdjoinRoot f) n ≃*
-      ((p : f.Factors) → Units.ModPow (AdjoinRoot (p : K[X])) n) :=
-  (Units.ModPow.congr (equivPiFactors hsq).toMulEquiv n).trans <|
-    Units.ModPow.piEquiv (fun p : f.Factors ↦ AdjoinRoot (p : K[X])) n
-
-@[simp]
-theorem modPowEquivPiFactors_mk (hsq : Squarefree f) (n : ℕ)
-    (u : (AdjoinRoot f)ˣ) (p : f.Factors) :
-    modPowEquivPiFactors hsq n u p =
-      (Units.map (projFactor hsq p).toMonoidHom u : Units.ModPow (AdjoinRoot (p : K[X])) n) :=
   rfl
 
 theorem modPowEquivPiFactors_unit (hsq : Squarefree f) (n : ℕ) {a : AdjoinRoot f}

@@ -5,9 +5,9 @@ Authors: Michael Stoll
 -/
 module
 
+public import EllipticCurves.Mathlib.AdicCompletionExtension
 public import HyperellipticCurves.Descent.Selmer
 public import HyperellipticCurves.Mathlib.FieldTheory.Perfect
-public import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
 
 import HyperellipticCurves.Mathlib.RingTheory.AdjoinRoot
@@ -145,14 +145,8 @@ private theorem dvd_toAdd_valuationOfNeZero_of_lift (hsq : Squarefree f) {n : �
   rw [← valuationOfNeZero_maximalIdeal_adicCompletionIntegers]
   have hc : (algebraMap (w.adicCompletionIntegers (AdjoinRoot (p : K[X]))) _).comp
       (integralClosureLift q hq) = (lift _ _ hq).comp (algebraMap _ _) := RingHom.ext fun _ ↦ rfl
-  have hu : ((Units.map (algebraMap _ (w.adicCompletion (AdjoinRoot (p : K[X])))).toMonoidHom
-      (Units.map (projFactor hsq p).toMonoidHom u) : (w.adicCompletion (AdjoinRoot (p : K[X])))ˣ) :
-        w.adicCompletion (AdjoinRoot (p : K[X]))) = lift _ _ hq
-      (Units.map (projFactor (hsq.map_of_perfectField (algebraMap K (v.adicCompletion K)))
-          q).toMonoidHom (Units.map (AdjoinRoot.map (algebraMap K (v.adicCompletion K)) f _
-            dvd_rfl).toMonoidHom u) : AdjoinRoot (q : (v.adicCompletion K)[X])) :=
-    (lift_projFactor_map q hq hsq u).symm
-  exact dvd_toAdd_valuationOfNeZero_map hc (comap_integralClosureLift_ne_bot q hq) hu h
+  convert dvd_toAdd_valuationOfNeZero_map hc (comap_integralClosureLift_ne_bot q hq) h
+  exact Units.ext (lift_projFactor_map q hq hsq u).symm
 
 end Factor
 

@@ -7,20 +7,14 @@ module
 
 public import Mathlib.RingTheory.AdjoinRoot
 
-import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Basic
-import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Quotient
+-- For the proofs only: `AdjoinRoot.mk_modByMonic`.
+import EllipticCurves.Mathlib.Polynomial
 
 /-!
 # Units, squares and quadratic extensions in `AdjoinRoot`
 
-## Main definitions
-
-* `AdjoinRoot.degreeLTEquiv`: for monic `g`, `mk g` as a linear equivalence from the polynomials
-  of degree `< deg g` onto `R[X] ⧸ (g)`.
-
 ## Main statements
 
-* `AdjoinRoot.map_mk`: `AdjoinRoot.map` on the image of a polynomial.
 * `AdjoinRoot.algEquivOfAssociated_mk`: `AdjoinRoot.algEquivOfAssociated` on the image of a
   polynomial.
 * `AdjoinRoot.isUnit_mk_iff`: the image of `g` in `R[X] ⧸ (f)` is a unit if and only if `g` is
@@ -49,18 +43,6 @@ namespace AdjoinRoot
 
 variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] {p : K[X]} {P : R[X]} {c : K}
 
-@[simp]
-theorem mk_modByMonic (g f : R[X]) : mk g (f %ₘ g) = mk g f := by
-  by_cases hg : g.Monic
-  · rw [← modByMonicHom_mk hg, mk_leftInverse hg]
-  · rw [modByMonic_eq_of_not_monic f hg]
-
-@[simp]
-theorem map_mk {S : Type*} [CommRing S] (σ : R →+* S) {p : R[X]} {q : S[X]} (hq : q ∣ p.map σ)
-    (g : R[X]) :
-    map σ p q hq (mk p g) = mk q (g.map σ) := by
-  rw [map, lift_mk, ← eval₂_map, ← algebraMap_eq, ← aeval_def, aeval_eq]
-
 theorem isUnit_mk_iff {f g : R[X]} : IsUnit (mk f g) ↔ IsCoprime g f := by
   refine ⟨fun h ↦ ?_, fun ⟨u, v, h⟩ ↦ .of_mul_eq_one_right (mk f u) ?_⟩
   · obtain ⟨u, hu⟩ := isUnit_iff_exists_inv'.mp h
@@ -86,30 +68,6 @@ theorem isSquare_mk_iff {f g : R[X]} :
   · obtain ⟨s, rfl⟩ := mk_surjective r
     exact ⟨s, sq s ▸ dvd_sub_comm.mp (mk_eq_mk.mp (hr.trans (map_mul ..).symm))⟩
   · rwa [← map_mul, mk_eq_mk, ← sq, dvd_sub_comm]
-
-section degreeLT
-
-variable [Nontrivial R] {g : R[X]}
-
-/-- For monic `g`, `AdjoinRoot.mk g` is a linear equivalence from the polynomials of degree
-`< g.natDegree` onto `AdjoinRoot g`; its inverse is reduction modulo `g`,
-`AdjoinRoot.modByMonicHom hg`. -/
-noncomputable def degreeLTEquiv (hg : g.Monic) : degreeLT R g.natDegree ≃ₗ[R] AdjoinRoot g where
-  __ := (mkₐ g).toLinearMap ∘ₗ (degreeLT R g.natDegree).subtype
-  invFun x := ⟨modByMonicHom hg x, by
-    obtain ⟨q, rfl⟩ := mk_surjective x
-    exact modByMonic_mem_degreeLT hg q⟩
-  left_inv q := by
-    ext : 1
-    exact (modByMonic_eq_self_iff hg).mpr ((mem_degreeLT_natDegree_iff hg.ne_zero).mp q.property)
-  right_inv := mk_leftInverse hg
-
-@[simp]
-theorem degreeLTEquiv_apply (hg : g.Monic) (q : degreeLT R g.natDegree) :
-    degreeLTEquiv hg q = mk g (q : R[X]) :=
-  rfl
-
-end degreeLT
 
 section Associated
 

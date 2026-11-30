@@ -9,6 +9,7 @@ module
 public import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 
+import EllipticCurves.Mathlib.Basic
 import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-!

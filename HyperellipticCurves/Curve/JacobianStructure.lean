@@ -10,6 +10,7 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 
+import EllipticCurves.Mathlib.SelmerGroup
 import HyperellipticCurves.Mathlib.GroupTheory.IndexNSmul
 import HyperellipticCurves.Mathlib.GroupTheory.Torsion
 import HyperellipticCurves.Mathlib.NumberTheory.Padics.RingHoms

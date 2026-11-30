@@ -9,7 +9,7 @@ public import HyperellipticCurves.Count.Main
 public import HyperellipticCurves.Count.NumberFieldFactor
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
-import HyperellipticCurves.Mathlib.Algebra.Squarefree.Basic
+import EllipticCurves.Mathlib.Basic
 import HyperellipticCurves.Mathlib.Data.Set.Card
 import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Resultant.Basic

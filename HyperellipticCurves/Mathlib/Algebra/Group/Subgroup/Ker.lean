@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Ker
 
-import Mathlib.Data.Int.GCD
 
 /-!
 # Kernels and images of subgroups under group homomorphisms
@@ -26,8 +25,6 @@ import Mathlib.Data.Int.GCD
   `n`-th powers of the elements of `H` are `n * m`-th powers.
 * `Subgroup.sup_range_powMonoidHom_pow_eq_top`: if every element is the product of an element
   of `H` and a `p`-th power, then also of an element of `H` and a `p ^ n`-th power.
-* `MulEquiv.map_ker_powMonoidHom`: an isomorphism maps the elements of order dividing `n` onto
-  the elements of order dividing `n`.
 
 Auxiliary material for the formalization of `2`-descent on hyperelliptic Jacobians;
 upstreaming candidates for Mathlib.
@@ -111,21 +108,3 @@ theorem sup_range_powMonoidHom_pow_eq_top {H : Subgroup G} {p : ℕ}
       (map_powMonoidHom_le_range_powMonoidHom_mul le_rfl p)
 
 end Subgroup
-
-namespace MulEquiv
-
-variable {M N : Type*} [CommGroup M] [CommGroup N]
-
-/-- An isomorphism of commutative groups maps the elements of order dividing `n` onto the
-elements of order dividing `n`; compare `MulEquiv.map_range_powMonoidHom`. -/
-@[to_additive /-- An isomorphism of additive commutative groups maps the kernel of multiplication
-by `n` onto the kernel of multiplication by `n`; compare `AddEquiv.map_range_nsmulAddMonoidHom`. -/]
-theorem map_ker_powMonoidHom (e : M ≃* N) (n : ℕ) :
-    (powMonoidHom (α := M) n).ker.map e = (powMonoidHom (α := N) n).ker := by
-  ext x
-  refine ⟨fun ⟨y, hy, hyx⟩ ↦ ?_, fun hx ↦ ⟨e.symm x, ?_, e.apply_symm_apply x⟩⟩
-  · subst hyx
-    simp_all [← map_pow]
-  · simp_all [← map_pow]
-
-end MulEquiv

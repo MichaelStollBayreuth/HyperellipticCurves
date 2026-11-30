@@ -5,37 +5,22 @@ Authors: Michael Stoll
 -/
 module
 
--- Beyond the sibling: the normalization of `K[X]` (in the statement of
--- `Polynomial.Factors.mem_normalizedFactors_iff`), `Squarefree`, and for the proofs the
--- irreducible elements of a principal ideal domain.
-public import Mathlib.Algebra.Polynomial.FieldDivision
-public import Mathlib.Algebra.Squarefree.Basic
+-- Beyond the sibling: the index type `Polynomial.Factors f` of the monic irreducible factors.
+public import EllipticCurves.Mathlib.Polynomial
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 import HyperellipticCurves.Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # The monic irreducible factors of a polynomial over a field
 
 ## Main definitions
 
-* `Polynomial.Factors f`: the distinct monic irreducible factors of `f : K[X]`, as an index type.
 * `Polynomial.Factors.ofRoot`, `Polynomial.Factors.equivOfRoots`: the factor `X - C a` of a root
   `a`, and the factors of a polynomial with distinct roots `α i`, at least `natDegree f` many.
 
 ## Main statements
 
-* `Polynomial.Factors.mem_normalizedFactors_iff`: for `f ≠ 0`, the elements of
-  `normalizedFactors f` are exactly the monic irreducible factors of `f`.
-* `Polynomial.Factors.finite`: `f.Factors` is finite for `f ≠ 0`.
-* `Polynomial.Factors.nonempty`: `f.Factors` is nonempty if `f` is not a unit.
-* `Polynomial.Factors.isCoprime`: distinct factors are coprime.
-* `Polynomial.Factors.associated_prod`: a squarefree `f` is associated to the product of its
-  monic irreducible factors.
-* `Polynomial.Factors.span_eq_iInf_span`: for squarefree `f`, the ideal `(f)` is the
-  intersection of the ideals `(p)` of its monic irreducible factors.
 * `Polynomial.Factors.exists_prod_eq`, `Polynomial.Factors.prod_injective`: the monic divisors of
   a squarefree `f` are the products over the subsets of `f.Factors`, without repetition.
 * `Polynomial.Factors.exists_eval₂_eq_zero`: a root of `f` is a root of one of its monic
@@ -46,14 +31,9 @@ import Mathlib.RingTheory.PrincipalIdealDomain
   irreducible factors of a polynomial associated to a product of distinct monic irreducible
   polynomials `q i` are in bijection with the indices.
 
-## Implementation notes
-
-`Polynomial.Factors f` is the subtype of `K[X]` cut out by a property, not a type built from
-`normalizedFactors f`, so that its type does not depend on a `DecidableEq K` instance; it is
-infinite for `f = 0`, so finiteness is a lemma with the hypothesis `f ≠ 0`, not an instance.
-
-Vendored from EllipticCurves (`EllipticCurves/Mathlib/Basic.lean`), for counting the points of
-order `2` on the Jacobian of a hyperelliptic curve; upstreaming candidates for Mathlib.
+These add to `EllipticCurves.Mathlib.Polynomial`, which defines the index type
+`Polynomial.Factors f` of the distinct monic irreducible factors of `f : K[X]`, for counting the
+points of order `2` on the Jacobian of a hyperelliptic curve; upstreaming candidates for Mathlib.
 -/
 
 @[expose] public section
@@ -64,62 +44,11 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] {f : K[X]}
 
-/-- The distinct monic irreducible factors of `f`, as an index type.
-
-Note that this is *not* defined via `normalizedFactors` (which would require `DecidableEq K`);
-membership in `normalizedFactors f` is characterized by
-`Polynomial.Factors.mem_normalizedFactors_iff`. -/
-abbrev Factors (f : K[X]) : Type _ := {p : K[X] // p.Monic ∧ Irreducible p ∧ p ∣ f}
-
 namespace Factors
-
-theorem monic (p : f.Factors) : (p : K[X]).Monic := p.property.1
-
-theorem irreducible (p : f.Factors) : Irreducible (p : K[X]) := p.property.2.1
-
-theorem dvd (p : f.Factors) : (p : K[X]) ∣ f := p.property.2.2
-
-theorem ne_zero (p : f.Factors) : (p : K[X]) ≠ 0 := p.irreducible.ne_zero
-
-theorem prime (p : f.Factors) : Prime (p : K[X]) := p.irreducible.prime
-
-/-- Membership in `normalizedFactors` (with its normalization from `DecidableEq K`) is
-equivalent to being a monic irreducible factor: `Polynomial.mem_normalizedFactors_iff` with the
-conditions in the order of the predicate defining `Polynomial.Factors`. -/
-theorem mem_normalizedFactors_iff [DecidableEq K] (hf : f ≠ 0) {p : K[X]} :
-    p ∈ normalizedFactors f ↔ p.Monic ∧ Irreducible p ∧ p ∣ f :=
-  (Polynomial.mem_normalizedFactors_iff hf).trans and_left_comm
-
-theorem finite (hf : f ≠ 0) : Finite f.Factors := by
-  classical
-  have h : Finite {p : K[X] // p ∈ normalizedFactors f} :=
-    (normalizedFactors f).finite_toSet.to_subtype
-  exact .of_injective _
-    (Subtype.impEmbedding _ (· ∈ normalizedFactors f)
-      fun p hp ↦ (mem_normalizedFactors_iff hf).mpr hp).injective
-
-theorem nonempty (hu : ¬IsUnit f) : Nonempty f.Factors :=
-  let ⟨p, hp⟩ := f.exists_monic_irreducible_factor hu
-  ⟨⟨p, hp⟩⟩
 
 theorem eq_of_dvd {p q : f.Factors} (h : (p : K[X]) ∣ q) : p = q :=
   Subtype.ext <| eq_of_monic_of_associated p.monic q.monic <|
     p.irreducible.associated_of_dvd q.irreducible h
-
-theorem isCoprime {p q : f.Factors} (hne : p ≠ q) : IsCoprime (p : K[X]) (q : K[X]) :=
-  p.irreducible.coprime_iff_not_dvd.mpr fun h ↦ hne (eq_of_dvd h)
-
-/-- A squarefree polynomial is associated to the product of its monic irreducible factors. -/
-theorem associated_prod [Fintype f.Factors] (hsq : Squarefree f) :
-    Associated (∏ p : f.Factors, (p : K[X])) f := by
-  classical
-  have hf := hsq.ne_zero
-  rw [← Finset.prod_subtype (normalizedFactors f).toFinset
-      (fun p ↦ by rw [Multiset.mem_toFinset, mem_normalizedFactors_iff hf]) fun p ↦ p,
-    Finset.prod_eq_multiset_prod, Multiset.toFinset_val,
-    Multiset.dedup_eq_self.mpr ((squarefree_iff_nodup_normalizedFactors hf).mp hsq),
-    Multiset.map_id']
-  exact prod_normalizedFactors hf
 
 theorem dvd_prod_iff (q : f.Factors) (s : Finset f.Factors) :
     (q : K[X]) ∣ ∏ p ∈ s, (p : K[X]) ↔ q ∈ s := by
@@ -166,17 +95,6 @@ theorem natDegree_prod_add_natDegree_prod_compl [Fintype f.Factors] [DecidableEq
   rw [← natDegree_mul (monic_prod s).ne_zero (monic_prod sᶜ).ne_zero]
   exact natDegree_eq_of_degree_eq
     (degree_eq_degree_of_associated (associated_prod_mul_prod_compl hsq s))
-
-theorem isCoprime_span {p q : f.Factors} (hne : p ≠ q) :
-    IsCoprime (Ideal.span {(p : K[X])}) (Ideal.span {(q : K[X])}) :=
-  (Ideal.isCoprime_span_singleton_iff _ _).mpr (isCoprime hne)
-
-theorem span_eq_iInf_span (hsq : Squarefree f) :
-    Ideal.span {f} = ⨅ p : f.Factors, Ideal.span {(p : K[X])} := by
-  have := finite hsq.ne_zero
-  have := Fintype.ofFinite f.Factors
-  rw [Ideal.iInf_span_singleton fun _ _ hpq ↦ isCoprime hpq]
-  exact (Ideal.span_singleton_eq_span_singleton.mpr (associated_prod hsq)).symm
 
 /-- A root `α` in a domain `E` of a nonzero polynomial `f` over a field `K`, for a ring
 homomorphism `φ : K →+* E`, is a root of one of the monic irreducible factors of `f`: its minimal

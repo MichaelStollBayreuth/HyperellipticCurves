@@ -5,11 +5,12 @@ Authors: Michael Stoll
 -/
 module
 
--- Beyond the sibling: `Polynomial.resultant` and `Polynomial.discr` (statements), subring
--- coefficients and the resultant bounds (proofs).
+-- Beyond the sibling: `Polynomial.resultant` and `Polynomial.discr` (statements); the valuation
+-- of a value of a polynomial, subring coefficients and the resultant bounds (proofs).
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 public import Mathlib.RingTheory.Valuation.Integral
 
+import EllipticCurves.Mathlib.Basic
 import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Resultant.Basic
 import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Subring
 
@@ -28,10 +29,8 @@ unit is a unit, for a valuation `v` on a commutative ring and elements `x` with 
 
 * `Valuation.eq_one_of_mul_eq_one`: if `v a ≤ 1`, `v b ≤ 1` and `v (a * b) = 1`, then
   `v a = 1`.
-* `Valuation.map_eval_eq_of_one_lt`: if the leading coefficient of `p` is a `v`-unit and the
-  other coefficients are `v`-integral, then `v (p.eval t) = v t ^ p.natDegree` for `1 < v t`.
-* `Valuation.le_one_of_eval_eq_zero`: a root of such a polynomial of positive degree is
-  `v`-integral.
+* `Valuation.le_one_of_eval_eq_zero`: a root of a polynomial of positive degree whose leading
+  coefficient is a `v`-unit and whose other coefficients are `v`-integral is `v`-integral.
 * `Valuation.map_sub_eq_one_or_eq_map_eval`: for a `v`-integral root `θ` of `g` at which `g'` is a
   `v`-unit and `v`-integral `x`, `x - θ` is a `v`-unit or has the valuation of `g x`.
 * `Valuation.map_derivative_eval_eq_one`, `Valuation.map_resultant_derivative_eq_one`: `g'` is a
@@ -42,8 +41,10 @@ unit is a unit, for a valuation `v` on a commutative ring and elements `x` with 
 * `Polynomial.HasSeparableReduction.map`: separable reduction is preserved by a homomorphism of
   fields that maps the `v`-integers to `w`-integers.
 
-Vendored from EllipticCurves (`EllipticCurves/Mathlib/Basic.lean`, where the polynomial is
-monic), for the valuations of `x₀ - θ` in the point lemma of the `x - T` descent;
+`Valuation.le_one_of_eval_eq_zero` extends `Valuation.le_one_of_root_monic` of
+`EllipticCurves.Mathlib.Basic` from monic polynomials to a `v`-unit leading coefficient.
+
+Auxiliary material for the valuations of `x₀ - θ` in the point lemma of the `x - T` descent;
 upstreaming candidates for Mathlib.
 -/
 
@@ -62,25 +63,6 @@ theorem eq_one_of_mul_eq_one (ha : v a ≤ 1) (hb : v b ≤ 1) (hab : v (a * b) 
   calc (1 : Γ₀) = v a * v b := by rw [← map_mul, hab]
     _ ≤ v a * 1 := by gcongr
     _ = v a := mul_one _
-
-/-- If the leading coefficient of `p` is a `v`-unit, the other coefficients are `v`-integral and
-`1 < v t`, then the value of `p` at `t` is dominated by the leading term:
-`v (p.eval t) = v t ^ p.natDegree`. In particular, `p.eval t ≠ 0`. -/
-theorem map_eval_eq_of_one_lt {p : R[X]} (hlc : v p.leadingCoeff = 1)
-    (hcoeff : ∀ i < p.natDegree, v (p.coeff i) ≤ 1) (ht : 1 < v t) :
-    v (p.eval t) = v t ^ p.natDegree := by
-  set n := p.natDegree
-  have h0 : v t ≠ 0 := (zero_lt_one.trans ht).ne'
-  have hlt : v (∑ i ∈ Finset.range n, p.coeff i * t ^ i) < v (p.leadingCoeff * t ^ n) := by
-    rw [map_mul, hlc, one_mul, map_pow]
-    refine v.map_sum_lt (pow_ne_zero n h0) fun i hi ↦ ?_
-    rw [Finset.mem_range] at hi
-    calc v (p.coeff i * t ^ i) ≤ 1 * v t ^ i := by
-          rw [map_mul, map_pow]; gcongr; exact hcoeff i hi
-      _ = v t ^ i := one_mul _
-      _ < v t ^ n := pow_lt_pow_right₀ ht hi
-  rw [eval_eq_sum_range, Finset.sum_range_succ, coeff_natDegree, v.map_add_eq_of_lt_right hlt,
-    map_mul, hlc, one_mul, map_pow]
 
 /-- A root of a polynomial of positive degree whose leading coefficient is a `v`-unit and whose
 other coefficients are `v`-integral is itself `v`-integral. -/

@@ -11,7 +11,7 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
-import HyperellipticCurves.Mathlib.FieldTheory.IsAlgClosed.Basic
+import EllipticCurves.Mathlib.Basic
 import HyperellipticCurves.Mathlib.RingTheory.AdicCompletion.Basic
 import HyperellipticCurves.Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import HyperellipticCurves.Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology

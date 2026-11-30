@@ -8,12 +8,10 @@ module
 public import Mathlib.Algebra.Squarefree.Basic
 
 /-!
-# Squarefreeness along multiplicative equivalences, and divisors of `b ^ 2 - f`
+# Squarefree squares, and divisors of `b ^ 2 - f`
 
 ## Main statements
 
-* `MulEquiv.squarefree_iff`: an element is squarefree if and only if its image under a
-  multiplicative equivalence is, with `Squarefree.map` the direction used in practice.
 * `Squarefree.isUnit_of_isSquare`: a squarefree square is a unit.
 * `Squarefree.dvd_of_dvd_of_dvd_sq_sub`: `d ∣ f` and `d ∣ b ^ 2 - f` give `d ∣ b`.
 * `Squarefree.isRelPrime_of_dvd_of_mul_dvd_sq_sub`: `d ∣ f` and `d * e ∣ b ^ 2 - f` give
@@ -27,13 +25,6 @@ hyperelliptic curves; upstreaming candidates for Mathlib.
 -/
 
 @[expose] public section
-
-/-- Squarefreeness is invariant under multiplicative equivalences. -/
-theorem MulEquiv.squarefree_iff {M N F : Type*} [Monoid M] [Monoid N] [EquivLike F M N]
-    [MulEquivClass F M N] (f : F) {x : M} : Squarefree (f x) ↔ Squarefree x := by
-  simp [Squarefree, (EquivLike.surjective f).forall, ← map_mul, map_dvd_iff, -isUnit_map_iff]
-
-alias ⟨_, Squarefree.map⟩ := MulEquiv.squarefree_iff
 
 /-- `x = r * r` makes `r`, and with it `x`, a unit. -/
 theorem Squarefree.isUnit_of_isSquare {R : Type*} [Monoid R] {x : R} (hx : Squarefree x)

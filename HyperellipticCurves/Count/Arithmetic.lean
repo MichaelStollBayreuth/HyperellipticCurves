@@ -7,7 +7,7 @@ module
 
 public import HyperellipticCurves.Count.NumberField
 
-import HyperellipticCurves.Mathlib.Algebra.Squarefree.Basic
+import EllipticCurves.Mathlib.Basic
 
 /-!
 # The classical arithmetic case: `ℚ` coefficients and a prime `p`

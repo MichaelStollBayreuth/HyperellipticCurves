@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.RingTheory.Polynomial.Content
 
+import EllipticCurves.Mathlib.Polynomial
 import HyperellipticCurves.Mathlib.Algebra.GCDMonoid.Basic
 import HyperellipticCurves.Mathlib.Algebra.Polynomial.Degree.Domain
 import HyperellipticCurves.Mathlib.Algebra.Squarefree.Basic

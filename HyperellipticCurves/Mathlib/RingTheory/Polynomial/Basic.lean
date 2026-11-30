@@ -5,14 +5,13 @@ Authors: Michael Stoll
 -/
 module
 
+
 -- Beyond the sibling: the product with a matrix (`Matrix.vecMul`) in the statement of
 -- `Polynomial.exists_ne_zero_forall_mem_degreeLT_and_dvd_vecMul`, and for its proof the linear
 -- algebra over the quotients `AdjoinRoot (m j)`.
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.RingTheory.Polynomial.Basic
 
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.RingTheory.AdjoinRoot
 
 /-!
@@ -23,7 +22,6 @@ import Mathlib.RingTheory.AdjoinRoot
 * `Polynomial.mem_degreeLT_of_natDegree_lt`, `Polynomial.mem_degreeLT_natDegree_add_one`,
   `Polynomial.mul_mem_degreeLT`: membership in `Polynomial.degreeLT` from the natural degree, and
   for products.
-* `Polynomial.mem_degreeLT_natDegree_iff`: membership in `R[X]_(deg g)` from the degree.
 * `Polynomial.exists_ne_zero_forall_mem_degreeLT_and_dvd_vecMul`: a system of homogeneous linear
   congruences modulo nonzero polynomials with more unknown coefficients than conditions has a
   nonzero solution of bounded degrees.
@@ -61,10 +59,6 @@ theorem mul_mem_degreeLT {p q : R[X]} {m n : ℕ} (hp : p ∈ degreeLT R m)
   rw [mem_degreeLT, ← natDegree_lt_iff_degree_lt hp0] at hp
   rw [mem_degreeLT, ← natDegree_lt_iff_degree_lt hq0] at hq
   exact mem_degreeLT_of_natDegree_lt <| natDegree_mul_le.trans_lt (by lia)
-
-theorem mem_degreeLT_natDegree_iff {g q : R[X]} (hg : g ≠ 0) :
-    q ∈ degreeLT R g.natDegree ↔ q.degree < g.degree := by
-  rw [mem_degreeLT, degree_eq_natDegree hg]
 
 end Semiring
 

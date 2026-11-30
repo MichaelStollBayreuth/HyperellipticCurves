@@ -7,6 +7,7 @@ module
 
 public import HyperellipticCurves.Descent.Map
 
+import EllipticCurves.Mathlib.SelmerGroup
 import HyperellipticCurves.Curve.MumfordReduction
 import HyperellipticCurves.Descent.Halving
 import HyperellipticCurves.Mathlib.Algebra.Polynomial.Degree.Domain

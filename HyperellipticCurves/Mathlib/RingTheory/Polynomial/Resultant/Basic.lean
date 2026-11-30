@@ -5,23 +5,18 @@ Authors: Michael Stoll
 -/
 module
 
--- Beyond the sibling `Mathlib.RingTheory.Polynomial.Resultant.Basic`: separability
--- (`Mathlib.FieldTheory.Separable`) and residue fields of local rings
--- (`Mathlib.RingTheory.LocalRing.ResidueField.Basic`), for the statements of the separability
--- criteria, and `Polynomial.degreeLT` with the division by a monic polynomial on it (the mirror
--- `HyperellipticCurves.Mathlib.RingTheory.Polynomial.Quotient`), for the Sylvester blocks.
-public import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Quotient
+-- Beyond the sibling: separability and residue fields of local rings, for the statements of the
+-- separability criteria.
 public import Mathlib.FieldTheory.Separable
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 -- For the proofs only.
-import HyperellipticCurves.Mathlib.Algebra.Polynomial.Div
+import EllipticCurves.Mathlib.Polynomial
 import HyperellipticCurves.Mathlib.Data.Nat.Choose.Vandermonde
-import HyperellipticCurves.Mathlib.RingTheory.Polynomial.Basic
 
 /-!
-# Bézout certificates, the discriminant at a given degree, and the Sylvester block form
+# Bézout certificates and the discriminant at a given degree
 
 If the `(m, n)`-resultant of `u` and `g` is a unit, then `s * u + t * g = 1` is solvable with
 `deg s < n`, `deg t < m`; read for `g = f'` this is a separability certificate.
@@ -34,23 +29,11 @@ coefficients of `f` up to degree `n`, so it commutes with every ring homomorphis
 last row, whose two minors are padded Sylvester matrices — identifies it with `discr f`,
 `leadingCoeff f ^ 2 * discr f` or `0` according to the degree of `f`.
 
-Let `g` be monic over a commutative ring `R`, `m = g.natDegree`, and let
-`S : R[X]_m × R[X]_n →ₗ R[X]_(m + n)`, `(u, v) ↦ g * v + p * u`, be the Sylvester map of `g`
-and `p` (`Polynomial.sylvesterMap`), whose matrix is the Sylvester matrix. For `p = 1` it is a
-linear equivalence `Ψ`, with inverse `q ↦ (q %ₘ g, q /ₘ g)`, and `B = Ψ⁻¹ ∘ₗ S` is the
-endomorphism `(u, v) ↦ ((p * u) %ₘ g, v + (p * u) /ₘ g)` of `R[X]_m × R[X]_n`. In the product of
-the monomial bases its matrix is block lower triangular with diagonal blocks the matrix of
-multiplication by `p` modulo `g` and `1`. No signs appear: `B` is an endomorphism, so the two
-blocks are never reordered. This is the linear algebra behind `AdjoinRoot.norm_mk_eq_resultant`.
-
 ## Main definitions
 
 * `Polynomial.sylvesterDerivOfDegree`: `Polynomial.sylvesterDeriv` for `f` viewed as a
   polynomial of degree `n`.
 * `Polynomial.discrOfDegree`: the discriminant of `f` viewed as a polynomial of degree `n`.
-* `Polynomial.mulModByMonic`: multiplication by `p` on `R[X]_m`, `q ↦ (p * q) %ₘ g`.
-* `Polynomial.sylvesterEquivOne`: the Sylvester map `Ψ` of `g` and `1`, as a linear equivalence.
-* `Polynomial.sylvesterBlock`: the endomorphism `B = Ψ⁻¹ ∘ₗ S`.
 
 ## Main statements
 
@@ -71,11 +54,6 @@ blocks are never reordered. This is the linear algebra behind `AdjoinRoot.norm_m
   degree-preserving ring homomorphism.
 * `Polynomial.isUnit_discr_iff_separable`, `Polynomial.Monic.isUnit_discr_iff`: for a unit
   leading coefficient, the discriminant is a unit if and only if the polynomial is separable.
-* `Polynomial.resultant_C_sub_X`: `Res(f, C x - X) = f(x)`.
-* `Polynomial.Monic.resultant_one_right`: `Res(g, 1) = 1` for monic `g`.
-* `Polynomial.sylvesterMap_one_comp_sylvesterBlock`: `Ψ ∘ₗ B = S`.
-* `Polynomial.toMatrix_sylvesterBlock`: the block form of the matrix of `B`.
-* `Polynomial.det_sylvesterBlock`: `det B = det (Polynomial.mulModByMonic hg p)`.
 * `Polynomial.eval_dvd_resultant_of_eval_eq_zero`: the value of `q` at a root of `g` divides
   `Res(g, q)`.
 * `Polynomial.resultant_sq_add_mul_right`,
@@ -90,7 +68,8 @@ blocks are never reordered. This is the linear algebra behind `AdjoinRoot.norm_m
 * `Polynomial.discr_map_of_injective`: the discriminant commutes with injective ring
   homomorphisms.
 
-The Sylvester material is vendored from EllipticCurves (`EllipticCurves/Mathlib/Basic.lean`).
+This file complements the resultants and discriminants of `EllipticCurves.Mathlib.Polynomial`,
+which contains the Sylvester block form behind `AdjoinRoot.norm_mk_eq_resultant`.
 
 Auxiliary material for the formalization of the Chabauty–Coleman bound and of `2`-descent for
 hyperelliptic curves; upstreaming candidates for Mathlib.
@@ -432,139 +411,6 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] {g : R[X]}
 
-theorem Monic.resultant_one_right (hg : g.Monic) (n : ℕ) : g.resultant 1 g.natDegree n = 1 := by
-  rw [Polynomial.resultant_one_right, hg.coeff_natDegree, one_pow]
-
-/-- The resultant of `f` with the linear polynomial `C x - X` is `f.eval x`.
-There is no sign: `C x - X` is `-(X - C x)`, and the two signs cancel. -/
-theorem resultant_C_sub_X (f : R[X]) (x : R) {m : ℕ} (hm : f.natDegree ≤ m) :
-    f.resultant (C x - X) m 1 = f.eval x := by
-  rw [← neg_sub, ← neg_one_mul, ← C_1, ← C_neg, resultant_C_mul_right]
-  simp [hm, ← mul_assoc, ← mul_pow]
-
-section Sylvester
-
-open Module LinearMap
-
-variable [Nontrivial R] {p : R[X]} {n : ℕ}
-
-/-- Multiplication by `p` on `R[X]_(g.natDegree)`, that is, `q ↦ (p * q) %ₘ g`: the map that
-`AdjoinRoot.degreeLTEquiv` turns into multiplication by `AdjoinRoot.mk g p`. -/
-noncomputable def mulModByMonic (hg : g.Monic) (p : R[X]) :
-    degreeLT R g.natDegree →ₗ[R] degreeLT R g.natDegree where
-  toFun q := ⟨p * (q : R[X]) %ₘ g, modByMonic_mem_degreeLT hg _⟩
-  map_add' q₁ q₂ := by ext : 1; simp [mul_add, add_modByMonic]
-  map_smul' c q := by ext : 1; simp [smul_modByMonic]
-
-@[simp]
-theorem mulModByMonic_apply_coe (hg : g.Monic) (p : R[X]) (q : degreeLT R g.natDegree) :
-    (mulModByMonic hg p q : R[X]) = p * (q : R[X]) %ₘ g :=
-  rfl
-
-/-- For monic `g`, the Sylvester map of `g` and `1`, `(u, v) ↦ g * v + u`, as a linear
-equivalence `R[X]_(g.natDegree) × R[X]_n ≃ₗ R[X]_(g.natDegree + n)`; its inverse is division
-with remainder by `g`. -/
-noncomputable def sylvesterEquivOne (hg : g.Monic) (n : ℕ) :
-    (degreeLT R g.natDegree × degreeLT R n) ≃ₗ[R] degreeLT R (g.natDegree + n) where
-  __ := sylvesterMap g 1 le_rfl (by simp)
-  invFun q :=
-    (⟨q %ₘ g, modByMonic_mem_degreeLT hg q⟩, ⟨q /ₘ g, divByMonic_mem_degreeLT hg q.property⟩)
-  left_inv w := by
-    have h := (mem_degreeLT_natDegree_iff hg.ne_zero).mp w.1.property
-    refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
-    · simp [self_mul_add_modByMonic hg, (modByMonic_eq_self_iff hg).mpr h]
-    · simp [self_mul_add_divByMonic hg, (divByMonic_eq_zero_iff hg).mpr h]
-  right_inv q := Subtype.ext <| by simpa [add_comm] using modByMonic_add_div (q : R[X]) g
-
-@[simp]
-theorem coe_sylvesterEquivOne (hg : g.Monic) (n : ℕ) :
-    (sylvesterEquivOne hg n).toLinearMap = sylvesterMap g 1 le_rfl (by simp) :=
-  rfl
-
-theorem coe_sylvesterEquivOne_symm_apply_fst (hg : g.Monic) (n : ℕ)
-    (q : degreeLT R (g.natDegree + n)) :
-    (((sylvesterEquivOne hg n).symm q).1 : R[X]) = (q : R[X]) %ₘ g :=
-  rfl
-
-theorem coe_sylvesterEquivOne_symm_apply_snd (hg : g.Monic) (n : ℕ)
-    (q : degreeLT R (g.natDegree + n)) :
-    (((sylvesterEquivOne hg n).symm q).2 : R[X]) = (q : R[X]) /ₘ g :=
-  rfl
-
-/-- The block-triangular endomorphism `Ψ⁻¹ ∘ₗ S` of `R[X]_(g.natDegree) × R[X]_n`, for the
-Sylvester map `S` of `g` and `p` and `Ψ = Polynomial.sylvesterEquivOne hg n`. -/
-noncomputable def sylvesterBlock (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n) :
-    degreeLT R g.natDegree × degreeLT R n →ₗ[R] degreeLT R g.natDegree × degreeLT R n :=
-  (sylvesterEquivOne hg n).symm.toLinearMap ∘ₗ sylvesterMap g p le_rfl hp
-
-theorem coe_sylvesterBlock_apply_fst (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
-    (u : degreeLT R g.natDegree) (v : degreeLT R n) :
-    ((sylvesterBlock hg p hp (u, v)).1 : R[X]) = p * (u : R[X]) %ₘ g := by
-  rw [sylvesterBlock, comp_apply, LinearEquiv.coe_toLinearMap, coe_sylvesterEquivOne_symm_apply_fst,
-    sylvesterMap_apply_coe, self_mul_add_modByMonic hg]
-
-theorem coe_sylvesterBlock_apply_snd (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
-    (u : degreeLT R g.natDegree) (v : degreeLT R n) :
-    ((sylvesterBlock hg p hp (u, v)).2 : R[X]) = (v : R[X]) + p * (u : R[X]) /ₘ g := by
-  rw [sylvesterBlock, comp_apply, LinearEquiv.coe_toLinearMap, coe_sylvesterEquivOne_symm_apply_snd,
-    sylvesterMap_apply_coe, self_mul_add_divByMonic hg]
-
-theorem sylvesterBlock_apply_fst (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
-    (x : degreeLT R g.natDegree × degreeLT R n) :
-    (sylvesterBlock hg p hp x).1 = mulModByMonic hg p x.1 :=
-  Subtype.ext <| coe_sylvesterBlock_apply_fst hg p hp x.1 x.2
-
-theorem sylvesterBlock_apply_zero_left (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n)
-    (v : degreeLT R n) :
-    sylvesterBlock hg p hp (0, v) = (0, v) :=
-  Prod.ext (Subtype.ext <| by simp [coe_sylvesterBlock_apply_fst])
-    (Subtype.ext <| by simp [coe_sylvesterBlock_apply_snd])
-
-theorem sylvesterMap_one_comp_sylvesterBlock (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n) :
-    sylvesterMap g 1 le_rfl (by simp) ∘ₗ sylvesterBlock hg p hp = sylvesterMap g p le_rfl hp := by
-  rw [sylvesterBlock, ← LinearMap.comp_assoc, ← coe_sylvesterEquivOne hg n,
-    LinearEquiv.comp_coe, LinearEquiv.symm_trans_self, LinearEquiv.refl_toLinearMap, id_comp]
-
-open Matrix in
-/-- The matrix of `Polynomial.sylvesterBlock hg p hp` in the product of the monomial bases is
-block lower triangular, with diagonal blocks the matrix of `Polynomial.mulModByMonic hg p` and
-`1`. -/
-theorem toMatrix_sylvesterBlock (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n) :
-    toMatrix ((degreeLT.basis R g.natDegree).prod (degreeLT.basis R n))
-        ((degreeLT.basis R g.natDegree).prod (degreeLT.basis R n)) (sylvesterBlock hg p hp) =
-      fromBlocks (toMatrix (degreeLT.basis R g.natDegree) (degreeLT.basis R g.natDegree)
-          (mulModByMonic hg p)) 0
-        (.of fun i j ↦ (degreeLT.basis R n).repr
-          (sylvesterBlock hg p hp (degreeLT.basis R g.natDegree j, 0)).2 i) 1 := by
-  set bm := degreeLT.basis R g.natDegree
-  set bn := degreeLT.basis R n
-  have hinl j : (bm.prod bn) (Sum.inl j) = (bm j, 0) :=
-    Prod.ext (Basis.prod_apply_inl_fst ..) (Basis.prod_apply_inl_snd ..)
-  have hinr j : (bm.prod bn) (Sum.inr j) = (0, bn j) :=
-    Prod.ext (Basis.prod_apply_inr_fst ..) (Basis.prod_apply_inr_snd ..)
-  ext i j
-  rcases i with i | i <;> rcases j with j | j
-  · rw [toMatrix_apply, hinl, Basis.prod_repr_inl, fromBlocks_apply₁₁, toMatrix_apply,
-      sylvesterBlock_apply_fst]
-  · rw [toMatrix_apply, hinr, sylvesterBlock_apply_zero_left, Basis.prod_repr_inl,
-      fromBlocks_apply₁₂]
-    simp
-  · rw [toMatrix_apply, hinl, Basis.prod_repr_inr, fromBlocks_apply₂₁, of_apply]
-  · rw [toMatrix_apply, hinr, sylvesterBlock_apply_zero_left, Basis.prod_repr_inr,
-      fromBlocks_apply₂₂, Basis.repr_self, Matrix.one_apply, Finsupp.single_apply]
-    exact if_congr eq_comm rfl rfl
-
-open Matrix in
-/-- The determinant of the block-triangular map `Polynomial.sylvesterBlock hg p hp` is the
-determinant of its upper-left block `Polynomial.mulModByMonic hg p`. -/
-theorem det_sylvesterBlock (hg : g.Monic) (p : R[X]) (hp : p.natDegree ≤ n) :
-    LinearMap.det (sylvesterBlock hg p hp) = LinearMap.det (mulModByMonic hg p) := by
-  rw [← det_toMatrix ((degreeLT.basis R g.natDegree).prod (degreeLT.basis R n)),
-    ← det_toMatrix (degreeLT.basis R g.natDegree), toMatrix_sylvesterBlock,
-    det_fromBlocks_zero₁₂, det_one, mul_one]
-
-end Sylvester
-
 /-- `Res(a, b ^ 2 + a * r) = lc(a) ^ (n - 2 deg b) * Res(a, b) ^ 2` in degree `n`, if `n` is at
 least `2 deg b` and `deg r + deg a`: the multiple of `a` drops out
 (`Polynomial.resultant_add_mul_right`), and the resultant is multiplicative in its second
@@ -662,10 +508,6 @@ theorem Monic.resultant_derivative_mul (hf : f.Monic) (hf0 : 0 < f.natDegree)
     hf.resultant_mul_right (natDegree_derivative_le f) le_rfl]
   have := natDegree_derivative_le g
   lia
-
-@[simp]
-theorem discr_one : discr (1 : R[X]) = 1 :=
-  C_1 (R := R) ▸ discr_C 1
 
 private theorem neg_one_pow_add_mul_sub_one_div_two (m n : ℕ) :
     (-1 : R) ^ ((m + n) * (m + n - 1) / 2) =

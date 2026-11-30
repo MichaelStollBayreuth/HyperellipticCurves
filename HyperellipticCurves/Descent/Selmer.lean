@@ -176,8 +176,7 @@ theorem mem_selmerGroupAbove_of_sq_eq_aeval {f : K[X]} (hodd : Odd f.natDegree)
   obtain ⟨z, hz⟩ := ((hS _ hv).map fun _ ↦ w.valuation_algebraMap_le_one L).exists_map_sub_eq_sq
     (by rwa [natDegree_map]) (by rwa [eval_map_algebraMap]) (by rwa [eval_map_algebraMap])
     (by rintro rfl; simp [← hy] at h0)
-  exact (w.valuationOfNeZeroMod_mk_eq_one_iff 2 u).mpr
-    (w.dvd_toAdd_valuationOfNeZero (z := z) (hu ▸ hz))
+  exact w.valuationOfNeZeroMod_mk_eq_one_iff.mpr (w.dvd_toAdd_valuationOfNeZero (z := z) (hu ▸ hz))
 
 end Point
 
@@ -280,8 +279,8 @@ theorem mem_selmerGroupAbove_of_valuation_eq_one {S : Set (HeightOneSpectrum R)}
     (u : Units.ModPow L n) ∈ selmerGroupAbove R B L S n := by
   refine (mem_selmerGroupAbove_iff R B L S n _).mpr fun w hw ↦ ?_
   have hv : w.under R ∉ S := (HeightOneSpectrum.mem_primesAbove_iff ..).not.mp hw
-  refine (w.valuationOfNeZeroMod_mk_eq_one_iff n u).mpr (w.dvd_toAdd_valuationOfNeZero (z := 1) ?_)
-  rw [hu, w.valuation_algebraMap_eq_one L (hc _ hv), Units.val_one, map_one, one_pow]
+  refine w.valuationOfNeZeroMod_mk_eq_one_iff.mpr (w.dvd_toAdd_valuationOfNeZero (z := 1) ?_)
+  rw [hu, w.valuation_algebraMap_eq_one L (hc _ hv), map_one, one_pow]
 
 /-- **The point lemma for Mumford polynomials** (blueprint `lem:ds-point-mumford`): let `f` have odd
 degree and separable reduction at the primes of `R` outside `S`. For a root `θ` of `f` in `L` and

@@ -5,10 +5,10 @@ Authors: Michael Stoll
 -/
 module
 
+public import EllipticCurves.Mathlib.AdicCompletionExtension
 public import HyperellipticCurves.Curve.JacobianStructure
 public import HyperellipticCurves.Descent.Map
 public import HyperellipticCurves.Descent.Selmer
-public import HyperellipticCurves.Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 
 import HyperellipticCurves.Descent.Image
 import HyperellipticCurves.Descent.Kernel

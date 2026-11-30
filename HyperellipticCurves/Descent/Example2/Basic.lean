@@ -10,19 +10,23 @@ public import HyperellipticCurves.Mathlib.NumberTheory.Padics.Hensel
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 
+import EllipticCurves.Mathlib.NumberField
+import EllipticCurves.Mathlib.Polynomial
+import EllipticCurves.Mathlib.SelmerGroup
 import HyperellipticCurves.Mathlib.Algebra.Group.Subgroup.Finite
 import HyperellipticCurves.Mathlib.GroupTheory.FiniteAbelian.Basic
 import HyperellipticCurves.Mathlib.GroupTheory.IndexNSmul
 import HyperellipticCurves.Mathlib.NumberTheory.NumberField.ClassNumber
-import HyperellipticCurves.Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import HyperellipticCurves.Mathlib.NumberTheory.NumberField.Norm
 import HyperellipticCurves.Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import HyperellipticCurves.Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import HyperellipticCurves.Mathlib.RingTheory.AdjoinRoot
-import HyperellipticCurves.Mathlib.RingTheory.Discriminant
 import HyperellipticCurves.Mathlib.RingTheory.Norm.AdjoinRoot
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Algebra.Polynomial.SpecificDegree
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.RingTheory.Discriminant
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.ClassGroup
 import Mathlib.Tactic.NormNum.Prime
 
@@ -311,12 +315,12 @@ theorem subsingleton_classGroup : Subsingleton (ClassGroup (integralClosure ℤ 
 theorem finrank_additive_units :
     Module.finrank ℤ (Additive (integralClosure ℤ (AdjoinRoot g))ˣ) = 1 := by
   obtain ⟨q, hq⟩ := exists_neg_twentyThree_eq_discr_mul_sq
-  exact finrank_additive_units_integralClosure.trans
+  exact finrank_additive_units_integralClosure_int.trans
     (Units.finrank_eq_one_of_finrank_eq_three_of_discr_neg finrank_adjoinRoot_g
       (neg_of_mul_neg_left (hq ▸ by norm_num) (sq_nonneg q)))
 
 theorem card_modPow_two : Nat.card (Units.ModPow (integralClosure ℤ (AdjoinRoot g)) 2) = 4 := by
-  rw [Units.card_modPow_two (by rw [ringChar.eq_zero]; norm_num), finrank_additive_units]
+  rw [Units.card_modPow_two _ (by rw [ringChar.eq_zero]; norm_num), finrank_additive_units]
   rfl
 
 /-! ### The primes above `23` and `59` -/
