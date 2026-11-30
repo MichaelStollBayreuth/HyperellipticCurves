@@ -101,7 +101,7 @@ noncomputable def degreeLTEquiv (hg : g.Monic) : degreeLT R g.natDegree ≃ₗ[R
     exact modByMonic_mem_degreeLT hg q⟩
   left_inv q := by
     ext : 1
-    exact (modByMonic_eq_self_iff hg).mpr ((mem_degreeLT_natDegree_iff hg.ne_zero).mp q.2)
+    exact (modByMonic_eq_self_iff hg).mpr ((mem_degreeLT_natDegree_iff hg.ne_zero).mp q.property)
   right_inv := mk_leftInverse hg
 
 @[simp]

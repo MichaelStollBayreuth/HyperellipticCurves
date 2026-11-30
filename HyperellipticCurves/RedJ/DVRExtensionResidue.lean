@@ -224,7 +224,7 @@ theorem redres_of_not_isIntegral {x : L} (hx : ¬IsIntegral O x) : redres O L x 
   rw [redres, redK, dite_eq_right, map_zero]
   intro hle
   obtain ⟨t, ht⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hle
-  exact hx (ht ▸ (t.2 : IsIntegral O (t : L)))
+  exact hx (ht ▸ (t.property : IsIntegral O (t : L)))
 
 variable (L' : Type u) [Field L'] [Algebra O L']
   [IsDiscreteValuationRing (integralClosure O L')] [IsFractionRing (integralClosure O L') L']

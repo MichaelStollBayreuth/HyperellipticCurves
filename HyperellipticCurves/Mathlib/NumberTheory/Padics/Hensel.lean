@@ -205,7 +205,7 @@ theorem not_isSquare_adjoinRoot_of_odd_valuation {f : ℚ_[p][X]} {b c u w : ℚ
     rw [hv]
     linear_combination h / 4
   exact hsq (PadicInt.isSquare_toZMod_of_coe_eq_sq_add
-    (norm_mul_sq_lt_one_of_odd_valuation hD (e ▸ v.2)) e)
+    (norm_mul_sq_lt_one_of_odd_valuation hD (e ▸ v.property)) e)
 
 /-- A monic quadratic over `ℚ_[p]` whose discriminant has odd valuation is irreducible: the
 discriminant is not a square (`Padic.even_valuation_of_isSquare`). -/

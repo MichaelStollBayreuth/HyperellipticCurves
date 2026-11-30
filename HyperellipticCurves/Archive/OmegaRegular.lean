@@ -553,7 +553,7 @@ theorem omegaPrime_regular
       uτ.natDegree)
     (ΦK : FormalGroupLaw K (Fin (uτ.map ψ).natDegree))
     (ζK : Fin (uτ.map ψ).natDegree → K⟦X⟧)
-    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩
+    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩
         = PowerSeries.map ψ (phiZeta f a b xQ yQ m m₀ uτ vτ d j))
     (N : Fin (uτ.map ψ).natDegree → Fin (uτ.map ψ).natDegree → HypField K (f.map ψ))
     (hN : ∀ i j, globExpand (f.map ψ) (ψ a) (ψ b) hbK hfaK (N i j)

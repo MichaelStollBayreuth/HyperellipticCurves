@@ -73,11 +73,11 @@ abbrev Factors (f : K[X]) : Type _ := {p : K[X] // p.Monic ∧ Irreducible p ∧
 
 namespace Factors
 
-theorem monic (p : f.Factors) : (p : K[X]).Monic := p.2.1
+theorem monic (p : f.Factors) : (p : K[X]).Monic := p.property.1
 
-theorem irreducible (p : f.Factors) : Irreducible (p : K[X]) := p.2.2.1
+theorem irreducible (p : f.Factors) : Irreducible (p : K[X]) := p.property.2.1
 
-theorem dvd (p : f.Factors) : (p : K[X]) ∣ f := p.2.2.2
+theorem dvd (p : f.Factors) : (p : K[X]) ∣ f := p.property.2.2
 
 theorem ne_zero (p : f.Factors) : (p : K[X]) ≠ 0 := p.irreducible.ne_zero
 
@@ -149,7 +149,7 @@ theorem exists_prod_eq (hsq : Squarefree f) {h : K[X]} (hm : h.Monic) (hh : h �
   refine ⟨({p | (p : K[X]) ∣ h} : Finset f.Factors), eq_of_monic_of_associated (monic_prod _) hm
     (associated_of_dvd_dvd (Finset.prod_dvd_of_coprime (fun _ _ _ _ hpq ↦ isCoprime hpq)
       fun p hp ↦ (Finset.mem_filter.mp hp).2) ?_)⟩
-  have hc : IsCoprime h (∏ p : f.Factors with ¬p.1 ∣ h, p.1) := IsCoprime.prod_right fun p hp ↦
+  have hc : IsCoprime h (∏ p : f.Factors with ¬p.val ∣ h, p.val) := IsCoprime.prod_right fun p hp ↦
     (p.irreducible.coprime_iff_not_dvd.mpr (Finset.mem_filter.mp hp).2).symm
   refine hc.dvd_of_dvd_mul_right ?_
   rw [Finset.prod_filter_mul_prod_filter_not]

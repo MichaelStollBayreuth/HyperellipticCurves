@@ -268,7 +268,7 @@ theorem inftyOrd_inv_matrix_nonneg {n : ℕ} {A : Matrix (Fin n) (Fin n) (HypFie
     have hmap : A = ((inftyIntegers K f).subtype).mapMatrix A' := by
       refine Matrix.ext fun i j ↦ rfl
     rw [hmap, ← RingHom.map_adjugate, RingHom.mapMatrix_apply]
-    exact (A'.adjugate i j).2
+    exact (A'.adjugate i j).property
   rw [Matrix.inv_def, Matrix.smul_apply, Ring.inverse_eq_inv', smul_eq_mul]
   rcases eq_or_ne (A.adjugate i j) 0 with hz | hz
   · rw [hz, mul_zero, inftyOrd_zero]

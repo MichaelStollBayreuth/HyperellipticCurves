@@ -88,10 +88,10 @@ variable {p v w} (q : (f.map (algebraMap K (v.adicCompletion K))).Factors)
 private theorem valued_lift_le_one
     (x : integralClosure (v.adicCompletionIntegers K) (AdjoinRoot (q : (v.adicCompletion K)[X]))) :
     Valued.v (lift _ _ hq (x : AdjoinRoot (q : (v.adicCompletion K)[X]))) ≤ 1 := by
-  refine (Valued.v.comap (lift _ _ hq)).le_one_of_isIntegral (fun c ↦ ?_) x.2
+  refine (Valued.v.comap (lift _ _ hq)).le_one_of_isIntegral (fun c ↦ ?_) x.property
   rw [Valuation.comap_apply, algebraMap_eq', RingHom.comp_apply, lift_of,
     valued_adicCompletionExtension]
-  exact pow_le_one₀ zero_le c.2
+  exact pow_le_one₀ zero_le c.property
 
 -- The lift `K_v[X] ⧸ (q) → L_w`, restricted to the integral closure of `𝒪_v` and to `𝒪_w`.
 private noncomputable def integralClosureLift :

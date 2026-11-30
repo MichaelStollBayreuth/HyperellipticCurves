@@ -110,9 +110,9 @@ automorphism `Φ` of the algebraic closure, as a ring automorphism of `L`. -/
 noncomputable def adjoinRootSetEquiv :
     IntermediateField.adjoin K (u.rootSet (AlgebraicClosure K))
       ≃+* IntermediateField.adjoin K (u.rootSet (AlgebraicClosure K)) where
-  toFun z := ⟨Φ z, adjoin_rootSet_stable φK Φ hΦ huφ z.2⟩
+  toFun z := ⟨Φ z, adjoin_rootSet_stable φK Φ hΦ huφ z.property⟩
   invFun z := ⟨Φ.symm z,
-    adjoin_rootSet_stable φK.symm Φ.symm (hΦ_symm φK Φ hΦ) (huφ_symm φK huφ) z.2⟩
+    adjoin_rootSet_stable φK.symm Φ.symm (hΦ_symm φK Φ hΦ) (huφ_symm φK huφ) z.property⟩
   left_inv z := Subtype.ext (Φ.symm_apply_apply z)
   right_inv z := Subtype.ext (Φ.apply_symm_apply z)
   map_mul' a b := Subtype.ext (by push_cast; rw [map_mul])

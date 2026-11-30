@@ -129,9 +129,9 @@ theorem map_derivative_eval_eq_one {g : R[X]} (hg : ∀ i, v (g.coeff i) ≤ 1) 
     ((natDegree_derivative_le _).trans (by rw [natDegree_toSubring])) (.inl hdeg)
   have h := congr(v.integer.subtype $hc)
   rw [← resultant_map_map, map_mul, hd, ← derivative_map, map_toSubring] at h
-  refine v.eq_one_of_mul_eq_one ?_ c.2 (h ▸ hres)
+  refine v.eq_one_of_mul_eq_one ?_ c.property (h ▸ hres)
   rw [← hd]
-  exact (eval ⟨θ, hθ1⟩ (g.toSubring v.integer hT).derivative).2
+  exact (eval ⟨θ, hθ1⟩ (g.toSubring v.integer hT).derivative).property
 
 /-- If the discriminant and the leading coefficient of `f` are `v`-units, then so is the resultant
 of `f` and `f'`. -/

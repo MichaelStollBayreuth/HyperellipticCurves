@@ -528,7 +528,7 @@ theorem redIdealBar_pointIdeal_of_not_isIntegral
       ≤ 1 := by
     intro hle
     obtain ⟨t, ht⟩ := IsDiscreteValuationRing.exists_lift_of_le_one hle
-    exact hx (ht ▸ (t.2 : IsIntegral O (t : L)))
+    exact hx (ht ▸ (t.property : IsIntegral O (t : L)))
   rw [redIdealBar, h1, redIdeal_pointIdeal_of_redPoint_eq_infinity hxy'
     (redPoint_eq_infinity_of_lt hxy' (not_le.mp hvx)), Ideal.map_top]
 

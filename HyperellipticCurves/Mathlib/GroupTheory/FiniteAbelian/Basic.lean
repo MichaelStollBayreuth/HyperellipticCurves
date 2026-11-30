@@ -43,4 +43,4 @@ theorem Subgroup.isMulFG_of_commGroup {G : Type*} [CommGroup G] [IsMulFG G] (H :
 theorem Subgroup.finite_closure_of_isOfFinOrder {G : Type*} [CommGroup G] {s : Set G} [Finite s]
     (hs : ∀ g ∈ s, IsOfFinOrder g) : Finite (closure s) :=
   CommGroup.finite_of_fg_isMulTorsion _ fun x ↦
-    Submonoid.isOfFinOrder_coe.mp ((closure_le (CommGroup.torsion G)).mpr hs x.2)
+    Submonoid.isOfFinOrder_coe.mp ((closure_le (CommGroup.torsion G)).mpr hs x.property)

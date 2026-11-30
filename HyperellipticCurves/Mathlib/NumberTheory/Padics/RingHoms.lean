@@ -112,7 +112,7 @@ theorem isSquare_toZMod_of_coe_eq_sq_add {v : ℤ_[p]} {α y : ℚ_[p]} (hy : �
   have hα : ‖α‖ ≤ 1 := by
     refine (pow_le_one_iff_of_nonneg (norm_nonneg α) two_ne_zero).mp ?_
     rw [← norm_pow, eq_sub_of_add_eq h.symm, sub_eq_add_neg]
-    exact (Padic.nonarchimedean _ _).trans (max_le v.2 ((norm_neg y).trans_le hy.le))
+    exact (Padic.nonarchimedean _ _).trans (max_le v.property ((norm_neg y).trans_le hy.le))
   have ht : toZMod (Padic.lift y hy.le) = 0 := by
     rwa [← RingHom.mem_ker, ker_toZMod, IsLocalRing.mem_maximalIdeal, mem_nonunits]
   have hv : v = Padic.lift α hα ^ 2 + Padic.lift y hy.le := PadicInt.ext (by push_cast; exact h)

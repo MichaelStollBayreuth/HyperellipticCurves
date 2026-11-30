@@ -467,9 +467,10 @@ with remainder by `g`. -/
 noncomputable def sylvesterEquivOne (hg : g.Monic) (n : ℕ) :
     (degreeLT R g.natDegree × degreeLT R n) ≃ₗ[R] degreeLT R (g.natDegree + n) where
   __ := sylvesterMap g 1 le_rfl (by simp)
-  invFun q := (⟨q %ₘ g, modByMonic_mem_degreeLT hg q⟩, ⟨q /ₘ g, divByMonic_mem_degreeLT hg q.2⟩)
+  invFun q :=
+    (⟨q %ₘ g, modByMonic_mem_degreeLT hg q⟩, ⟨q /ₘ g, divByMonic_mem_degreeLT hg q.property⟩)
   left_inv w := by
-    have h := (mem_degreeLT_natDegree_iff hg.ne_zero).mp w.1.2
+    have h := (mem_degreeLT_natDegree_iff hg.ne_zero).mp w.1.property
     refine Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)
     · simp [self_mul_add_modByMonic hg, (modByMonic_eq_self_iff hg).mpr h]
     · simp [self_mul_add_divByMonic hg, (divByMonic_eq_zero_iff hg).mpr h]

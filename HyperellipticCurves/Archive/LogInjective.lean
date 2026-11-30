@@ -222,8 +222,8 @@ theorem Lam_injective (hf : f.Monic) (hdeg : 0 < f.natDegree)
       hd hram.maximalIdeal_eq hram.ne_zero_of_charZero_fractionRing hsplit
       hunit).evalT_scaledLog_injective hram hpe
     (FaithfulSMul.algebraMap_injective O (FractionRing O)) _ h
-  have hcoords : (J1_equiv_polydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).1
-      = (J1_equiv_polydisk hu hne hv hw hbez hf hdeg hfdeg hsq c').1 := by
+  have hcoords : (J1_equiv_polydisk hu hne hv hw hbez hf hdeg hfdeg hsq c).val
+      = (J1_equiv_polydisk hu hne hv hw hbez hf hdeg hfdeg hsq c').val := by
     funext j
     rw [← kerScaledCoords_spec hu hne hv hw hbez hf hdeg hfdeg hsq hram c j,
       ← kerScaledCoords_spec hu hne hv hw hbez hf hdeg hfdeg hsq hram c' j, hy]

@@ -67,7 +67,7 @@ theorem card_closure_range_eq_two_pow [Fintype ι] (hg : ∀ i, g i ^ 2 = 1)
   refine Nat.card_congr (Equiv.ofBijective (fun s ↦ ⟨∏ i ∈ s, g i,
     prod_mem fun i _ ↦ subset_closure ⟨i, rfl⟩⟩) ⟨fun _ _ hst ↦ ?_, fun x ↦ ?_⟩).symm
   · exact Finset.prod_injective_of_sq_eq_one hg h congr(Subtype.val $hst)
-  · obtain ⟨s, hs⟩ := (mem_closure_range_iff_of_sq_eq_one hg).mp x.2
+  · obtain ⟨s, hs⟩ := (mem_closure_range_iff_of_sq_eq_one hg).mp x.property
     exact ⟨s, Subtype.ext hs⟩
 
 /-- In a commutative group, `n` elements whose squares are `1` generate a subgroup of order at
@@ -78,7 +78,7 @@ theorem card_closure_range_le_two_pow [Fintype ι] (hg : ∀ i, g i ^ 2 = 1) :
   rw [← Fintype.card_finset, ← Nat.card_eq_fintype_card]
   refine Nat.card_le_card_of_surjective (fun s ↦ ⟨∏ i ∈ s, g i,
     prod_mem fun i _ ↦ subset_closure ⟨i, rfl⟩⟩) fun x ↦ ?_
-  obtain ⟨s, hs⟩ := (mem_closure_range_iff_of_sq_eq_one hg).mp x.2
+  obtain ⟨s, hs⟩ := (mem_closure_range_iff_of_sq_eq_one hg).mp x.property
   exact ⟨s, Subtype.ext hs⟩
 
 /-- In a commutative group, elements `g i` whose squares are `1` generate a subgroup of order

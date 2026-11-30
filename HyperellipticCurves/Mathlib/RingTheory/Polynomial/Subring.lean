@@ -36,7 +36,7 @@ theorem exists_mem_eval_eq_add_mul {T : Subring R} {g : R[X]} (hg : (g.coeffs : 
     {θ x : R} (hθ : θ ∈ T) (hx : x ∈ T) :
     ∃ k ∈ T, g.eval x = g.eval θ + (x - θ) * (g.derivative.eval θ + k * (x - θ)) := by
   obtain ⟨k, hk⟩ := binomExpansion (g.toSubring T hg) ⟨θ, hθ⟩ ⟨x - θ, T.sub_mem hx hθ⟩
-  refine ⟨k, k.2, ?_⟩
+  refine ⟨k, k.property, ?_⟩
   have h := congr(T.subtype $hk)
   simp only [map_add, map_mul, map_pow, ← eval_map_apply, ← derivative_map, map_toSubring,
     Subring.subtype_apply, add_sub_cancel] at h

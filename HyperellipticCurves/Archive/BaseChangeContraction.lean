@@ -176,7 +176,8 @@ theorem hypJac_map_injective_iff :
     intro x hx
     obtain ⟨I, rfl⟩ := ClassGroup.mk0_surjective x
     rw [HypJac.map, ClassGroup.extendedHom_mk0] at hx
-    exact (ClassGroup.mk0_eq_one_iff I.2).mpr (h I.1 I.2 ((ClassGroup.mk0_eq_one_iff _).mp hx))
+    exact (ClassGroup.mk0_eq_one_iff I.property).mpr
+      (h I.val I.property ((ClassGroup.mk0_eq_one_iff _).mp hx))
 
 end jac
 

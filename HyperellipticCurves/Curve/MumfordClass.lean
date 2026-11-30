@@ -462,12 +462,12 @@ theorem HypJac.card_ker_powMonoidHom_two :
     ← Finset.natCard_subtype_eq_two_pow_of_compl_iff_not
       (P := fun s : Finset f.Factors ↦ 2 * (∏ p ∈ s, (p : K[X])).natDegree < f.natDegree)
       fun s ↦ by lia [Factors.natDegree_prod_add_natDegree_prod_compl hsf s]]
-  refine (Nat.card_eq_of_bijective (fun s ↦ ⟨mumfordClass f (∏ p ∈ s.1, (p : K[X])) 0,
+  refine (Nat.card_eq_of_bijective (fun s ↦ ⟨mumfordClass f (∏ p ∈ s.val, (p : K[X])) 0,
     mumfordClass_zero_sq f (Factors.prod_dvd _)⟩) ⟨fun s t hst ↦ ?_, fun x ↦ ?_⟩).symm
   · exact Subtype.ext (Factors.prod_injective ((mumfordClass_zero_inj f (Factors.monic_prod _)
-      (Factors.monic_prod _) (Factors.prod_dvd _) (Factors.prod_dvd _) s.2 t.2).mp
+      (Factors.monic_prod _) (Factors.prod_dvd _) (Factors.prod_dvd _) s.property t.property).mp
       congr(Subtype.val $hst)))
-  · obtain ⟨s, hs, hx⟩ := HypJac.exists_mumfordClass_prod_eq_of_sq_eq_one f x.2
+  · obtain ⟨s, hs, hx⟩ := HypJac.exists_mumfordClass_prod_eq_of_sq_eq_one f x.property
     exact ⟨⟨s, hs⟩, Subtype.ext hx⟩
 
 /-! ### Equal classes and norms -/

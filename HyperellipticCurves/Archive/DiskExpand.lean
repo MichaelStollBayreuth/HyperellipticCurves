@@ -398,7 +398,7 @@ theorem globExpand_globZeta
       uτ.natDegree) (j : Fin uτ.natDegree) :
     globExpand (f.map ψ) (ψ a) (ψ b) hbK hfaK
         (globZeta (f.map ψ) (uτ.map ψ) (vτ.map ψ) (ψ a) (ψ xQ) (ψ yQ) (ψ m₀) dg
-          ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩)
+          ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩)
       = algebraMap (PowerSeries K) (FractionRing (PowerSeries K))
           (PowerSeries.map ψ (phiZeta f a b xQ yQ m m₀ uτ vτ d j)) := by
   have hpipe := map_globExpand_globPipeline dg hbK hfaK hf hsep hm hm₀ hb hfa h2 hyQ huτ
@@ -548,7 +548,7 @@ theorem globExpand_globOmega
       uτ.natDegree)
     (ΦK : FormalGroupLaw K (Fin (uτ.map ψ).natDegree))
     (ζK : Fin (uτ.map ψ).natDegree → K⟦X⟧)
-    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩
+    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩
         = PowerSeries.map ψ (phiZeta f a b xQ yQ m m₀ uτ vτ d j))
     (N : Fin (uτ.map ψ).natDegree → Fin (uτ.map ψ).natDegree → HypField K (f.map ψ))
     (hN : ∀ i j, globExpand (f.map ψ) (ψ a) (ψ b) hbK hfaK (N i j)
@@ -565,7 +565,7 @@ theorem globExpand_globOmega
       globExpand (f.map ψ) (ψ a) (ψ b) hbK hfaK
           (globZeta (f.map ψ) (uτ.map ψ) (vτ.map ψ) (ψ a) (ψ xQ) (ψ yQ) (ψ m₀) dg j)
         = algebraMap (PowerSeries K) (FractionRing (PowerSeries K)) (ζK j) := fun j ↦ by
-    have hj : (j : ℕ) < uτ.natDegree := lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ)
+    have hj : (j : ℕ) < uτ.natDegree := lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ)
     have h1 := globExpand_globZeta dg hbK hfaK hf hsep hm hm₀ hb hfa h2 hyQ huτ hdvdτ hgτ
       hcerts hcertsg ⟨(j : ℕ), hj⟩
     have h2' := hζK ⟨(j : ℕ), hj⟩
@@ -602,7 +602,7 @@ theorem omegaPrime_taylor
       uτ.natDegree)
     (ΦK : FormalGroupLaw K (Fin (uτ.map ψ).natDegree))
     (ζK : Fin (uτ.map ψ).natDegree → K⟦X⟧)
-    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩
+    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩
         = PowerSeries.map ψ (phiZeta f a b xQ yQ m m₀ uτ vτ d j))
     (N : Fin (uτ.map ψ).natDegree → Fin (uτ.map ψ).natDegree → HypField K (f.map ψ))
     (hN : ∀ i j, globExpand (f.map ψ) (ψ a) (ψ b) hbK hfaK (N i j)

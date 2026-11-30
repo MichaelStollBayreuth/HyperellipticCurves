@@ -52,7 +52,7 @@ theorem Finite.mul_iInter_of_directed {ι : Sort*} [Nonempty ι] {s : Set α} (h
   have (x : s) : ∃ i, ∀ b ∈ t i, x * b ≠ a := by
     by_contra! H
     obtain ⟨b, -, rfl⟩ := H (Classical.arbitrary ι)
-    refine h ⟨x, x.2, b, mem_iInter.mpr fun i ↦ ?_, rfl⟩
+    refine h ⟨x, x.property, b, mem_iInter.mpr fun i ↦ ?_, rfl⟩
     obtain ⟨c, hc, hcb⟩ := H i
     exact mul_left_cancel hcb ▸ hc
   choose i hi using this

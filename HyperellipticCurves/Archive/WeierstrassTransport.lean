@@ -485,7 +485,7 @@ theorem weierstrassExpand_globZeta
     weierstrassExpand (f.map ψ) (PowerSeries.map ψ (weierstrassSeries hf hdeg hω hωu))
         (aeval_map_weierstrassSeries hf hdeg hω hωu)
         (globZeta (f.map ψ) (uτ.map ψ) (vτ.map ψ) (ψ ω) (ψ xQ) (ψ yQ) (ψ m₀) dg
-          ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩)
+          ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩)
       = algebraMap (PowerSeries K) (FractionRing (PowerSeries K))
           (PowerSeries.map ψ (wZeta hf hdeg hω hωu xQ yQ m m₀ uτ vτ d j)) := by
   have hpipe := map_weierstrassExpand_globPipeline dg hf hdeg hω hωu hsep hm hm₀ hyQ huτ
@@ -639,7 +639,7 @@ theorem weierstrassExpand_globOmega
       uτ.natDegree)
     (ΦK : FormalGroupLaw K (Fin (uτ.map ψ).natDegree))
     (ζK : Fin (uτ.map ψ).natDegree → K⟦X⟧)
-    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩
+    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩
         = PowerSeries.map ψ (wZeta hf hdeg hω hωu xQ yQ m m₀ uτ vτ d j))
     (N : Fin (uτ.map ψ).natDegree → Fin (uτ.map ψ).natDegree → HypField K (f.map ψ))
     (hN : ∀ i j, weierstrassExpand (f.map ψ) (PowerSeries.map ψ (weierstrassSeries hf hdeg hω hωu))
@@ -660,7 +660,7 @@ theorem weierstrassExpand_globOmega
           (aeval_map_weierstrassSeries hf hdeg hω hωu)
           (globZeta (f.map ψ) (uτ.map ψ) (vτ.map ψ) (ψ ω) (ψ xQ) (ψ yQ) (ψ m₀) dg j)
         = algebraMap (PowerSeries K) (FractionRing (PowerSeries K)) (ζK j) := fun j ↦ by
-    have hj : (j : ℕ) < uτ.natDegree := lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ)
+    have hj : (j : ℕ) < uτ.natDegree := lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ)
     have h1 := weierstrassExpand_globZeta dg hf hdeg hω hωu hsep hm hm₀ hyQ huτ hdvdτ hgτ
       hcerts hcertsg ⟨(j : ℕ), hj⟩
     have h2' := hζK ⟨(j : ℕ), hj⟩
@@ -712,7 +712,7 @@ theorem X_mul_omegaPrime_eq_aeval_mul_derivative
       uτ.natDegree)
     (ΦK : FormalGroupLaw K (Fin (uτ.map ψ).natDegree))
     (ζK : Fin (uτ.map ψ).natDegree → K⟦X⟧)
-    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩
+    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩
         = PowerSeries.map ψ (wZeta hf hdeg hω hωu xQ yQ m m₀ uτ vτ d j))
     (N : Fin (uτ.map ψ).natDegree → Fin (uτ.map ψ).natDegree → HypField K (f.map ψ))
     (hN : ∀ i j, weierstrassExpand (f.map ψ) (PowerSeries.map ψ (weierstrassSeries hf hdeg hω hωu))
@@ -772,7 +772,7 @@ theorem map_omegaExpansionWeierstrass_eq_sum_smul_omegaPrime
       uτ.natDegree)
     (ΦK : FormalGroupLaw K (Fin (uτ.map ψ).natDegree))
     (ζK : Fin (uτ.map ψ).natDegree → K⟦X⟧)
-    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.2 (huτ.natDegree_map ψ).symm⟩
+    (hζK : ∀ j : Fin uτ.natDegree, ζK ⟨j, lt_of_lt_of_eq j.isLt (huτ.natDegree_map ψ).symm⟩
         = PowerSeries.map ψ (wZeta hf hdeg hω hωu xQ yQ m m₀ uτ vτ d j))
     (N : Fin (uτ.map ψ).natDegree → Fin (uτ.map ψ).natDegree → HypField K (f.map ψ))
     (hN : ∀ i j, weierstrassExpand (f.map ψ) (PowerSeries.map ψ (weierstrassSeries hf hdeg hω hωu))

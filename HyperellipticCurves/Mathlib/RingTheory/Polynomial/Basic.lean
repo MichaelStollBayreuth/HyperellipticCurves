@@ -85,6 +85,6 @@ theorem exists_ne_zero_forall_mem_degreeLT_and_dvd_vecMul {K : Type*} [Field K] 
       (AdjoinRoot.powerBasis (hm _)).finrank, AdjoinRoot.powerBasis_dim]
     exact h
   refine ⟨fun i ↦ y i, fun h0 ↦ hy0 (by ext i : 1; exact Subtype.ext congr($h0 i)),
-    fun i ↦ (y i).2, fun j ↦ AdjoinRoot.mk_eq_zero.mp congr($hy j)⟩
+    fun i ↦ (y i).property, fun j ↦ AdjoinRoot.mk_eq_zero.mp congr($hy j)⟩
 
 end Polynomial

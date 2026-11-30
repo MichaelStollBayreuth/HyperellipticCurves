@@ -243,7 +243,7 @@ theorem exists_submodule_map_residue {n : ℕ} (W : Submodule L L[X])
     · rw [map_sum_smul, ← hc]
       exact Finset.sum_congr rfl fun j _ ↦ by rw [hc']
     · rw [map_sum_smul]
-      exact Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _ ((hmemN _).mp (bb j).2).2
+      exact Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _ ((hmemN _).mp (bb j).property).2
 
 end Polynomial
 

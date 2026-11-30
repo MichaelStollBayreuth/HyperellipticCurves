@@ -162,7 +162,7 @@ noncomputable def nthRootHom (n : ℕ) : nDivisible R K n →* (FractionalIdeal 
   map_mul' I J := count_injective fun v ↦ by
     rw [count_nthRootFun, Units.val_mul, count_mul K v (Units.ne_zero _) (Units.ne_zero _),
       count_nthRootFun, count_nthRootFun, Subgroup.coe_mul, Units.val_mul,
-      count_mul K v (Units.ne_zero _) (Units.ne_zero _), Int.add_ediv_of_dvd_left (I.2 v)]
+      count_mul K v (Units.ne_zero _) (Units.ne_zero _), Int.add_ediv_of_dvd_left (I.property v)]
 
 variable {R K} in
 @[simp] theorem nthRootHom_apply (n : ℕ) (I : nDivisible R K n) :
@@ -173,7 +173,7 @@ theorem nthRootHom_pow (n : ℕ) (I : nDivisible R K n) :
     nthRootHom R K n I ^ n = (I : (FractionalIdeal R⁰ K)ˣ) :=
   count_injective fun v ↦ by
     rw [Units.val_pow_eq_pow_val, count_pow, nthRootHom_apply, count_nthRootFun,
-      Int.mul_ediv_cancel' (I.2 v)]
+      Int.mul_ediv_cancel' (I.property v)]
 
 end NthRoot
 
