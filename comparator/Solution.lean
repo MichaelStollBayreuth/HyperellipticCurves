@@ -58,15 +58,15 @@ field `K` and a prime `v` of `𝓞 K` at which `f` is integral — `f` is the im
 the ring of `v`-integers `v.valuationSubringAtPrime K` — with squarefree reduction
 `fA mod v`, if the rank of the rationalized Jacobian `ℚ ⊗ Cl(K[x][y]/(y² - f))` is at most
 `r`, where `r` is smaller than the genus `g = f.natDegree / 2`, and `p > 2r + e + 1` for the
-residue characteristic `p` and the ramification index `e = Ideal.ramificationIdx'
-(v.asIdeal.under ℤ) v.asIdeal`, then
+residue characteristic `p` and the ramification index `e = v.asIdeal.ramificationIdx ℤ`
+(`Ideal.ramificationIdx`), then
 `#{(x,y) ∈ K² : y² = f(x)} + 1 ≤ #{(x,y) ∈ 𝔽_v² : y² = f̄(x)} + 1 + 2r`, where `𝔽_v` is the
 residue field of the ring of `v`-integers. -/
 theorem challenge_main_affine_numberField {K : Type*} [Field K] [NumberField K]
     (f : K[X]) (hf : f.Monic) (hodd : Odd f.natDegree) (v : HeightOneSpectrum (𝓞 K))
     (fA : (v.valuationSubringAtPrime K)[X]) (hfA : fA.map (algebraMap _ K) = f)
     (hsq : Squarefree (fA.map (IsLocalRing.residue _)))
-    (r : ℕ) (hpr : 2 * r + Ideal.ramificationIdx' (v.asIdeal.under ℤ) v.asIdeal + 1
+    (r : ℕ) (hpr : 2 * r + v.asIdeal.ramificationIdx ℤ + 1
       < ringChar (IsLocalRing.ResidueField (v.valuationSubringAtPrime K)))
     (hrg : r < f.natDegree / 2)
     -- The coordinate ring `K[x][y]/(y² - f)` of the curve is a domain; this is a theorem

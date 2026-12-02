@@ -303,8 +303,7 @@ $\mathfrak p$-integrality of $f$ is certified by a polynomial over $O_0$ mapping
 whose reduction modulo the maximal ideal is $\bar f$ and whose points over the residue
 field are counted. No auxiliary data appears: the residue characteristic is the
 characteristic of that residue field (\texttt{ringChar}), and the ramification index is
-taken at the ideal of $\ZZ$ below $\mathfrak p$ (\texttt{Ideal.ramificationIdx'
-($\mathfrak p$.under $\ZZ$) $\mathfrak p$}). The version for $f \in A[x]$, with the
+that of $\mathfrak p$ over $\ZZ$ (\texttt{Ideal.ramificationIdx}). The version for $f \in A[x]$, with the
 reduction taken in $A/\mathfrak p$ (\texttt{main\_affine\_numberField\_int}), is a
 corollary.
 \end{proof}
@@ -317,7 +316,7 @@ corollary.
   ChabautyColeman.NumberFieldBase.exists_prime_squarefree_reduction,
   ChabautyColeman.NumberFieldBase.integralModel,
   ChabautyColeman.NumberFieldBase.dvd_absNorm,
-  ChabautyColeman.NumberFieldBase.ramificationIdx'_le_finrank,
+  ChabautyColeman.NumberFieldBase.ramificationIdx_le_finrank,
   Polynomial.separable_of_isUnit_resultant}
 \leanok
 Let $K$ be a number field and $C \colon y^2 = f(x)$ a hyperelliptic curve of genus $g$ over

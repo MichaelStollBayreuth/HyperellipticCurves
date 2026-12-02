@@ -32,7 +32,7 @@ the permitted axioms:
   `K` (`[NumberField K]`) for `f : K[X]`, a prime `v : HeightOneSpectrum (𝓞 K)` and an integral
   model `fA` of `f` over the ring of `v`-integers `v.valuationSubringAtPrime K`, with the
   residue characteristic spelled `ringChar` of the residue field of that ring and the
-  ramification index `Ideal.ramificationIdx' (v.asIdeal.under ℤ) v.asIdeal` — nothing else. The
+  ramification index `v.asIdeal.ramificationIdx ℤ` (`Ideal.ramificationIdx`) — nothing else. The
   hypotheses of the two bounds are: `f` monic of odd degree, squarefree reduction (`F mod p`,
   resp. `fA mod v`), `r < ⌊deg f / 2⌋`, the rank hypothesis `≤ r`, and the prime condition
   `p > 2r + 2`, resp. `p > 2r + e + 1`; the finiteness statement has no prime at all — it asks
