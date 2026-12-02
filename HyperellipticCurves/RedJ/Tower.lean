@@ -310,15 +310,14 @@ theorem exists_finset_maxPowDividing {I : Ideal (HypRing F g)} (hI : I ≠ 0) :
     ∃ s : Finset (IsDedekindDomain.HeightOneSpectrum (HypRing F g)),
       (∏ v ∈ s, v.maxPowDividing I = I) ∧ (∀ v ∈ s, v.maxPowDividing I ≠ 0) ∧
         (∀ v ∈ s, I ≤ v.asIdeal) := by
-  have hfin := Ideal.hasFiniteMulSupport hI
+  have hfin := Ideal.hasFiniteMulSupport I
   refine ⟨hfin.toFinset, ?_, fun v _ ↦ ?_, fun v hv ↦ ?_⟩
   · rw [← finprod_eq_prod _ hfin, Ideal.finprod_heightOneSpectrum_factorization hI]
   · rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing, Ne, Submodule.zero_eq_bot]
     exact pow_ne_zero _ v.ne_bot
-  · replace hv := Function.mem_mulSupport.mp ((Set.Finite.mem_toFinset hfin).mp hv)
-    have hc : (Associates.mk v.asIdeal).count (Associates.mk I).factors ≠ 0 := fun h0 ↦ hv (by
-      rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing, h0, pow_zero])
-    exact Ideal.dvd_iff_le.mp ((Associates.count_ne_zero_iff_dvd hI v.irreducible).mp hc)
+  · exact Ideal.dvd_iff_le.mp <| UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors <|
+      v.maxPowDividing_ne_one_iff.mp <|
+        Function.mem_mulSupport.mp ((Set.Finite.mem_toFinset hfin).mp hv)
 
 end Factorization
 

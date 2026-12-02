@@ -52,7 +52,7 @@ multiplicity (unchanged since both point ideals are maximal) and every other max
 contributes `0` (its extension cannot contain the base-changed point ideal, as a witness
 non-vanishing at the point stays non-vanishing after base change). -/
 private theorem emultiplicity_map_baseChangeTo_maxPowDividing {x y : K} (h : y ^ 2 = f.eval x)
-    {I : Ideal (HypRing K f)} (hI : I ≠ 0) (v : HeightOneSpectrum (HypRing K f)) :
+    {I : Ideal (HypRing K f)} (v : HeightOneSpectrum (HypRing K f)) :
     emultiplicity ((pointIdeal f x y).map (HypRing.baseChangeTo f hg))
         ((v.maxPowDividing I).map (HypRing.baseChangeTo f hg))
       = emultiplicity (pointIdeal f x y) (v.maxPowDividing I) := by
@@ -66,7 +66,7 @@ private theorem emultiplicity_map_baseChangeTo_maxPowDividing {x y : K} (h : y ^
   have hP' : Prime (P.map bc) := by
     rw [hPbc]
     exact Ideal.prime_of_isPrime (pointIdeal_ne_bot g (φ x) (φ y)) (pointIdeal_isPrime hL)
-  rw [HeightOneSpectrum.maxPowDividing_eq_pow_multiplicity hI, Ideal.map_pow,
+  rw [HeightOneSpectrum.maxPowDividing_eq_pow_multiplicity, Ideal.map_pow,
     emultiplicity_pow hP', emultiplicity_pow hP]
   congr 1
   by_cases hv : v.asIdeal = P
@@ -104,7 +104,7 @@ theorem emultiplicity_pointIdeal_map_baseChangeTo {x y : K} (h : y ^ 2 = f.eval 
   have hP' : Prime (P.map bc) := by
     rw [hPbc]
     exact Ideal.prime_of_isPrime (pointIdeal_ne_bot g _ _) (pointIdeal_isPrime hL)
-  have hfin := Ideal.hasFiniteMulSupport hI
+  have hfin := Ideal.hasFiniteMulSupport I
   have hmapprod : (∏ v ∈ hfin.toFinset, v.maxPowDividing I).map bc
       = ∏ v ∈ hfin.toFinset, (v.maxPowDividing I).map bc :=
     map_prod (Ideal.mapHom bc) _ _
@@ -113,7 +113,7 @@ theorem emultiplicity_pointIdeal_map_baseChangeTo {x y : K} (h : y ^ 2 = f.eval 
     conv_lhs => rw [← Ideal.finprod_heightOneSpectrum_factorization hI, finprod_eq_prod _ hfin]
     rw [hmapprod, Finset.emultiplicity_prod hP']
   rw [hLHS, emultiplicity_eq_finsetSum_maxPowDividing hP hI hfin]
-  exact Finset.sum_congr rfl fun v _ ↦ emultiplicity_map_baseChangeTo_maxPowDividing hg h hI v
+  exact Finset.sum_congr rfl fun v _ ↦ emultiplicity_map_baseChangeTo_maxPowDividing hg h v
 
 end Stability
 

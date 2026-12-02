@@ -479,7 +479,7 @@ theorem red_reducedRep_points (hf : f.Monic) (hdeg : 0 < f.natDegree)
   -- factor the split ideal into point ideals
   obtain ⟨sF, hIeq, hne, hle⟩ := exists_finset_maxPowDividing hM0
   set kf : IsDedekindDomain.HeightOneSpectrum (HypRing L fL) → ℕ :=
-    fun w ↦ (Associates.mk w.asIdeal).count (Associates.mk M).factors with hkfdef
+    fun w ↦ multiplicity w.asIdeal M with hkfdef
   have hpt : ∀ w : {z // z ∈ sF}, ∃ xw yw, ∃ _ : yw ^ 2 = fL.eval xw,
       w.val.asIdeal = pointIdeal fL xw yw :=
     fun w ↦ hss w.val.asIdeal w.val.isPrime w.val.ne_bot (hle w.val w.property)
@@ -487,12 +487,12 @@ theorem red_reducedRep_points (hf : f.Monic) (hdeg : 0 < f.natDegree)
   have hfacM : M = ∏ w ∈ sF.attach, pointIdeal fL (xL w) (yL w) ^ kf w.val := by
     conv_lhs => rw [← hIeq, ← Finset.prod_attach sF fun w ↦ w.maxPowDividing M]
     refine Finset.prod_congr rfl fun w _ ↦ ?_
-    rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing]
+    rw [IsDedekindDomain.HeightOneSpectrum.maxPowDividing_eq_pow_multiplicity]
     simp only [hkfdef]
     rw [hpv w]
-  have hk0 : ∀ w : {z // z ∈ sF}, kf w.val ≠ 0 := fun w h0 ↦
-    (Associates.count_ne_zero_iff_dvd hM0 w.val.irreducible).mpr
-      (Ideal.dvd_iff_le.mpr (hle w.val w.property)) h0
+  have hk0 : ∀ w : {z // z ∈ sF}, kf w.val ≠ 0 := fun w ↦
+    (multiplicity_pos_of_dvd (Ideal.dvd_iff_le.mpr (hle w.val w.property))
+      (w.val.prime.finiteMultiplicity_iff_ne_zero.mpr hM0)).ne'
   clear_value kf
   -- the linear factors of `u` over `L` and the interpolation values
   obtain ⟨huprod, hvvals⟩ := eq_of_mumfordIdeal_eq_prod_pointIdeal

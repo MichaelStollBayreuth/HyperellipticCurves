@@ -543,6 +543,8 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [UniformSpace O]
   [Fact (Odd (f.map (algebraMap O (FractionRing O))).natDegree)]
   [Fact (Squarefree (f.map (algebraMap O (FractionRing O))))]
 
+-- This proof is longer than the 200 lines that the linter allows for one declaration.
+set_option linter.longDeclaration false in
 /-- **The canonical global inverse differential matrix** (the `N`/`hN` plumbing of
 `thm:omega-prime-global`): given a rational representation `(den, M′)` of the entries of
 the differential matrix of the translated formal group law

@@ -89,10 +89,10 @@ theorem mk_mem_selmerGroup_iff (hsq : Squarefree f) (S : Set (HeightOneSpectrum 
     (u : (AdjoinRoot f)ˣ) :
     (u : Units.ModPow (AdjoinRoot f) n) ∈ selmerGroup hsq S n ↔ ∀ p : f.Factors,
       ∀ w ∉ HeightOneSpectrum.primesAbove R (integralClosure R (AdjoinRoot (p : K[X]))) S,
-        (n : ℤ) ∣ Multiplicative.toAdd
-          (w.valuationOfNeZero (Units.map (projFactor hsq p).toMonoidHom u)) := by
+        (n : ℤ) ∣ WithZero.log (w.valuation (AdjoinRoot (p : K[X])) (projFactor hsq p u)) := by
   simp only [mem_selmerGroup_iff, modPowEquivPiFactors_mk, mem_selmerGroupAbove_iff,
-    HeightOneSpectrum.valuationOfNeZeroMod_mk_eq_one_iff]
+    HeightOneSpectrum.valuationOfNeZeroMod_mk_eq_one_iff, Units.coe_map,
+    RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass]
 
 /-- `AdjoinRoot.selmerGroup` is finite if `S` is finite and the integral closure of `R` in each
 field factor has a finite class group and finitely generated units (for instance if `K` is a
@@ -176,7 +176,7 @@ theorem mem_selmerGroupAbove_of_sq_eq_aeval {f : K[X]} (hodd : Odd f.natDegree)
   obtain ⟨z, hz⟩ := ((hS _ hv).map fun _ ↦ w.valuation_algebraMap_le_one L).exists_map_sub_eq_sq
     (by rwa [natDegree_map]) (by rwa [eval_map_algebraMap]) (by rwa [eval_map_algebraMap])
     (by rintro rfl; simp [← hy] at h0)
-  exact w.valuationOfNeZeroMod_mk_eq_one_iff.mpr (w.dvd_toAdd_valuationOfNeZero (z := z) (hu ▸ hz))
+  exact w.valuationOfNeZeroMod_mk_eq_one_iff.mpr (by rw [hu, hz]; simp)
 
 end Point
 
@@ -279,8 +279,8 @@ theorem mem_selmerGroupAbove_of_valuation_eq_one {S : Set (HeightOneSpectrum R)}
     (u : Units.ModPow L n) ∈ selmerGroupAbove R B L S n := by
   refine (mem_selmerGroupAbove_iff R B L S n _).mpr fun w hw ↦ ?_
   have hv : w.under R ∉ S := (HeightOneSpectrum.mem_primesAbove_iff ..).not.mp hw
-  refine w.valuationOfNeZeroMod_mk_eq_one_iff.mpr (w.dvd_toAdd_valuationOfNeZero (z := 1) ?_)
-  rw [hu, w.valuation_algebraMap_eq_one L (hc _ hv), map_one, one_pow]
+  exact w.valuationOfNeZeroMod_mk_eq_one_iff.mpr
+    (by simp [hu, w.valuation_algebraMap_eq_one L (hc _ hv)])
 
 /-- **The point lemma for Mumford polynomials** (blueprint `lem:ds-point-mumford`): let `f` have odd
 degree and separable reduction at the primes of `R` outside `S`. For a root `θ` of `f` in `L` and

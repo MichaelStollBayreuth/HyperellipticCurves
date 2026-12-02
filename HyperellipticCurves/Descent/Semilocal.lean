@@ -28,7 +28,7 @@ extension of completions `K_v → L_w` (`IsDedekindDomain.HeightOneSpectrum.adic
 The induced map `K_v[X] ⧸ (q) → L_w` sends the integral closure of the valuation ring `𝒪_v` into
 the valuation ring `𝒪_w` (`Valuation.le_one_of_isIntegral`), the maximal ideal of `𝒪_w` contracts to
 a prime of that integral closure, and the order at `w` of a unit is a multiple of its order at this
-prime (`IsDedekindDomain.HeightOneSpectrum.dvd_toAdd_valuationOfNeZero_map`).
+prime (`IsDedekindDomain.HeightOneSpectrum.dvd_log_valuation_map`).
 
 ## Main statements
 
@@ -133,36 +133,32 @@ private theorem lift_projFactor_map (hsq : Squarefree f) (a : AdjoinRoot f) :
 
 -- Divisibility of the order at the prime of the integral closure of `𝒪_v` in `K_v[X] ⧸ (q)`
 -- below `𝒪_w` transports to `w`.
-private theorem dvd_toAdd_valuationOfNeZero_of_lift (hsq : Squarefree f) {n : ℕ}
-    (u : (AdjoinRoot f)ˣ)
-    (h : (n : ℤ) ∣ Multiplicative.toAdd ((comapOfNeBot (integralClosureLift q hq) _
-      (comap_integralClosureLift_ne_bot q hq)).valuationOfNeZero
-        (Units.map (projFactor (hsq.map_of_perfectField (algebraMap K (v.adicCompletion K)))
-          q).toMonoidHom (Units.map (AdjoinRoot.map (algebraMap K (v.adicCompletion K)) f _
-            dvd_rfl).toMonoidHom u)))) :
-    (n : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero
-      (Units.map (projFactor hsq p).toMonoidHom u)) := by
-  rw [← valuationOfNeZero_maximalIdeal_adicCompletionIntegers]
+private theorem dvd_log_valuation_of_lift (hsq : Squarefree f) {n : ℕ} (a : AdjoinRoot f)
+    (h : (n : ℤ) ∣ WithZero.log ((comapOfNeBot (integralClosureLift q hq) _
+      (comap_integralClosureLift_ne_bot q hq)).valuation _
+        (projFactor (hsq.map_of_perfectField (algebraMap K (v.adicCompletion K))) q
+          (AdjoinRoot.map (algebraMap K (v.adicCompletion K)) f _ dvd_rfl a)))) :
+    (n : ℤ) ∣ WithZero.log (w.valuation _ (projFactor hsq p a)) := by
+  rw [← valuation_adicCompletion_algebraMap w (IsDiscreteValuationRing.maximalIdeal _),
+    ← lift_projFactor_map q hq hsq a]
   have hc : (algebraMap (w.adicCompletionIntegers (AdjoinRoot (p : K[X]))) _).comp
       (integralClosureLift q hq) = (lift _ _ hq).comp (algebraMap _ _) := RingHom.ext fun _ ↦ rfl
-  convert dvd_toAdd_valuationOfNeZero_map hc (comap_integralClosureLift_ne_bot q hq) h
-  exact Units.ext (lift_projFactor_map q hq hsq u).symm
+  exact dvd_log_valuation_map hc (comap_integralClosureLift_ne_bot q hq) h
 
 end Factor
 
 -- The local condition at `v` gives the divisibility at a prime `w` above `v`: with `q` the factor
 -- of `f` over `K_v` vanishing at the image of the root of `p` in `L_w`, apply the local condition
 -- at the prime of the integral closure of `𝒪_v` in `K_v[X] ⧸ (q)` below `𝒪_w`.
-private theorem dvd_toAdd_valuationOfNeZero_of_mem_selmerGroup (hsq : Squarefree f) {n : ℕ}
+private theorem dvd_log_valuation_of_mem_selmerGroup (hsq : Squarefree f) {n : ℕ}
     (u : (AdjoinRoot f)ˣ)
     (h : (Units.map (AdjoinRoot.map (algebraMap K (v.adicCompletion K)) f _ dvd_rfl).toMonoidHom u :
       Units.ModPow (AdjoinRoot (f.map (algebraMap K (v.adicCompletion K)))) n) ∈
         selmerGroup (R := v.adicCompletionIntegers K) (hsq.map_of_perfectField _) ∅ n) :
-    (n : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero
-      (Units.map (projFactor hsq p).toMonoidHom u)) := by
+    (n : ℤ) ∣ WithZero.log (w.valuation _ (projFactor hsq p u)) := by
   obtain ⟨q, hq⟩ := Factors.exists_eval₂_eq_zero (map_ne_zero hsq.ne_zero)
     (eval₂_map_adicCompletionExtension_eq_zero p v w)
-  exact dvd_toAdd_valuationOfNeZero_of_lift q hq hsq u
+  exact dvd_log_valuation_of_lift q hq hsq u
     ((mk_mem_selmerGroup_iff _ ∅ n _).mp h q _ fun ⟨_, h, _⟩ ↦ h)
 
 end Completion
@@ -181,7 +177,7 @@ theorem mem_selmerGroup_of_forall_adicCompletion (hsq : Squarefree f)
     x ∈ selmerGroup hsq S n := by
   induction x using QuotientGroup.induction_on with | H u => ?_
   exact (mk_mem_selmerGroup_iff hsq S n u).mpr fun p w hw ↦
-    dvd_toAdd_valuationOfNeZero_of_mem_selmerGroup p (w.under R) w hsq u
+    dvd_log_valuation_of_mem_selmerGroup p (w.under R) w hsq u
       (hx _ ((HeightOneSpectrum.mem_primesAbove_iff ..).not.mp hw))
 
 end AdjoinRoot

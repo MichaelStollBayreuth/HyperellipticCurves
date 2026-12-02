@@ -310,9 +310,11 @@ theorem norm_mem_selmerGroup {S : Set (HeightOneSpectrum R)} {n : ℕ} {x : Unit
       selmerGroup (R := R) (K := K) (S := S) (n := n) := by
   induction x using QuotientGroup.induction_on with | H u => ?_
   intro v hv
-  rw [Units.ModPow.map_mk, valuationOfNeZeroMod_mk_eq_one_iff, toAdd_valuationOfNeZero_norm B]
+  rw [Units.ModPow.map_mk, valuationOfNeZeroMod_mk_eq_one_iff, ← toAdd_valuationOfNeZero_eq_log,
+    toAdd_valuationOfNeZero_norm B]
   refine finsum_mem_induction _ (dvd_zero _) (fun _ _ ↦ dvd_add) fun w hw ↦
     dvd_mul_of_dvd_right ?_ _
+  rw [toAdd_valuationOfNeZero_eq_log]
   refine w.valuationOfNeZeroMod_mk_eq_one_iff.mp
     ((mem_selmerGroupAbove_iff R B F S n _).mp hx w ?_)
   rwa [mem_primesAbove_iff, mem_primesAbove_singleton_iff.mp hw]
@@ -344,14 +346,14 @@ variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K : Type*} [Field K] [Al
 /-- **Restriction of Selmer groups**: `Kˣ/(Kˣ)ⁿ → Lˣ/(Lˣ)ⁿ` maps `K⟮S, n⟯` into the Selmer group
 of `L` relative to the primes above `S`, as the valuation of `L` at `w` restricts to a power of
 that of `K` at the prime below `w`
-(`IsDedekindDomain.HeightOneSpectrum.dvd_toAdd_valuationOfNeZero_map`). -/
+(`IsDedekindDomain.HeightOneSpectrum.dvd_log_valuation_map`). -/
 theorem map_algebraMap_mem_selmerGroupAbove {S : Set (HeightOneSpectrum R)} {n : ℕ}
     {x : Units.ModPow K n} (hx : x ∈ selmerGroup (R := R) (K := K) (S := S) (n := n)) :
     Units.ModPow.map (algebraMap K L : K →* L) n x ∈ selmerGroupAbove R B L S n := by
   induction x using QuotientGroup.induction_on with | H u => ?_
   refine (mem_selmerGroupAbove_iff R B L S n _).mpr fun w hw ↦ ?_
   rw [Units.ModPow.map_mk, valuationOfNeZeroMod_mk_eq_one_iff]
-  refine dvd_toAdd_valuationOfNeZero_map ?_ (w.under R).ne_bot ?_
+  refine dvd_log_valuation_map ?_ (w.under R).ne_bot ?_
   · rw [← IsScalarTower.algebraMap_eq, ← IsScalarTower.algebraMap_eq]
   · exact (valuationOfNeZeroMod_mk_eq_one_iff _).mp (hx _ ((mem_primesAbove_iff ..).not.mp hw))
 
@@ -401,6 +403,22 @@ theorem HeightOneSpectrum.valuationOfNeZero_eq_one_of_span_eq (hr : Ideal.span {
   refine fun h ↦ hw (HeightOneSpectrum.ext (v.isMaximal.eq_of_le w.isPrime.ne_top ?_).symm)
   rwa [← hr, Ideal.span_singleton_le_iff_mem]
 
+/-- The class of a unit `y` of `K` that lies in `K⟮S ∪ {v}, n⟯`, multiplied by the power of a
+generator of `v` that cancels the valuation of `y` at `v`, lies in `K⟮S, n⟯`. -/
+theorem mk_mul_zpow_mem_selmerGroup_of_span_eq (hr : Ideal.span {r} = v.asIdeal)
+    (hu : (u : K) = algebraMap R K r) {S : Set (HeightOneSpectrum R)} {n : ℕ} {y : Kˣ}
+    (hy : (y : Units.ModPow K n) ∈ selmerGroup (R := R) (K := K) (S := insert v S) (n := n)) :
+    ((y * u ^ Multiplicative.toAdd (v.valuationOfNeZero y) : Kˣ) : Units.ModPow K n) ∈
+      selmerGroup (R := R) (K := K) (S := S) (n := n) := fun w hw ↦ by
+  rw [valuationOfNeZeroMod_mk_eq_one_iff, ← toAdd_valuationOfNeZero_eq_log, map_mul, map_zpow,
+    toAdd_mul, toAdd_zpow]
+  rcases eq_or_ne w v with rfl | hwv
+  · rw [HeightOneSpectrum.toAdd_valuationOfNeZero_eq_neg_one_of_span_eq hr hu]
+    simp
+  · rw [HeightOneSpectrum.valuationOfNeZero_eq_one_of_span_eq hr hu hwv, toAdd_one,
+      smul_zero, add_zero, toAdd_valuationOfNeZero_eq_log]
+    exact (valuationOfNeZeroMod_mk_eq_one_iff _).mp (hy w (by simp [hwv, hw]))
+
 /-- Adding a principal prime `v = (r)` to `S` adds the class of the generator `r` to the Selmer
 group: a class in `K⟮S ∪ {v}, n⟯` times a power of the class of `r` with valuation `0` at `v`
 lies in `K⟮S, n⟯`. -/
@@ -413,19 +431,12 @@ theorem selmerGroup_insert (hr : Ideal.span {r} = v.asIdeal) (hu : (u : K) = alg
     (Subgroup.zpowers_le.mpr fun w hw ↦ ?_))
   · induction x using QuotientGroup.induction_on with | H y => ?_
     set k := Multiplicative.toAdd (v.valuationOfNeZero y)
-    have hk : ((y * u ^ k : Kˣ) : Units.ModPow K n) ∈ selmerGroup (R := R) (K := K) (S := S)
-        (n := n) := fun w hw ↦ by
-      rw [valuationOfNeZeroMod_mk_eq_one_iff, map_mul, map_zpow, toAdd_mul, toAdd_zpow]
-      rcases eq_or_ne w v with rfl | hwv
-      · simp [k, HeightOneSpectrum.toAdd_valuationOfNeZero_eq_neg_one_of_span_eq hr hu]
-      · rw [HeightOneSpectrum.valuationOfNeZero_eq_one_of_span_eq hr hu hwv, toAdd_one,
-          smul_zero, add_zero]
-        exact (valuationOfNeZeroMod_mk_eq_one_iff _).mp (hx w (by simp [hwv, hw]))
     have hy : (y : Units.ModPow K n) = ((y * u ^ k : Kˣ) : Units.ModPow K n) * (u : _) ^ (-k) := by
       rw [← QuotientGroup.mk_zpow, ← QuotientGroup.mk_mul, mul_assoc, ← zpow_add, add_neg_cancel,
         zpow_zero, mul_one]
-    exact hy ▸ Subgroup.mul_mem_sup hk (Subgroup.zpow_mem_zpowers _ (-k))
-  · rw [valuationOfNeZeroMod_mk_eq_one_iff,
+    exact hy ▸ Subgroup.mul_mem_sup (mk_mul_zpow_mem_selmerGroup_of_span_eq hr hu hx)
+      (Subgroup.zpow_mem_zpowers _ (-k))
+  · rw [valuationOfNeZeroMod_mk_eq_one_iff, ← toAdd_valuationOfNeZero_eq_log,
       HeightOneSpectrum.valuationOfNeZero_eq_one_of_span_eq hr hu (by grind), toAdd_one]
     exact dvd_zero _
 
@@ -445,7 +456,7 @@ theorem selmerGroup.fromUnit_surjective [Subsingleton (ClassGroup R)] {n : ℕ} 
   intro ⟨x, hx⟩
   induction x using QuotientGroup.induction_on with | H u => ?_
   have hu : u ∈ unitsNDivisible R K n := mem_unitsNDivisible.mpr fun v ↦ by
-    simpa [toAdd_valuationOfNeZero] using
+    simpa [v.valuation_eq_exp_neg_count u.ne_zero] using
       v.valuationOfNeZeroMod_mk_eq_one_iff.mp (hx v (Set.notMem_empty v))
   obtain ⟨a, w, h⟩ :=
     (nthRootClass_eq_one_iff (NeZero.ne n) (u := ⟨u, hu⟩)).mp (Subsingleton.elim _ _)
