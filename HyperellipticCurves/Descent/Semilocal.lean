@@ -110,7 +110,7 @@ private theorem coe_integralClosureLift
 private theorem comap_integralClosureLift_ne_bot :
     (IsDiscreteValuationRing.maximalIdeal
       (w.adicCompletionIntegers (AdjoinRoot (p : K[X])))).asIdeal.comap
-        (integralClosureLift q hq) ≠ ⊥ := by
+        (integralClosureLift (w := w) q hq) ≠ ⊥ := by
   obtain ⟨π, hπ, hπ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
     (IsDiscreteValuationRing.not_a_field (v.adicCompletionIntegers K))
   refine (Submodule.ne_bot_iff _).mpr ⟨algebraMap _ _ π, ?_,

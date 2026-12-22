@@ -309,13 +309,13 @@ theorem valuation_y_mul_sum_deriv_le_one (v : HeightOneSpectrum (HypRing K f))
       rw [h1]
       refine val.map_sub_le (valuation_toHypField_le_one v _) ?_
       rw [map_mul]
-      exact mul_le_one' (valuation_toHypField_le_one v _) (hζle j)
+      exact mul_le_one (valuation_toHypField_le_one v _) (hζle j)
     rwa [map_mul, h2, one_mul] at hb
   rw [Finset.mul_sum]
   refine val.map_sum_le fun j _ ↦ ?_
   rw [show y f * (N j * HypField.deriv (ζ j)) = N j * (y f * HypField.deriv (ζ j)) from by
     ring, map_mul]
-  exact mul_le_one' (hNle j) (hyD j)
+  exact mul_le_one (hNle j) (hyD j)
 
 /-- **Bézout coverage**: a Bézout relation between two coordinate-ring elements makes at
 least one of them a unit at every place (the nonarchimedean pigeonhole for the two bad

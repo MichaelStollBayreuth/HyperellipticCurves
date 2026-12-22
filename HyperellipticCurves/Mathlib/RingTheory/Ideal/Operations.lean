@@ -63,7 +63,7 @@ theorem Module.Basis.mem_smul_top_iff {ι : Type*} [Finite ι] (b : Module.Basis
   · refine Submodule.smul_induction_on hx (fun k hk m _ ↦ ?_) (fun y z hy hz ↦ ?_)
     · rw [map_smul]
       exact K.mul_mem_right _ hk
-    · rw [map_add, Finsupp.add_apply]
+    · rw [map_add, add_apply]
       exact K.add_mem hy hz
   · rw [← b.sum_repr x]
     exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem_smul (h i) Submodule.mem_top

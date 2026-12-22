@@ -227,7 +227,7 @@ theorem hasSum_linMon [DecidableEq σ] {z : σ → O} (hz : MvPowerSeries.HasEva
         ∘ fun e ↦ e + Finsupp.single s 1)
         = fun e ↦ coeff e (pderiv s g) * e.prod fun t e' ↦ z t ^ e' := by
       funext e
-      rw [Function.comp_apply, Finsupp.add_apply, Finsupp.single_eq_same, add_tsub_cancel_right,
+      rw [Function.comp_apply, add_apply, Finsupp.single_eq_same, add_tsub_cancel_right,
         coeff_pderiv]
       push_cast; ring
     rw [hcomp]; exact hasSum_eval hz (pderiv s g)

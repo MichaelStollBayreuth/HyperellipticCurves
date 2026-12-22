@@ -34,7 +34,7 @@ coincide there). -/
 theorem map_star_pointIdeal_zero {x₀ : K} :
     Ideal.map (starAlgEquiv (R := K[X]) (a := f) (b := 0)).toRingEquiv
         (pointIdeal f x₀ 0) = pointIdeal f x₀ 0 := by
-  simp only [pointIdeal, map_zero, sub_zero, Ideal.map_span, Set.image_pair,
+  simp only [pointIdeal, map_zero, sub_zero, Ideal.map_span, Set.image_pair, RingHom.coe_coe,
     AlgEquiv.coe_toRingEquiv, starAlgEquiv_apply, star_algebraMap, HypRing.star_y]
   exact Ideal.span_pair_neg _ _
 
@@ -49,7 +49,7 @@ theorem emultiplicity_pointIdeal_element_weierstrass_eq {x₀ : K} (hb : (0 : K)
       = rootMultiplicity x₀ (z.re ^ 2 - f * z.im ^ 2) := by
   have hspan : Ideal.span {star z} = Ideal.map
       (starAlgEquiv (R := K[X]) (a := f) (b := 0)).toRingEquiv (Ideal.span {z}) := by
-    rw [Ideal.map_span, Set.image_singleton, AlgEquiv.coe_toRingEquiv, starAlgEquiv_apply]
+    simp [Ideal.map_span]
   have hsym : emultiplicity (pointIdeal f x₀ 0) (Ideal.span {star z})
       = emultiplicity (pointIdeal f x₀ 0) (Ideal.span {z}) := by
     rw [hspan]

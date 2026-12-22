@@ -49,7 +49,7 @@ namespace Ideal
 
 /-- `emultiplicity` of ideals is invariant under a ring automorphism. -/
 theorem emultiplicity_map_ringEquiv {R : Type*} [CommRing R] (σ : R ≃+* R) (I J : Ideal R) :
-    emultiplicity (Ideal.map σ I) (Ideal.map σ J) = emultiplicity I J := by
+    emultiplicity (I.map (σ : R →+* R)) (J.map (σ : R →+* R)) = emultiplicity I J := by
   exact emultiplicity_map_eq (Ideal.mapMulEquiv σ)
 
 end Ideal

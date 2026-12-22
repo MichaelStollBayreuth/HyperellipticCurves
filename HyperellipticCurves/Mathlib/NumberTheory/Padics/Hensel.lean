@@ -100,7 +100,7 @@ variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemiring R] [Algebra R ℤ_[p
 theorem norm_aeval_eq_of_aeval_eq_zero {a z : ℤ_[p]} (hz : F.aeval z = 0)
     (h : ‖z - a‖ < ‖F.derivative.aeval z‖) :
     ‖F.aeval a‖ = ‖z - a‖ * ‖F.derivative.aeval z‖ := by
-  obtain ⟨c, hc⟩ := binomExpansion (F.map (algebraMap R ℤ_[p])) z (a - z)
+  obtain ⟨c, hc⟩ := binom_expansion (F.map (algebraMap R ℤ_[p])) z (a - z)
   rw [add_sub_cancel, derivative_map] at hc
   simp only [eval_map_algebraMap, hz, zero_add] at hc
   have hlt : ‖c * (a - z)‖ < ‖F.derivative.aeval z‖ := by
