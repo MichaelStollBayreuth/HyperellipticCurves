@@ -9,6 +9,7 @@ public import HyperellipticCurves.Log.Witness.TupleSeed
 public import Mathlib.RingTheory.LaurentSeries
 
 import HyperellipticCurves.Mathlib.RingTheory.AdicCompletion.Completeness
+import HyperellipticCurves.Mathlib.RingTheory.Henselian
 import HyperellipticCurves.Series.HenselRoot
 
 /-!

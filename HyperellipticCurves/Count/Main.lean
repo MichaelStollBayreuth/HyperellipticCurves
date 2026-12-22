@@ -176,7 +176,7 @@ theorem disk_bound_weierstrass {h₀ : O[X]}
   have hx' : ((C.f.map (residue O)).derivative).eval x ≠ 0 :=
     eval_derivative_ne_zero_of_squarefree Fact.out hx
   obtain ⟨a₀, ha₀⟩ := residue_surjective (R := O) x
-  obtain ⟨ω, hω, hωm⟩ := exists_smooth_root (g := C.f) (a₀ := a₀)
+  obtain ⟨ω, hω, hωm⟩ := HenselianLocalRing.exists_isRoot (f := C.f) (a₀ := a₀)
     ((residue_eq_zero_iff _).mp (by rwa [← ha₀, eval_map_apply] at hx))
     (isUnit_eval_of_map_residue_ne_zero (u := C.f.derivative)
       (by rw [ha₀, ← derivative_map]; exact hx'))

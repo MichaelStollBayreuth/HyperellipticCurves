@@ -16,9 +16,9 @@ The residue disk of the point at infinity `∞̄` collects the point `∞` and t
 affine points (those with `𝓋 x > 1`, which reduce to `∞̄`). It is parametrized by `t ∈ 𝔪` via
 `t ↦ (1/u, 1/(uᵍ·t))` (and `t = 0 ↦ ∞`), where `u = 1/x ∈ 𝔪` solves the **non-monic** equation
 `u = t²·(reverse f)(u)` — obtained by rewriting `t² = x²ᵍ/f(x)` in `u = 1/x` using
-`f(x) = x^{2g+1}·(reverse f)(1/x)`. The root `u` exists by the smooth Hensel lemma
-`ChabautyColeman.exists_smooth_root` (the equation is non-monic, so the monic Henselian lemma
-does not apply).
+`f(x) = x^{2g+1}·(reverse f)(1/x)`. The root `u` exists by Hensel's lemma for arbitrary
+polynomials, `HenselianLocalRing.exists_isRoot` (the equation is non-monic, so the defining
+property of a Henselian ring does not apply directly).
 
 The parametrization `t ↦ (1/u, 1/(uᵍt))` (with `0 ↦ ∞`) is a bijection `𝔪 ≃ D_∞̄`
 (`ChabautyColeman.diskParamInf`): it reduces to `∞̄` (so lands in the disk), is injective (its
@@ -88,11 +88,12 @@ variable [IsDomain O] [IsDiscreteValuationRing O] [UniformSpace O] [Fact (IsAdic
   [IsUniformAddGroup O] [CompleteSpace O] [T2Space O]
 
 /-- For `t ∈ 𝔪`, the non-monic equation `u = t²·(reverse f)(u)` has a solution `u ∈ 𝔪`
-(smooth Hensel). -/
+(Hensel's lemma, `HenselianLocalRing.exists_isRoot`). -/
 theorem exists_infRoot (f : O[X]) (hf : f.Monic) {t : O} (ht : t ∈ maximalIdeal O) :
     ∃ u, u = t ^ 2 * (reverse f).eval u ∧ u ∈ maximalIdeal O := by
   have ht2 : t ^ 2 ∈ maximalIdeal O := (maximalIdeal O).pow_mem_of_mem ht 2 two_pos
-  obtain ⟨u, hu0, humem⟩ := exists_smooth_root (g := X - C (t ^ 2) * reverse f) (a₀ := 0)
+  obtain ⟨u, hu0, humem⟩ := HenselianLocalRing.exists_isRoot
+    (f := X - C (t ^ 2) * reverse f) (a₀ := 0)
     (by rw [eval_sub, eval_X, eval_mul, eval_C, ← coeff_zero_eq_eval_zero, coeff_zero_reverse,
           hf.leadingCoeff, mul_one, zero_sub]
         exact neg_mem ht2)
@@ -102,7 +103,7 @@ theorem exists_infRoot (f : O[X]) (hf : f.Monic) {t : O} (ht : t ∈ maximalIdea
                 = -(t ^ 2 * (derivative (reverse f)).eval 0) by ring]
               exact neg_mem (Ideal.mul_mem_right _ _ ht2)))
   refine ⟨u, ?_, by simpa using humem⟩
-  rw [eval_sub, eval_X, eval_mul, eval_C] at hu0
+  rw [IsRoot, eval_sub, eval_X, eval_mul, eval_C] at hu0
   exact sub_eq_zero.mp hu0
 
 /-- The infinity-chart root: the `u ∈ 𝔪` with `u = t²·(reverse f)(u)`. -/

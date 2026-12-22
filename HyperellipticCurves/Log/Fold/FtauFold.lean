@@ -94,14 +94,13 @@ end PhaseSeq
 
 section Root
 
-variable {O : Type*} [CommRing O] [Nontrivial O] {n : ℕ} {u : O[X]}
+variable {O : Type*} [CommRing O] {n : ℕ} {u : O[X]}
 
 /-- **The moving points exist**: each simple root `a` of `u` lifts to a root of the
 `Y`-side chart polynomial over the doubled power-series ring, with constant coefficient
 `a` — Hensel's lemma along the ideal of the variables, which needs no completeness of the
 base. -/
-theorem exists_ftauUY_root (hu : u.Monic) (hn : n ≤ u.natDegree) {a : O}
-    (ha : u.eval a = 0) (hder : IsUnit (u.derivative.eval a)) :
+theorem exists_ftauUY_root {a : O} (ha : u.eval a = 0) (hder : IsUnit (u.derivative.eval a)) :
     ∃ A : MvPowerSeries (Fin n ⊕ Fin n) O,
       (ftauUY u n).eval A = 0 ∧ MvPowerSeries.constantCoeff A = a := by
   set J : Ideal (MvPowerSeries (Fin n ⊕ Fin n) O) :=
@@ -142,8 +141,7 @@ theorem exists_ftauUY_root (hu : u.Monic) (hn : n ≤ u.natDegree) {a : O}
       (MvPowerSeries.C : O →+* MvPowerSeries (Fin n ⊕ Fin n) O))
   have : HenselianRing (MvPowerSeries (Fin n ⊕ Fin n) O) J :=
     IsAdicComplete.henselianRing _ _
-  obtain ⟨A, hA1, hA2⟩ := HenselianRing.is_henselian (ftauUY u n)
-    (chartU_map_rename_monic Sum.inr hu hn) (MvPowerSeries.C a) heval hder'
+  obtain ⟨A, hA1, hA2⟩ := HenselianRing.exists_isRoot heval hder'
   refine ⟨A, hA1, ?_⟩
   have h := hccJ _ hA2
   rwa [map_sub, MvPowerSeries.constantCoeff_C, sub_eq_zero] at h

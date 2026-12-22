@@ -228,8 +228,7 @@ theorem exists_chartV {f u v w c₁ c₂ : O[X]} (hu : u.Monic) (hn : n ≤ u.na
     linear_combination hb
   -- the Hensel root, and its reduced representative
   have := henselianRing_chartIdeal hu hn
-  obtain ⟨z, hz1, hz2⟩ :=
-    HenselianRing.is_henselian g (monic_X_pow_sub_C _ two_ne_zero) (ψ (v.map φ)) heval hderiv
+  obtain ⟨z, hz1, hz2⟩ := HenselianRing.exists_isRoot heval hderiv
   obtain ⟨p, hp⟩ := AdjoinRoot.mk_surjective z
   have hmk : ψ (p %ₘ U) = z := by
     rw [← hp, hψ, AdjoinRoot.mk_eq_mk]

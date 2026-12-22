@@ -59,8 +59,8 @@ theorem exists_generic_center {f : O[X]} (h2 : IsUnit (2 : O)) {ab bb : ResidueF
   have hderiv : IsUnit ((Polynomial.X ^ 2 - Polynomial.C (f.eval a)).derivative.eval b₀) := by
     rw [derivative_sub, Polynomial.derivative_C, sub_zero, Polynomial.derivative_X_pow]
     simpa using h2.mul hb₀u
-  obtain ⟨b, hbeval, hbsub⟩ := exists_smooth_root h0 hderiv
-  rw [eval_sub, eval_pow, eval_X, eval_C, sub_eq_zero] at hbeval
+  obtain ⟨b, hbeval, hbsub⟩ := HenselianLocalRing.exists_isRoot h0 hderiv
+  rw [IsRoot, eval_sub, eval_pow, eval_X, eval_C, sub_eq_zero] at hbeval
   refine ⟨a, b, ha, ?_, hbeval, hfa⟩
   rw [residue_eq_of_sub_mem hbsub, hb₀]
 
@@ -81,7 +81,7 @@ theorem exists_weierstrass_center {f : O[X]} [PerfectField (ResidueField O)]
     exact (residue_eq_zero_iff _).mp hval
   have hu : IsUnit (f.derivative.eval ω₀) := (residue_ne_zero_iff_isUnit _).mp fun hmem ↦
     hder (by rwa [derivative_map, ← hω₀, eval_map_apply])
-  obtain ⟨ω, hωeval, hωsub⟩ := exists_smooth_root h0 hu
+  obtain ⟨ω, hωeval, hωsub⟩ := HenselianLocalRing.exists_isRoot h0 hu
   refine ⟨ω, ?_, hωeval, isUnit_eval_of_sub_mem hu hωsub⟩
   rw [residue_eq_of_sub_mem hωsub, hω₀]
 

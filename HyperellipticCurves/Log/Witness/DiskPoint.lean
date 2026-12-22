@@ -18,7 +18,7 @@ import HyperellipticCurves.Series.HenselRoot
 configuration over an algebraically closed field. Here it is transported to the base ring: over a
 complete local ring with algebraically closed residue field, a disk centre `P₀ = (a, b)` whose
 `x`-coordinate is off the support of `τ` admits a point `Q = (x_Q, y_Q)` of the curve over
-`O` — obtained by lifting the residue point with the smooth Hensel lemma
+`O` — obtained by lifting the residue point with Hensel's lemma
 (`ChabautyColeman.exists_lift_curve_point`) — together with a slope certificate, such that
 the *reduced* configuration `[P̄₀ + ι Q̄] + τ̄ + [Q̄ + ι P̄₀]` carries a certificate pack,
 avoids the Weierstrass points at both reduced data, and is coprime to the pair block

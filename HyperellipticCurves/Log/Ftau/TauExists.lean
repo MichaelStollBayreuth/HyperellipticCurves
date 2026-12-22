@@ -246,7 +246,7 @@ theorem TauData.exists_of_hasGoodCenter {f : O[X]} {T : Set (ResidueField O)}
     rw [hudef, hadef, derivative_tupleU_eval]
     exact isUnit_nodeDiff hane _
   choose A hroot hcc using fun i : Fin u.natDegree ↦
-    exists_ftauUY_root humonic le_rfl (hai i) (hder i)
+    exists_ftauUY_root (hai i) (hder i)
   -- the certificate pack: Nakayama lift of the re-indexed residue pack
   have hfdegn : f.natDegree = 2 * u.natDegree + 1 := by rw [hne]; exact hdeg
   have hxsr : (foldXs fun i ↦ residue O (a i)) = foldXs x := by

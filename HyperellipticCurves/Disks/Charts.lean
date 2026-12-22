@@ -6,6 +6,7 @@ Authors: Michael Stoll
 module
 
 public import HyperellipticCurves.Disks.Reduction
+public import HyperellipticCurves.Mathlib.RingTheory.Henselian
 public import HyperellipticCurves.Series.HenselRoot
 public import HyperellipticCurves.Series.PSeries
 public import HyperellipticCurves.Series.SqrtSeries
